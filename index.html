@@ -39,6 +39,13 @@
   button.small{padding:5px 10px;font-size:13px}
 
   /* ====== التبويبات ====== */
+  .savebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #cfd8e6;
+    border-radius:10px;padding:8px 12px;margin-top:10px}
+  .sbtn{background:#f2f6fd;border:1px solid #9db6dd;color:#12264a;font-weight:700;padding:7px 14px}
+  .sbtn:hover{background:#e6eefc}
+  .savehint{color:#5b6b85;font-size:13px;flex:1 1 320px;line-height:1.5}
+  .savemsg{font-size:13px;font-weight:700;color:#1c7a3e}
+  .savemsg.err{color:#b3261e}
   .tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
   .tabs button{background:#fff;border:1px solid #cfd8e6;color:#33456b;font-weight:600}
   .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -183,6 +190,14 @@
     </div>
   </div>
 
+  <div class="savebar screen">
+    <button id="btnSave" class="sbtn">حفظ نسخة</button>
+    <button id="btnLoad" class="sbtn">فتح نسخة</button>
+    <input type="file" id="fileLoad" hidden>
+    <span class="savehint">«حفظ نسخة» ينزّل ملف على جهازك فيه الأسماء والتعديلات والتوزيع كله — «فتح نسخة» تختار الملف ده ويرجّع كل حاجة زي ما كانت.</span>
+    <span id="savemsg" class="savemsg"></span>
+  </div>
+
   <div class="tabs screen" id="tabs">
     <button data-tab="roster" class="on">بيانات المعلمين</button>
     <button data-tab="dist">التوزيع</button>
@@ -250,7 +265,8 @@
         ٣. تضغط «وزّع التوزيع» — التوزيع كله بيتبني من جديد في ثانية.<br>
         ٤. في «التوزيع» تقدر تغيّر أي ملاحظ بنفسك: دوس على اسمه واختار من القايمة. الخانة اللي تعدّلها بتفضل معلّمة بالأصفر، والبرنامج ينبهك لو التغيير خالف قاعدة (مدرس مش من أيام حضوره، أو في لجنة مرتين).<br>
         ٥. تختار اليوم من الشريط، وتضغط «طباعة الكل». الـ٢٣ صفحة بتطلع جاهزة، صفحة لكل فترة.<br>
-        ٦. لو عايز PDF: من نافذة الطباعة اختار «Microsoft Print to PDF».
+        ٦. «حفظ نسخة» ينزّل ملف صغير على جهازك فيه الأسماء والتعديلات والتوزيع كله — «فتح نسخة» تختار الملف ده في أي وقت (أو على جهاز تاني) ويرجّع كل حاجة زي ما كانت.<br>
+        ٧. لو عايز PDF: من نافذة الطباعة اختار «Microsoft Print to PDF».
       </p>
       <p class="hint">البرنامج بيحفظ أي تعديل تعمله في الأسماء على نفس الجهاز، فمش محتاج تعيد كتابتها كل مرة.</p>
     </div>
@@ -997,9 +1013,141 @@ function renderLoad(){
   });
 }
 
+/* ==================== حفظ وفتح نسخة ==================== */
+function buildSaveFile(){
+  const dist = {};
+  ['prep','primary'].forEach(st => {
+    const sol = SOL[st];
+    dist[st] = {
+      assign: DAYS.map((d, dIdx) => sol.periods.map((p, pIdx) =>
+        effectiveCommittees(st, dIdx, pIdx).map(arr =>
+          arr.map(i => (i === null || !sol.teachers[i]) ? null : sol.teachers[i].name))))
+    };
+  });
+  return JSON.stringify({
+    app: 'sharbas-observer-program',
+    version: 1,
+    savedAt: new Date().toISOString(),
+    saturdayOpen: S.saturdayOpen,
+    teachers: S.teachers,
+    monitors: S.monitors,
+    manual: S.manual || {},
+    dist: dist
+  }, null, 1);
+}
+
+function rebuildSol(dist){
+  const out = {};
+  ['prep','primary'].forEach(st => {
+    const periods = STAGES[st].periods;
+    const teachers = S.teachers[st].filter(t => !t.excluded && (t.name||'').trim())
+      .map((t, i) => ({id:i, name:t.name.trim(), days:(t.days||[]).slice()}));
+    const byName = {};
+    teachers.forEach((t, i) => { byName[t.name] = i; });
+    const assign = DAYS.map((d, dIdx) => periods.map((p, pIdx) => {
+      const src = (dist[st] && dist[st].assign && dist[st].assign[dIdx] && dist[st].assign[dIdx][pIdx]) || [];
+      const committees = [];
+      for (let ci = 0; ci < p.committees; ci++){
+        const pair = src[ci] || [null, null];
+        committees.push([0,1].map(pos => {
+          const nm = pair[pos];
+          return (nm && Object.prototype.hasOwnProperty.call(byName, nm)) ? byName[nm] : null;
+        }));
+      }
+      return {committees};
+    }));
+    const load = new Array(teachers.length).fill(0);
+    let vacant = 0;
+    assign.forEach(days => days.forEach(pp => pp.committees.forEach(arr => arr.forEach(i => {
+      if (i === null) vacant++; else load[i]++;
+    }))));
+    const availDays = teachers.map(t => DAYS.filter(d => isAvailable(t, d, S.saturdayOpen)).length);
+    const daysWorked = teachers.map(() => 0);
+    assign.forEach(days => {
+      const seen = new Set();
+      days.forEach(pp => pp.committees.forEach(arr => arr.forEach(i => { if (i !== null) seen.add(i); })));
+      seen.forEach(i => daysWorked[i]++);
+    });
+    const sol = {stage:st, teachers, load, daysWorked, assign, vacant,
+                 noDuty: load.filter(x => x === 0).length, spread: 0,
+                 periods, saturdayOpen:S.saturdayOpen, availDays};
+    sol.issues = checkSolution(sol);
+    out[st] = sol;
+  });
+  return out;
+}
+
+function restoreFromJSON(txt){
+  let o = null;
+  try { o = JSON.parse(txt); } catch(e){ return {ok:false, msg:'الملف ده مش ملف نسخة صالحة.'}; }
+  if (!o || o.app !== 'sharbas-observer-program' || !o.teachers || !o.teachers.prep)
+    return {ok:false, msg:'الملف ده مش نسخة محفوظة من البرنامج.'};
+  S = {
+    teachers: {prep: Array.isArray(o.teachers.prep) ? o.teachers.prep : [],
+               primary: Array.isArray(o.teachers.primary) ? o.teachers.primary : []},
+    monitors: (o.monitors && o.monitors.prep) ? o.monitors : {prep:['','',''], primary:['','','']},
+    saturdayOpen: !!o.saturdayOpen,
+    manual: o.manual || {}
+  };
+  saveState();
+  if (o.dist && o.dist.prep && o.dist.primary){
+    SOL = rebuildSol(o.dist);
+  } else {
+    SOL = {prep: solveBest('prep', S.teachers.prep, {saturdayOpen:S.saturdayOpen}),
+           primary: solveBest('primary', S.teachers.primary, {saturdayOpen:S.saturdayOpen})};
+  }
+  dirty = false;
+  renderRoster(); buildPages(); renderDaybar(); showPages(); renderLoad(); reportStatus();
+  const when = o.savedAt ? new Date(o.savedAt) : null;
+  return {ok:true, msg:'تم فتح النسخة' + (when ? ' المحفوظة في ' + when.toLocaleString('ar-EG') : '') + '.'};
+}
+
+function setSaveMsg(txt, err){
+  const el = document.getElementById('savemsg');
+  if (!el) return;
+  el.textContent = txt || '';
+  el.className = 'savemsg' + (err ? ' err' : '');
+}
+
+function downloadSave(){
+  if (!SOL) return;
+  const txt = buildSaveFile();
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const name = 'نسخة توزيع الملاحظين ' + d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) +
+               ' ' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+  try {
+    const blob = new Blob([txt], {type:'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    setSaveMsg('اتحفظت نسخة على جهازك باسم: ' + name);
+  } catch(e){
+    setSaveMsg('مش عارف أحفظ الملف: ' + e.message, true);
+  }
+}
+
 /* ==================== التشغيل ==================== */
 document.getElementById('btnRun').onclick = () => run();
 document.getElementById('btnPrint').onclick = () => { if (!SOL) run(); setTimeout(()=>window.print(), 60); };
+document.getElementById('btnSave').onclick = () => downloadSave();
+document.getElementById('btnLoad').onclick = () => document.getElementById('fileLoad').click();
+document.getElementById('fileLoad').onchange = (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const res = restoreFromJSON(String(r.result));
+    setSaveMsg(res.ok ? (res.msg + ' (' + f.name + ')') : res.msg, !res.ok);
+    if (res.ok){ showTab('dist'); }
+  };
+  r.readAsText(f, 'utf-8');
+  e.target.value = '';
+};
+
 document.getElementById('btnReset').onclick = () => {
   if (!confirm('ترجع الأسماء الأصلية وتلغي أي تعديل عملته؟')) return;
   S = defaultState(); saveState(); renderRoster(); renderDaybar(); markDirty();
