@@ -81,6 +81,8 @@
   .mono{font-variant-numeric:tabular-nums}
 
   /* ====== شريط الأيام ====== */
+  .dayhead{font-size:19px;font-weight:800;color:#12264a;margin:2px 0 10px}
+  .dayhead span{color:#b8912f}
   .daybar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .daybar button{background:#fff;border:1px solid #cfd8e6;color:#33456b;font-weight:600;font-size:14px}
   .daybar button.on{background:var(--gold);border-color:#9c7a24;color:#231a05}
@@ -102,6 +104,17 @@
     text-align:center;font-size:15pt;font-weight:700;margin:9px 0 6px;color:var(--navy)
   }
   .pg-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .pg-daybar{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:#eaf0f9;border:1.5px solid #12264a;border-radius:6px;padding:5px 11px;margin-bottom:7px}
+  .pg-day{font-size:15.5pt;font-weight:800;color:#12264a;letter-spacing:.2px}
+  .pg-where{font-size:11pt;font-weight:700;color:#20304f}
+  .pg-subj{text-align:center;font-size:12.5pt;font-weight:700;color:#12264a;margin:2px 0 5px;
+    border-bottom:1.4px dashed #9aa9c2;padding-bottom:4px}
+  .slot-sel{width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;
+    color:inherit;text-align:right;padding:2px 0;cursor:pointer}
+  .slot-sel:focus{outline:2px solid #9db6dd;border-radius:4px}
+  .slot-txt{display:none}
+  table.grid td.nm.manual{background:#fff6d9}
   .chip{border:1.4px solid #12264a;border-radius:5px;padding:2px 10px;font-size:11pt;font-weight:700}
   .pg-exams .exl{display:inline-block;margin-left:12px}
   .pg-exams{
@@ -146,6 +159,9 @@
     }
     .page:last-child{page-break-after:auto;break-after:auto}
     .page[hidden]{display:block !important}
+    .slot-sel{display:none !important}
+    .slot-txt{display:inline !important}
+    table.grid td.nm.manual{background:#fff !important}
     #tab-dist, #tab-dist[hidden]{display:block !important}
   }
 </style>
@@ -173,6 +189,7 @@
   </div>
 
   <div class="status screen" id="status">جاهز — اضغط «وزّع التوزيع».</div>
+  <div class="status screen" id="manualnote" hidden style="border-right-color:#b3261e"></div>
 
   <!-- ============ بيانات المعلمين ============ -->
   <section id="tab-roster" class="tab screen">
@@ -201,6 +218,7 @@
 
   <!-- ============ التوزيع ============ -->
   <section id="tab-dist" class="tab" hidden>
+    <div class="screen dayhead" id="dayhead"></div>
     <div class="daybar screen" id="daybar"></div>
     <div class="screen" id="dayhint" style="color:#5b6b85;font-size:13px;margin:-4px 0 12px"></div>
     <div id="pages"></div>
@@ -228,8 +246,9 @@
         ١. تفتح الملف بدبل كليك، بيشتغل في المتصفح على طول، من غير نت.<br>
         ٢. في «بيانات المعلمين» تعدّل الأسماء والأيام، وتضيف أو تمسح أي معلم.<br>
         ٣. تضغط «وزّع التوزيع» — التوزيع كله بيتبني من جديد في ثانية.<br>
-        ٤. تروح على «التوزيع»، تختار اليوم، وتضغط «طباعة الكل». الـ٢٣ صفحة بتطلع جاهزة، صفحة لكل فترة.<br>
-        ٥. لو عايز PDF: من نافذة الطباعة اختار «Microsoft Print to PDF».
+        ٤. في «التوزيع» تقدر تغيّر أي ملاحظ بنفسك: دوس على اسمه واختار من القايمة. الخانة اللي تعدّلها بتفضل معلّمة بالأصفر، والبرنامج ينبهك لو التغيير خالف قاعدة (مدرس مش من أيام حضوره، أو في لجنة مرتين).<br>
+        ٥. تختار اليوم من الشريط، وتضغط «طباعة الكل». الـ٢٣ صفحة بتطلع جاهزة، صفحة لكل فترة.<br>
+        ٦. لو عايز PDF: من نافذة الطباعة اختار «Microsoft Print to PDF».
       </p>
       <p class="hint">البرنامج بيحفظ أي تعديل تعمله في الأسماء على نفس الجهاز، فمش محتاج تعيد كتابتها كل مرة.</p>
     </div>
@@ -477,47 +496,47 @@ const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAEyCAMAAAC8pPlS
 
 /* ==================== بيانات الامتحانات ==================== */
 const EXAMS = {
-  d1:{ prep:['الصف الأول والثاني الإعدادي — التربية الدينية (٨:٠٠ – ٩:٣٠)'],
-       p1:['الصف الأول الابتدائي — التربية الدينية (٨:٠٠ – ٩:٣٠)',
-           'الصف الثاني الابتدائي — التربية الدينية (٨:٠٠ – ٩:٣٠)',
-           'الصف الثالث الابتدائي — التربية الدينية (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — تكنولوجيا المعلومات ICT (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — تكنولوجيا المعلومات ICT (١٠:٠٠ – ١١:٣٠)',
-           'الصف السادس الابتدائي — التربية الدينية (١٠:٠٠ – ١١:٣٠)'] },
-  d2:{ prep1:['الصف الأول والثاني الإعدادي — التربية الفنية (٨:٠٠ – ١٠:٠٠)'],
-       prep2:['الصف الأول والثاني الإعدادي — الكمبيوتر وتكنولوجيا المعلومات (١٠:٣٠ – ١١:٣٠)'],
-       p1:['الصف الرابع الابتدائي — التربية الدينية (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — التربية الدينية (١٠:٠٠ – ١١:٣٠)',
-           'الصف السادس الابتدائي — تكنولوجيا المعلومات ICT (١٠:٠٠ – ١١:٣٠)'] },
-  d3:{ prep:['الصف الأول والثاني الإعدادي — اللغة العربية (٨:٠٠ – ١٠:٣٠)'],
-       p1:['الصف الأول الابتدائي — اللغة الإنجليزية (٨:٠٠ – ٩:٣٠)',
-           'الصف الثاني الابتدائي — اللغة العربية (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — اللغة الإنجليزية (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — الدراسات الاجتماعية (١٠:٠٠ – ١١:٣٠)',
-           'الصف السادس الابتدائي — الرياضيات (١٠:٠٠ – ١١:٣٠)'] },
-  d4:{ prep:['الصف الأول والثاني الإعدادي — العلوم (٨:٠٠ – ١٠:٠٠)'],
-       p1:['الصف الأول الابتدائي — اللغة العربية (٨:٠٠ – ٩:٣٠)',
-           'الصف الثاني الابتدائي — الرياضيات (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — الدراسات الاجتماعية (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — العلوم (١٠:٠٠ – ١١:٣٠)',
-           'الصف السادس الابتدائي — اللغة الإنجليزية (١٠:٠٠ – ١١:٣٠)'] },
-  d5:{ prep:['الصف الأول والثاني الإعدادي — اللغة الإنجليزية (٨:٠٠ – ١٠:٠٠)'],
-       p1:['الصف الأول الابتدائي — الرياضيات (٨:٠٠ – ٩:٣٠)',
-           'الصف الثاني الابتدائي — اللغة الإنجليزية (٨:٠٠ – ٩:٣٠)',
-           'الصف الثالث الابتدائي — اللغة العربية (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — العلوم (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — الرياضيات (١٠:٠٠ – ١١:٣٠)',
-           'الصف السادس الابتدائي — الدراسات الاجتماعية (١٠:٠٠ – ١١:٣٠)'] },
-  d6:{ prep:['الصف الأول والثاني الإعدادي — الرياضيات (٨:٠٠ – ١٠:٠٠)'],
-       p1:['الصف الثالث الابتدائي — اللغة الإنجليزية (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — الرياضيات (٨:٠٠ – ٩:٣٠)'],
-       p2:['الصف الخامس الابتدائي — اللغة العربية (١٠:٠٠ – ١٢:٣٠)',
-           'الصف السادس الابتدائي — اللغة العربية (١٠:٠٠ – ١٢:٣٠)'] },
-  d7:{ prep:['الصف الأول والثاني الإعدادي — الدراسات الاجتماعية (٨:٠٠ – ١٠:٠٠)'],
-       p1:['الصف الثالث الابتدائي — الرياضيات (٨:٠٠ – ٩:٣٠)',
-           'الصف الرابع الابتدائي — اللغة العربية (٨:٠٠ – ١٠:٣٠)'],
-       p2:['الصف الخامس الابتدائي — اللغة الإنجليزية (١١:٠٠ – ١٢:٣٠)',
-           'الصف السادس الابتدائي — العلوم (١١:٠٠ – ١٢:٣٠)'] }
+  d1:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'التربية الدينية', t:'٨:٠٠ – ٩:٣٠'}],
+       p1:[{g:'الصف الأول الابتدائي', s:'التربية الدينية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثاني الابتدائي', s:'التربية الدينية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثالث الابتدائي', s:'التربية الدينية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'تكنولوجيا المعلومات ICT', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'تكنولوجيا المعلومات ICT', t:'١٠:٠٠ – ١١:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'التربية الدينية', t:'١٠:٠٠ – ١١:٣٠'}] },
+  d2:{ prep1:[{g:'الصف الأول والثاني الإعدادي', s:'التربية الفنية', t:'٨:٠٠ – ١٠:٠٠'}],
+       prep2:[{g:'الصف الأول والثاني الإعدادي', s:'الكمبيوتر وتكنولوجيا المعلومات', t:'١٠:٣٠ – ١١:٣٠'}],
+       p1:[{g:'الصف الرابع الابتدائي', s:'التربية الدينية', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'التربية الدينية', t:'١٠:٠٠ – ١١:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'تكنولوجيا المعلومات ICT', t:'١٠:٠٠ – ١١:٣٠'}] },
+  d3:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'اللغة العربية', t:'٨:٠٠ – ١٠:٣٠'}],
+       p1:[{g:'الصف الأول الابتدائي', s:'اللغة الإنجليزية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثاني الابتدائي', s:'اللغة العربية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'اللغة الإنجليزية', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'الدراسات الاجتماعية', t:'١٠:٠٠ – ١١:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'الرياضيات', t:'١٠:٠٠ – ١١:٣٠'}] },
+  d4:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'العلوم', t:'٨:٠٠ – ١٠:٠٠'}],
+       p1:[{g:'الصف الأول الابتدائي', s:'اللغة العربية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثاني الابتدائي', s:'الرياضيات', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'الدراسات الاجتماعية', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'العلوم', t:'١٠:٠٠ – ١١:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'اللغة الإنجليزية', t:'١٠:٠٠ – ١١:٣٠'}] },
+  d5:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'اللغة الإنجليزية', t:'٨:٠٠ – ١٠:٠٠'}],
+       p1:[{g:'الصف الأول الابتدائي', s:'الرياضيات', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثاني الابتدائي', s:'اللغة الإنجليزية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الثالث الابتدائي', s:'اللغة العربية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'العلوم', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'الرياضيات', t:'١٠:٠٠ – ١١:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'الدراسات الاجتماعية', t:'١٠:٠٠ – ١١:٣٠'}] },
+  d6:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'الرياضيات', t:'٨:٠٠ – ١٠:٠٠'}],
+       p1:[{g:'الصف الثالث الابتدائي', s:'اللغة الإنجليزية', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'الرياضيات', t:'٨:٠٠ – ٩:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'اللغة العربية', t:'١٠:٠٠ – ١٢:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'اللغة العربية', t:'١٠:٠٠ – ١٢:٣٠'}] },
+  d7:{ prep:[{g:'الصف الأول والثاني الإعدادي', s:'الدراسات الاجتماعية', t:'٨:٠٠ – ١٠:٠٠'}],
+       p1:[{g:'الصف الثالث الابتدائي', s:'الرياضيات', t:'٨:٠٠ – ٩:٣٠'},
+           {g:'الصف الرابع الابتدائي', s:'اللغة العربية', t:'٨:٠٠ – ١٠:٣٠'}],
+       p2:[{g:'الصف الخامس الابتدائي', s:'اللغة الإنجليزية', t:'١١:٠٠ – ١٢:٣٠'},
+           {g:'الصف السادس الابتدائي', s:'العلوم', t:'١١:٠٠ – ١٢:٣٠'}] }
 };
 
 const P_LABEL = {
@@ -532,7 +551,7 @@ const PREP_D2 = [
 /* ==================== الحالة ==================== */
 const STORE = 'sharbas-observer-program-v1';
 function defaultState(){
-  const s = {teachers:{prep:[],primary:[]}, monitors:{prep:[],primary:[]}, saturdayOpen:false};
+  const s = {teachers:{prep:[],primary:[]}, monitors:{prep:[],primary:[]}, saturdayOpen:false, manual:{}};
   for (const st of ['prep','primary']){
     s.teachers[st] = DEFAULT_TEACHERS[st].map(t => ({name:t.name, days:(t.days||[]).slice(), excluded:!!t.excluded}));
     s.monitors[st] = DEFAULT_MONITORS[st].slice();
@@ -545,6 +564,7 @@ function loadState(){
     if (!raw) return null;
     const s = JSON.parse(raw);
     if (!s || !s.teachers || !s.teachers.prep) return null;
+    if (!s.manual) s.manual = {};
     return s;
   }catch(e){ return null; }
 }
@@ -619,6 +639,13 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset && t.dataset.ov !== undefined){
+    if (!S.manual) S.manual = {};
+    S.manual[t.dataset.ov] = t.value;
+    saveState();
+    buildPages(); showPages(); renderLoad(); reportStatus();
+    return;
+  }
   if (t.dataset.f === 'excluded'){
     S.teachers[t.dataset.st][+t.dataset.i].excluded = t.checked;
     t.closest('tr').classList.toggle('excluded', t.checked);
@@ -656,6 +683,7 @@ function showTab(name){
 
 /* ==================== التوزيع ==================== */
 function run(seed){
+  if (seed !== 20270102) { S.manual = {}; }
   const base = seed || (Math.floor(Math.random()*1e9)+1);
   SOL = {
     prep: solveBest('prep', S.teachers.prep, {saturdayOpen:S.saturdayOpen}),
@@ -681,9 +709,53 @@ function reportStatus(){
     (bad === 0 ? '<span class="ok">مفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</span>'
                : '<span class="bad">فيه ' + bad + ' ملاحظة تحتاج مراجعة.</span>')
   );
+  const mIss = manualIssues();
+  const note = document.getElementById('manualnote');
+  if (!note) return;
+  if (mIss.length){
+    note.innerHTML = '<span class="bad">تعديل يدوي محتاج مراجعة: ' + esc(mIss.slice(0,3).join(' · ')) +
+      (mIss.length > 3 ? ' … (+' + arNum(mIss.length-3) + ')' : '') + '</span>';
+    note.hidden = false;
+  } else if (manualCount()){
+    note.innerHTML = '<span class="ok">التوزيع متعدّل بإيدك في ' + arNum(manualCount()) + ' خانة.</span> ' +
+      '«وزّع التوزيع» يرجّع التوزيع الأوتوماتيك من الأول.';
+    note.hidden = false;
+  } else { note.hidden = true; note.innerHTML = ''; }
 }
 
 function teacherName(st, i){ return (SOL[st].teachers[i] || {}).name || '—'; }
+
+function manualIssues(){
+  if (!SOL) return [];
+  const out = [];
+  ['prep','primary'].forEach(st => {
+    const sol = SOL[st];
+    const seen = {};
+    for (let d = 0; d < DAYS.length; d++){
+      for (let p = 0; p < sol.periods.length; p++){
+        const com = effectiveCommittees(st, d, p);
+        const inPeriod = {};
+        com.forEach((arr, ci) => {
+          const inC = {};
+          arr.forEach(idx => {
+            if (idx === null || !sol.teachers[idx]) return;
+            const t = sol.teachers[idx];
+            if (!isAvailable(t, DAYS[d], S.saturdayOpen))
+              out.push(t.name + ' مش من أيام حضوره (' + DAYS[d].label + ' ' + arNum(DAYS[d].date) + ')');
+            if (inC[idx]) out.push(t.name + ' مرتين في لجنة ' + arNum(ci+1));
+            inC[idx] = 1;
+            if (inPeriod[idx]) out.push(t.name + ' في أكتر من لجنة في نفس الفترة (' + DAYS[d].label + ')');
+            inPeriod[idx] = 1;
+            const k = idx + '|' + p + '|' + ci;
+            if (seen[k]) out.push(t.name + ' في لجنة ' + arNum(ci+1) + ' في يومين');
+            seen[k] = 1;
+          });
+        });
+      }
+    }
+  });
+  return Array.from(new Set(out));
+}
 
 function monitorFor(st, slotIdx, dayIdx){
   const names = S.monitors[st].filter(n => (n||'').trim());
@@ -694,20 +766,57 @@ function monitorFor(st, slotIdx, dayIdx){
   return names[(k + dayIdx) % names.length] || '';
 }
 
+/* ==================== التعديل اليدوي ==================== */
+function ovKey(st, dIdx, pIdx, ci, pos){ return st+'|'+DAYS[dIdx].key+'|'+pIdx+'|'+ci+'|'+pos; }
+
+function effectiveCommittees(st, dIdx, pIdx){
+  const sol = SOL[st];
+  const base = sol.assign[dIdx][pIdx].committees;
+  return base.map((arr, ci) => arr.map((idx, pos) => {
+    const k = ovKey(st, dIdx, pIdx, ci, pos);
+    if (S.manual && Object.prototype.hasOwnProperty.call(S.manual, k)){
+      const nm = S.manual[k];
+      if (!nm) return null;
+      const i = sol.teachers.findIndex(t => t.name === nm);
+      return i >= 0 ? i : null;
+    }
+    return idx;
+  }));
+}
+function manualCount(){ return S.manual ? Object.keys(S.manual).length : 0; }
+
+function slotCell(st, dIdx, pIdx, ci, pos){
+  const sol = SOL[st];
+  const com = effectiveCommittees(st, dIdx, pIdx);
+  const idx = com[ci][pos];
+  const nm = (idx === null || !sol.teachers[idx]) ? '' : sol.teachers[idx].name;
+  const k = ovKey(st, dIdx, pIdx, ci, pos);
+  const manual = !!(S.manual && Object.prototype.hasOwnProperty.call(S.manual, k));
+  const opts = ['<option value=""'+(!nm ? ' selected' : '')+'>— شاغر —</option>'].concat(
+    sol.teachers.map(t => {
+      const av = isAvailable(t, DAYS[dIdx], S.saturdayOpen);
+      return '<option value="'+esc(t.name)+'"'+(t.name === nm ? ' selected' : '')+'>'+
+             esc(t.name)+(av ? '' : ' (غير متاح)')+'</option>';
+    })
+  ).join('');
+  return '<td class="nm'+(manual ? ' manual' : '')+'">'+
+    '<select class="slot-sel" data-ov="'+esc(k)+'" title="اختر المعلم">'+opts+'</select>'+
+    '<span class="slot-txt">'+(nm ? esc(nm) : '<span class="empty">شاغر</span>')+'</span></td>';
+}
+
 function committeesTable(st, dIdx, pKey){
   const sol = SOL[st];
   let pIdx = sol.periods.findIndex(p => p.key === pKey);
   if (pIdx < 0) pIdx = 0;
   const per = sol.periods[pIdx];
-  const com = sol.assign[dIdx][pIdx].committees;
   let rows = '';
-  com.forEach((arr, ci) => {
-    const a = arr[0] === null ? '<td class="empty">شاغر</td>' : '<td class="nm">'+esc(teacherName(st, arr[0]))+'</td>';
-    const b = arr[1] === null ? '<td class="empty">شاغر</td>' : '<td class="nm">'+esc(teacherName(st, arr[1]))+'</td>';
-    rows += '<tr><td class="num">'+arNum(ci+1)+'</td>'+a+'<td class="sig"></td>'+b+'<td class="sig"></td></tr>';
-  });
-  return '<table class="grid"><thead><tr><th style="width:9%">اللجنة</th><th>الملاحظ الأول</th>'+
-    '<th style="width:17%">التوقيع</th><th>الملاحظ الثاني</th><th style="width:17%">التوقيع</th></tr></thead><tbody>'+
+  for (let ci = 0; ci < per.committees; ci++){
+    rows += '<tr><td class="num">لجنة '+arNum(ci+1)+'</td>'+
+      slotCell(st, dIdx, pIdx, ci, 0)+'<td class="sig"></td>'+
+      slotCell(st, dIdx, pIdx, ci, 1)+'<td class="sig"></td></tr>';
+  }
+  return '<table class="grid"><thead><tr><th style="width:12%">اللجنة</th><th style="width:31%">الملاحظ الأول</th>'+
+    '<th style="width:13%">التوقيع</th><th style="width:31%">الملاحظ الثاني</th><th style="width:13%">التوقيع</th></tr></thead><tbody>'+
     rows+'</tbody></table>';
 }
 
@@ -728,7 +837,7 @@ function reserveLine(st, dIdx, pKey){
   let pIdx = sol.periods.findIndex(p => p.key === pKey);
   if (pIdx < 0) pIdx = 0;
   const assigned = new Set();
-  sol.assign[dIdx][pIdx].committees.forEach(arr => arr.forEach(i => { if (i !== null) assigned.add(i); }));
+  effectiveCommittees(st, dIdx, pIdx).forEach(arr => arr.forEach(i => { if (i !== null) assigned.add(i); }));
   const day = DAYS[dIdx];
   const free = [];
   sol.teachers.forEach((t, i) => {
@@ -747,6 +856,8 @@ function pageHTML(st, dIdx, pKey, pageNo){
   const stage = STAGES[st];
   const exKey = (st === 'prep') ? (day.key === 'd2' ? (pKey === 'p1' ? 'prep1' : 'prep2') : 'prep') : pKey;
   const ex = (EXAMS[day.key] || {})[exKey] || [];
+  const subjects = [];
+  ex.forEach(function(e){ if (subjects.indexOf(e.s) < 0) subjects.push(e.s); });
   const perLabel = st === 'prep'
     ? (day.key === 'd2'
         ? (pKey === 'p1' ? PREP_D2[0].label : PREP_D2[1].label)
@@ -770,12 +881,12 @@ function pageHTML(st, dIdx, pKey, pageNo){
       '</div>'+
     '</div>'+
     '<div class="pg-title">توزيع الملاحظين على اللجان</div>'+
-    '<div class="pg-meta">'+
-      '<span class="chip">'+stage.name+'</span>'+
-      '<span class="chip">'+day.label+' — '+arNum(day.date)+'</span>'+
-      '<span class="chip">'+perLabel+'</span>'+
+    '<div class="pg-daybar">'+
+      '<div class="pg-day">'+day.label+' — '+arNum(day.date)+'</div>'+
+      '<div class="pg-where">'+stage.name+' &nbsp;•&nbsp; '+perLabel+'</div>'+
     '</div>'+
-    (ex.length ? '<div class="pg-exams"><b>الصفوف الممتحنة:</b>'+ex.map(function(t){return '<div class="exl">• '+t+'</div>';}).join('')+'</div>' : '')+
+    (ex.length ? '<div class="pg-subj">'+(subjects.length > 1 ? 'المواد: ' : 'المادة: ')+'<b>'+subjects.join(' · ')+'</b></div>' : '')+
+    (ex.length ? '<div class="pg-exams"><b>الصفوف الممتحنة:</b>'+ex.map(function(t){return '<div class="exl">• '+t.g+': '+t.s+' ('+t.t+')</div>';}).join('')+'</div>' : '')+
     committeesTable(st, dIdx, pKey)+
     '<div class="subhead">مراقبة الأدوار</div>'+
     monitorsTable(st, dIdx, pKey)+
@@ -829,6 +940,11 @@ function buildPages(){
 }
 
 function showPages(){
+  const head = document.getElementById('dayhead');
+  if (head){
+    const dd = DAYS.filter(x => x.key === curDay)[0];
+    head.innerHTML = dd ? ('معاينة يوم <span>'+dd.label+' '+arNum(dd.date)+'</span>') : '';
+  }
   const pages = document.querySelectorAll('#pages .page');
   pages.forEach(p => {
     if (p.dataset.day === curDay) p.removeAttribute('hidden');
@@ -842,7 +958,7 @@ function renderDaybar(){
     '<button data-day="'+d.key+'" class="'+(d.key===curDay?'on':'')+'">'+d.label+' '+arNum(d.date)+'</button>'
   ).join('');
   const hint = document.getElementById('dayhint');
-  if (hint) hint.textContent = 'الطباعة بتطلع ٢٣ صفحة: صفحة تعليمات + ٨ صفحات إعدادي + ١٤ صفحة ابتدائي.';
+  if (hint) hint.innerHTML = 'دوس على أي اسم في اللجان وغيّره من القايمة — التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» يرجّع الأوتوماتيك. الطباعة بتطلع ٢٣ صفحة: تعليمات + ٨ إعدادي + ١٤ ابتدائي.';
 }
 
 /* ==================== النصاب ==================== */
@@ -863,7 +979,7 @@ function renderLoad(){
         }
         const parts = [];
         sol.periods.forEach((p, pIdx) => {
-          const arr = sol.assign[dIdx][pIdx].committees;
+          const arr = effectiveCommittees(st, dIdx, pIdx);
           let hit = null;
           arr.forEach((a, ci) => { if (a.indexOf(i) >= 0) hit = ci+1; });
           if (hit !== null){ parts.push(arNum(hit)); daySet.add(dIdx); }
