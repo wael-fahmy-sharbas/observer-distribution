@@ -46,6 +46,18 @@
   .savehint{color:#5b6b85;font-size:13px;flex:1 1 320px;line-height:1.5}
   .savemsg{font-size:13px;font-weight:700;color:#1c7a3e}
   .savemsg.err{color:#b3261e}
+  .addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .addrow input{padding:7px 9px;border:1px solid #c8d2e2;border-radius:8px;font-family:inherit;font-size:14px}
+  .addrow input[type=text]{min-width:200px}
+  .addrow .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:#3b4d70}
+  #pasteBox{width:100%;font-family:inherit;font-size:14px;line-height:1.9;padding:10px 12px;
+    border:1px solid #c8d2e2;border-radius:10px;resize:vertical;direction:ltr;text-align:left;background:#fbfcfe}
+  .fmt{display:inline-block;background:#eef2f9;border:1px solid #d7dfec;border-radius:6px;
+    padding:2px 8px;margin:3px 0;font-size:13px;color:#12264a;direction:ltr;text-align:left}
+  .impReport{margin-top:10px;border:1px solid #c8d2e2;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.9;background:#fbfcfe}
+  .impReport .okline{color:#1c7a3e;font-weight:700}
+  .impReport .errline{color:#b3261e}
+  .impReport ul{margin:6px 0 0;padding-right:18px}
   .tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
   .tabs button{background:#fff;border:1px solid #cfd8e6;color:#33456b;font-weight:600}
   .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -211,6 +223,36 @@
   <!-- ============ بيانات المعلمين ============ -->
   <section id="tab-roster" class="tab screen">
     <div class="card">
+      <h3>أيام الامتحان</h3>
+      <p class="hint">دي الأيام اللي التوزيع بيشتغل عليها. تضيف يوم بتحدد تاريخه بس، واليوم بيتحدد لوحده من التاريخ.
+        خانة المادة اختيارية وبتظهر في أول كل صفحة لليوم الجديد. لو شلت يوم، التوزيع هيتعاد من غير.</p>
+      <table class="rost" id="daytable"></table>
+      <div class="addrow">
+        <input type="date" id="newDate">
+        <input type="text" id="newSubj" placeholder="المادة (اختياري)">
+        <button class="small" id="btnAddDay">+ إضافة يوم</button>
+        <span id="daymsg" class="savemsg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>استيراد جدول الامتحانات</h3>
+      <p class="hint">بدل ما تضيف الأيام واحد واحد: الصق الجدول هنا، كل يوم في سطر، وبين كل خانة والتانية علامة <b>|</b>.<br>
+        الشكل المطلوب: <span class="fmt">التاريخ | المادة | الصفوف</span> — والصفوف اختيارية بينها فاصلة.<br>
+        مثال جاهز:<br>
+        <span class="fmt">2027-01-14 | اللغة العربية | الصف الأول الإعدادي، الصف الثاني الإعدادي</span><br>
+        <span class="fmt">2027-01-15 | العلوم | الصف الخامس الابتدائي، الصف السادس الابتدائي</span><br>
+        الصفوف بتتوزّع لوحدها: اللي فيه «إعدادي» على صفحات الإعدادي، والخامس والسادس على الفترة الثانية، والباقي على الفترة الأولى.
+        ولو التاريخ موجود أصلاً، اليوم بيتحدّث من السطر الجديد.</p>
+      <textarea id="pasteBox" rows="5" spellcheck="false" placeholder="2027-01-14 | اللغة العربية | الصف الأول الإعدادي، الصف الثاني الإعدادي"></textarea>
+      <div class="addrow">
+        <button class="small" id="btnImport">استيراد الأيام من الجدول</button>
+        <label class="chk"><input type="checkbox" id="impReplace"> استبدال أيام البرنامج بالجدول الملصوق</label>
+      </div>
+      <div id="impReport" class="impReport" hidden></div>
+    </div>
+
+    <div class="card">
       <h3>المرحلة الإعدادية</h3>
       <p class="hint">علّم على أيام حضور المعلم. لو سبت الأيام كلها فاضية، يبقى المعلم متاح كل أيام الامتحانات.
         «مستبعد» يشيله من اللجان كلها من غير ما تمسح اسمه. أي تعديل هنا محتاج ضغطة «وزّع التوزيع» تاني.</p>
@@ -276,7 +318,7 @@
 
 <script>
 /* ================= بيانات ثابتة ================= */
-const DAYS = [
+let DAYS = [
   {key:'d1', wd:'sat', label:'السبت',   date:'2027/01/02'},
   {key:'d2', wd:'sun', label:'الأحد',   date:'2027/01/03'},
   {key:'d3', wd:'sat', label:'السبت',   date:'2027/01/09'},
@@ -285,7 +327,7 @@ const DAYS = [
   {key:'d6', wd:'tue', label:'الثلاثاء',date:'2027/01/12'},
   {key:'d7', wd:'wed', label:'الأربعاء',date:'2027/01/13'}
 ];
-const WDNAME = {sat:'السبت', sun:'الأحد', mon:'الاثنين', tue:'الثلاثاء', wed:'الأربعاء', thu:'الخميس'};
+const WDNAME = {sat:'السبت', sun:'الأحد', mon:'الاثنين', tue:'الثلاثاء', wed:'الأربعاء', thu:'الخميس', fri:'الجمعة'};
 
 const STAGES = {
   prep: {
@@ -561,6 +603,13 @@ const P_LABEL = {
   prep:{ 'p':'الفترة — ٨:٠٠ صباحًا' },
   primary:{ 'p1':'الفترة الأولى — ٨:٠٠ صباحًا', 'p2':'الفترة الثانية — ١٠:٠٠ صباحًا (يوم ١٣ يناير ١١:٠٠)' }
 };
+const DEFAULT_DAYS = DAYS.map(d => ({
+  key: d.key, wd: d.wd, label: d.label, date: d.date,
+  twoPrep: d.key === 'd2',
+  exams: EXAMS[d.key] || null,
+  subject: ''
+}));
+
 const PREP_D2 = [
   {key:'p1', label:'الفترة الأولى — التربية الفنية (٨:٠٠ – ١٠:٠٠)'},
   {key:'p2', label:'الفترة الثانية — الكمبيوتر (١٠:٣٠ – ١١:٣٠)'}
@@ -569,7 +618,8 @@ const PREP_D2 = [
 /* ==================== الحالة ==================== */
 const STORE = 'sharbas-observer-program-v1';
 function defaultState(){
-  const s = {teachers:{prep:[],primary:[]}, monitors:{prep:[],primary:[]}, saturdayOpen:false, manual:{}};
+  const s = {teachers:{prep:[],primary:[]}, monitors:{prep:[],primary:[]}, saturdayOpen:false,
+             manual:{}, days: DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)))};
   for (const st of ['prep','primary']){
     s.teachers[st] = DEFAULT_TEACHERS[st].map(t => ({name:t.name, days:(t.days||[]).slice(), excluded:!!t.excluded}));
     s.monitors[st] = DEFAULT_MONITORS[st].slice();
@@ -583,6 +633,7 @@ function loadState(){
     const s = JSON.parse(raw);
     if (!s || !s.teachers || !s.teachers.prep) return null;
     if (!s.manual) s.manual = {};
+    if (!Array.isArray(s.days) || !s.days.length) s.days = DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)));
     return s;
   }catch(e){ return null; }
 }
@@ -593,6 +644,14 @@ let S = loadState() || defaultState();
 let SOL = null;
 let dirty = true;
 let curDay = 'd1';
+
+function syncDays(){
+  DAYS = S.days.map(d => ({key:d.key, wd:d.wd, label:d.label, date:d.date}));
+  if (!DAYS.some(d => d.key === curDay)) curDay = DAYS.length ? DAYS[0].key : '';
+}
+function totalPages(){
+  return 1 + S.days.reduce((n, d) => n + (d.twoPrep ? 2 : 1) + 2, 0);
+}
 
 /* ==================== أدوات ==================== */
 function el(tag, cls, html){
@@ -689,6 +748,210 @@ function markDirty(){
   setStatus('فيه تعديلات لسه ما اتوزعتش — اضغط «وزّع التوزيع».');
 }
 
+/* ==================== أيام الامتحان ==================== */
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+function daySubjects(d){
+  if (!d.exams) return [];
+  const out = [];
+  ['prep','prep1','prep2','p1','p2'].forEach(k => {
+    (d.exams[k] || []).forEach(e => { if (out.indexOf(e.s) < 0) out.push(e.s); });
+  });
+  return out;
+}
+
+function renderDays(){
+  const tbl = document.getElementById('daytable');
+  if (!tbl) return;
+  const head = '<thead><tr><th style="width:34px">م</th><th style="width:96px">اليوم</th>' +
+    '<th style="width:130px">التاريخ</th><th>المادة</th><th style="width:48px">حذف</th></tr></thead>';
+  let rows = '';
+  S.days.forEach((d, i) => {
+    const editable = !d.exams;
+    const cell = editable
+      ? '<td style="text-align:right;padding:2px 6px"><input type="text" data-daysubj="'+i+'" value="'+esc(d.subject||'')+
+        '" placeholder="المادة" style="width:100%;border:0;background:transparent;font-family:inherit;font-size:14px;text-align:right;padding:6px 4px"></td>'
+      : '<td style="text-align:right;padding:5px 8px;color:#2b3b5c">'+esc(daySubjects(d).join(' · '))+'</td>';
+    rows += '<tr><td>'+(i+1)+'</td><td>'+esc(d.label)+'</td><td class="mono">'+arNum(d.date)+'</td>'+
+      cell+'<td><button class="del" data-delday="'+i+'" title="حذف اليوم">×</button></td></tr>';
+  });
+  tbl.innerHTML = head + '<tbody>' + rows + '</tbody>';
+}
+
+function capacityGap(){
+  const nD = S.days.length;
+  const out = [];
+  ['prep','primary'].forEach(st => {
+    const periods = STAGES[st].periods;
+    const teachers = S.teachers[st].filter(t => !t.excluded && (t.name||'').trim());
+    let cap = 0;
+    teachers.forEach(t => {
+      const av = DAYS.filter(d => isAvailable(t, d, S.saturdayOpen)).length;
+      periods.forEach(p => { cap += Math.min(p.committees, av); });
+    });
+    const demand = periods.reduce((x,p) => x + p.committees*2, 0) * nD;
+    if (cap < demand) out.push((st === 'prep' ? 'الإعدادية' : 'الابتدائية') + ' ناقصة ' + arNum(demand - cap) + ' مكان');
+  });
+  return out;
+}
+
+function addDay(){
+  const dv = document.getElementById('newDate').value;
+  const msg = document.getElementById('daymsg');
+  msg.className = 'savemsg';
+  if (!dv){ msg.textContent = 'اختار التاريخ الأول.'; msg.className = 'savemsg err'; return; }
+  const parts = dv.split('-').map(Number);
+  const y = parts[0], m = parts[1], dd = parts[2];
+  const dt = new Date(y, m-1, dd);
+  const wd = ['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];
+  const date = y + '/' + pad2(m) + '/' + pad2(dd);
+  if (S.days.some(x => x.date === date)){ msg.textContent = 'اليوم ده متضاف بالفعل.'; msg.className = 'savemsg err'; return; }
+  const subj = (document.getElementById('newSubj').value || '').trim();
+  S.days.push({key:'x'+dt.getTime(), wd:wd, label:WDNAME[wd], date:date, twoPrep:false, exams:null, subject:subj});
+  S.days.sort((a,b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  syncDays(); saveState(); renderDays(); renderDaybar();
+  SOL = null; document.getElementById('pages').innerHTML = '';
+  document.getElementById('newDate').value = ''; document.getElementById('newSubj').value = '';
+  const gap = capacityGap();
+  msg.textContent = 'اتضاف ' + WDNAME[wd] + ' ' + arNum(date) + ' — اضغط «وزّع التوزيع» عشان يدخل في التوزيع.';
+  setStatus('اتضاف يوم جديد: <b>' + WDNAME[wd] + ' ' + arNum(date) + '</b> — اضغط «وزّع التوزيع» لإعادة التوزيع على الأيام كلها.' +
+    (gap.length ? ' <span class="bad">خد بالك: ' + gap.join('، ') + ' (كل معلم مالوش نفس اللجنة مرتين). ضيف معلمين أو شيل يوم.</span>' : ''));
+}
+
+function removeDay(i){
+  const d = S.days[i];
+  if (!d) return;
+  if (!confirm('تحذف يوم ' + d.label + ' ' + d.date + '؟ التوزيع هيتعاد من غير اليوم ده.')) return;
+  S.days.splice(i, 1);
+  if (S.manual) Object.keys(S.manual).forEach(k => { if (k.split('|')[1] === d.key) delete S.manual[k]; });
+  syncDays(); saveState(); renderDays(); renderDaybar();
+  SOL = null; document.getElementById('pages').innerHTML = '';
+  setStatus('اتشال يوم <b>' + d.label + ' ' + arNum(d.date) + '</b> — اضغط «وزّع التوزيع» لإعادة التوزيع.');
+}
+
+/* ---------- استيراد جدول الامتحانات ---------- */
+function parseDateAr(s){
+  let t = String(s||'').trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const m = t.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})$/);
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], da = +m[3];
+  if (mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+  const dt = new Date(y, mo-1, da);
+  if (dt.getMonth() !== mo-1 || dt.getDate() !== da) return null;
+  const wd = ['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];
+  return {date: y + '/' + pad2(mo) + '/' + pad2(da), wd: wd, label: WDNAME[wd], ms: dt.getTime()};
+}
+
+function classifyGrade(g){
+  const t = String(g||'');
+  if (t.indexOf('إعداد') >= 0) return 'prep';
+  if (t.indexOf('ابتدائ') >= 0) return (/الخامس|السادس/.test(t)) ? 'p2' : 'p1';
+  return null;
+}
+
+function parseTimetable(txt){
+  const out = {days:{}, errors:[], unclassified:[], total:0, ok:0};
+  String(txt||'').split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line) return;
+    out.total++;
+    const parts = line.split('|').map(x => x.trim());
+    if (parts.length < 2){
+      out.errors.push({n:i+1, why:'السطر محتاج التاريخ والمادة بينهم علامة |', text:line}); return;
+    }
+    const d = parseDateAr(parts[0]);
+    if (!d){ out.errors.push({n:i+1, why:'التاريخ «' + parts[0] + '» مش مفهوم — اكتبه بالشكل 2027-01-14', text:line}); return; }
+    const subject = parts[1] || '';
+    if (!subject){ out.errors.push({n:i+1, why:'مفيش مادة في السطر', text:line}); return; }
+    const grades = (parts[2] || '').split(/[،,؛;]/).map(x => x.trim()).filter(Boolean);
+    if (!out.days[d.date]){
+      out.days[d.date] = {date:d.date, wd:d.wd, label:d.label, ms:d.ms,
+                          subjects:[], exams:{prep:[], p1:[], p2:[]}};
+    }
+    const day = out.days[d.date];
+    if (day.subjects.indexOf(subject) < 0) day.subjects.push(subject);
+    grades.forEach(g => {
+      const st = classifyGrade(g);
+      if (!st){ out.unclassified.push('«' + g + '» (سطر ' + (i+1) + ')'); return; }
+      day.exams[st].push({g:g, s:subject, t:''});
+    });
+    out.ok++;
+  });
+  return out;
+}
+
+function importTimetable(){
+  const box = document.getElementById('pasteBox');
+  const rep = document.getElementById('impReport');
+  const res = parseTimetable(box.value);
+  const replace = document.getElementById('impReplace').checked;
+  const showReport = (html) => { rep.innerHTML = html; rep.hidden = false; };
+
+  if (!res.total){ showReport('<span class="errline">الصندوق فاضي — الصق الجدول الأول.</span>'); return; }
+  if (!res.ok){
+    showReport('<span class="errline">مقدرتش أقرا ولا سطر. اتأكد إن كل سطر فيه التاريخ والمادة بينهم |.</span>' +
+      (res.errors.length ? '<ul>' + res.errors.map(e => '<li class="errline">سطر ' + e.n + ': ' + esc(e.why) + '</li>').join('') + '</ul>' : ''));
+    return;
+  }
+
+  const imported = Object.keys(res.days).map(k => res.days[k]).sort((a,b) => a.ms - b.ms);
+  let added = 0, updated = 0;
+  imported.forEach(d => {
+    const existing = S.days.filter(x => x.date === d.date)[0];
+    const obj = {
+      key: existing ? existing.key : ('x' + d.ms),
+      wd: d.wd, label: d.label, date: d.date,
+      twoPrep: existing ? !!existing.twoPrep : false,
+      subject: d.subjects.join(' · '),
+      exams: {prep: d.exams.prep, p1: d.exams.p1, p2: d.exams.p2}
+    };
+    if (existing){ Object.assign(existing, obj); updated++; }
+    else { S.days.push(obj); added++; }
+  });
+  if (replace){
+    const keep = {};
+    imported.forEach(d => { keep[d.date] = 1; });
+    S.days = S.days.filter(x => keep[x.date]);
+  }
+  S.days.sort((a,b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  syncDays(); saveState(); renderDays(); renderDaybar();
+  SOL = null; document.getElementById('pages').innerHTML = '';
+
+  let html = '<span class="okline">قرأت ' + arNum(res.ok) + ' سطر، وكوّنت ' + arNum(imported.length) + ' يوم' +
+    (added ? ' — جديد: ' + arNum(added) : '') + (updated ? ' — اتحدّث: ' + arNum(updated) : '') + '.</span>' +
+    '<div style="margin-top:6px">الأيام: ' + imported.map(d => d.label + ' ' + arNum(d.date)).join(' · ') + '</div>';
+  if (res.errors.length){
+    html += '<div class="errline" style="margin-top:8px">أسطر مش قادر أقراها (' + arNum(res.errors.length) + '):</div><ul>' +
+      res.errors.map(e => '<li class="errline">سطر ' + arNum(e.n) + ': ' + esc(e.why) + ' — «' + esc(e.text.slice(0,60)) + '»</li>').join('') + '</ul>';
+  }
+  if (res.unclassified.length){
+    html += '<div class="errline" style="margin-top:8px">صفوف مش عارف أحطها في مرحلة (سيبتها برة التفصيل):</div><ul>' +
+      res.unclassified.map(u => '<li class="errline">' + esc(u) + '</li>').join('') + '</ul>';
+  }
+  const gap = capacityGap();
+  if (gap.length){
+    html += '<div class="errline" style="margin-top:8px">خد بالك: ' + gap.join('، ') +
+      ' — لأن كل معلم مالوش نفس اللجنة مرتين. ضيف معلمين أو شيل يوم.</div>';
+  }
+  html += '<div style="margin-top:8px">اضغط «وزّع التوزيع» عشان يوزّع على الأيام الجديدة.</div>';
+  showReport(html);
+  setStatus('الجدول اتقرا: <b>' + arNum(imported.length) + ' يوم</b> — اضغط «وزّع التوزيع» لإعادة التوزيع.');
+}
+
+document.getElementById('btnImport').onclick = () => importTimetable();
+
+document.addEventListener('click', e => {
+  if (e.target.dataset && e.target.dataset.delday !== undefined) removeDay(+e.target.dataset.delday);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.daysubj !== undefined){
+    S.days[+t.dataset.daysubj].subject = t.value;
+    saveState();
+    if (SOL){ buildPages(); showPages(); }
+  }
+});
+
 /* ==================== الشريط والتبويبات ==================== */
 function setStatus(html){ document.getElementById('status').innerHTML = html; }
 function showTab(name){
@@ -701,6 +964,7 @@ function showTab(name){
 
 /* ==================== التوزيع ==================== */
 function run(seed){
+  syncDays();
   if (seed !== 20270102) { S.manual = {}; }
   const base = seed || (Math.floor(Math.random()*1e9)+1);
   SOL = {
@@ -723,7 +987,8 @@ function reportStatus(){
     'تم التوزيع. ' +
     '<b>الإعدادية:</b> ' + (7*12 - p.vacant) + ' تكليف، نصيب المعلم ' + fmt(pl) + ' يوم. ' +
     '<b>الابتدائية:</b> ' + (7*28 - b.vacant) + ' تكليف، نصيب المعلم ' + fmt(bl) + ' فترة (ومعلمين عندهم يوم حضور واحد في الكشف). ' +
-    (vac === 0 ? '<span class="ok">مفيش خانة شاغرة.</span>' : '<span class="bad">فيه ' + vac + ' خانة شاغرة.</span>') + ' ' +
+    (vac === 0 ? '<span class="ok">مفيش خانة شاغرة.</span>'
+               : '<span class="bad">فيه ' + vac + ' خانة شاغرة.</span> ضيف معلمين للمرحلة أو شيل يوم.') + ' ' +
     (bad === 0 ? '<span class="ok">مفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</span>'
                : '<span class="bad">فيه ' + bad + ' ملاحظة تحتاج مراجعة.</span>')
   );
@@ -871,15 +1136,15 @@ function arNum(n){
 
 function pageHTML(st, dIdx, pKey, pageNo){
   const day = DAYS[dIdx];
+  const dd = S.days[dIdx] || {};
   const stage = STAGES[st];
-  const exKey = (st === 'prep') ? (day.key === 'd2' ? (pKey === 'p1' ? 'prep1' : 'prep2') : 'prep') : pKey;
-  const ex = (EXAMS[day.key] || {})[exKey] || [];
+  const exKey = (st === 'prep') ? (dd.twoPrep ? (pKey === 'p1' ? 'prep1' : 'prep2') : 'prep') : pKey;
+  const ex = (dd.exams && dd.exams[exKey]) ? dd.exams[exKey] : [];
   const subjects = [];
-  ex.forEach(function(e){ if (subjects.indexOf(e.s) < 0) subjects.push(e.s); });
+  if (dd.subject) subjects.push(dd.subject);
+  else ex.forEach(function(e){ if (subjects.indexOf(e.s) < 0) subjects.push(e.s); });
   const perLabel = st === 'prep'
-    ? (day.key === 'd2'
-        ? (pKey === 'p1' ? PREP_D2[0].label : PREP_D2[1].label)
-        : P_LABEL.prep['p'])
+    ? (dd.twoPrep ? (pKey === 'p1' ? PREP_D2[0].label : PREP_D2[1].label) : P_LABEL.prep['p'])
     : P_LABEL.primary[pKey];
   return ''+
   '<div class="page" data-day="'+day.key+'" data-stage="'+st+'">'+
@@ -903,19 +1168,19 @@ function pageHTML(st, dIdx, pKey, pageNo){
       '<div class="pg-day">'+day.label+' — '+arNum(day.date)+'</div>'+
       '<div class="pg-where">'+stage.name+' &nbsp;•&nbsp; '+perLabel+'</div>'+
     '</div>'+
-    (ex.length ? '<div class="pg-subj">'+(subjects.length > 1 ? 'المواد: ' : 'المادة: ')+'<b>'+subjects.join(' · ')+'</b></div>' : '')+
-    (ex.length ? '<div class="pg-exams"><b>الصفوف الممتحنة:</b>'+ex.map(function(t){return '<div class="exl">• '+t.g+': '+t.s+' ('+t.t+')</div>';}).join('')+'</div>' : '')+
+    (subjects.length ? '<div class="pg-subj">'+(subjects.length > 1 ? 'المواد: ' : 'المادة: ')+'<b>'+subjects.join(' · ')+'</b></div>' : '')+
+    (ex.length ? '<div class="pg-exams"><b>الصفوف الممتحنة:</b>'+ex.map(function(t){return '<div class="exl">• '+t.g+': '+t.s+(t.t ? ' ('+t.t+')' : '')+'</div>';}).join('')+'</div>' : '')+
     committeesTable(st, dIdx, pKey)+
     '<div class="subhead">مراقبة الأدوار</div>'+
     monitorsTable(st, dIdx, pKey)+
     '<div class="reserve"><b>غير المكلفين في هذه الفترة (احتياطي):</b> '+esc(reserveLine(st, dIdx, pKey))+'</div>'+
-    '<div class="pg-foot"><span>مسؤول التوزيع: ..............................</span><span>مدير المدرسة: ..............................</span><span>صفحة '+arNum(pageNo)+' من ٢٣</span></div>'+
+    '<div class="pg-foot"><span>مسؤول التوزيع: ..............................</span><span>مدير المدرسة: ..............................</span><span>صفحة '+arNum(pageNo)+' من '+arNum(totalPages())+'</span></div>'+
   '</div>';
 }
 
 function infoPageHTML(){
   const rows = [
-    'أيام الامتحان سبعة: السبت ٢٠٢٧/٠١/٠٢، الأحد ٢٠٢٧/٠١/٠٣، السبت ٢٠٢٧/٠١/٠٩، الأحد ٢٠٢٧/٠١/١٠، الاثنين ٢٠٢٧/٠١/١١، الثلاثاء ٢٠٢٧/٠١/١٢، الأربعاء ٢٠٢٧/٠١/١٣.',
+    'أيام الامتحان ' + arNum(S.days.length) + ': ' + S.days.map(d => d.label + ' ' + arNum(d.date)).join('، ') + '.',
     'الإعدادية: ٦ لجان × ملاحظين = ١٢ ملاحظًا، و٣ مراقبي أدوار. الابتدائية: الفترة الأولى ٨ لجان × ملاحظين = ١٦، والفترة الثانية ٦ لجان × ملاحظين = ١٢، أي ٢٨ مكانًا كل يوم.',
     'الفترة الأولى للصفوف من الأول إلى الرابع (٨:٠٠)، والفترة الثانية للخامس والسادس (١٠:٠٠، ويوم ١٣ يناير ١١:٠٠). المعلم ممكن يكون في لجنة صباحية ولجنة مسائية مختلفة في نفس اليوم.',
     'مفيش معلم بيتكرر في نفس اللجنة في نفس الفترة خلال أيام الامتحانات السبعة.',
@@ -945,7 +1210,8 @@ function buildPages(){
   let out = infoPageHTML();
   let n = 2;
   DAYS.forEach((day, dIdx) => {
-    if (day.key === 'd2'){
+    const dd = S.days[dIdx] || {};
+    if (dd.twoPrep){
       out += pageHTML('prep', dIdx, 'p1', n++);
       out += pageHTML('prep', dIdx, 'p2', n++);
     } else {
@@ -976,7 +1242,12 @@ function renderDaybar(){
     '<button data-day="'+d.key+'" class="'+(d.key===curDay?'on':'')+'">'+d.label+' '+arNum(d.date)+'</button>'
   ).join('');
   const hint = document.getElementById('dayhint');
-  if (hint) hint.innerHTML = 'دوس على أي اسم في اللجان وغيّره من القايمة — التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» يرجّع الأوتوماتيك. الطباعة بتطلع ٢٣ صفحة: تعليمات + ٨ إعدادي + ١٤ ابتدائي.';
+  if (hint){
+    const prepPages = S.days.reduce((n,d) => n + (d.twoPrep ? 2 : 1), 0);
+    const primPages = S.days.length * 2;
+    hint.innerHTML = 'دوس على أي اسم في اللجان وغيّره من القايمة — التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» يرجّع الأوتوماتيك. ' +
+      'الطباعة بتطلع ' + arNum(totalPages()) + ' صفحة: تعليمات + ' + arNum(prepPages) + ' إعدادي + ' + arNum(primPages) + ' ابتدائي.';
+  }
 }
 
 /* ==================== النصاب ==================== */
@@ -1029,6 +1300,7 @@ function buildSaveFile(){
     version: 1,
     savedAt: new Date().toISOString(),
     saturdayOpen: S.saturdayOpen,
+    days: S.days,
     teachers: S.teachers,
     monitors: S.monitors,
     manual: S.manual || {},
@@ -1087,8 +1359,10 @@ function restoreFromJSON(txt){
                primary: Array.isArray(o.teachers.primary) ? o.teachers.primary : []},
     monitors: (o.monitors && o.monitors.prep) ? o.monitors : {prep:['','',''], primary:['','','']},
     saturdayOpen: !!o.saturdayOpen,
-    manual: o.manual || {}
+    manual: o.manual || {},
+    days: (Array.isArray(o.days) && o.days.length) ? o.days : DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)))
   };
+  syncDays();
   saveState();
   if (o.dist && o.dist.prep && o.dist.primary){
     SOL = rebuildSol(o.dist);
@@ -1097,7 +1371,7 @@ function restoreFromJSON(txt){
            primary: solveBest('primary', S.teachers.primary, {saturdayOpen:S.saturdayOpen})};
   }
   dirty = false;
-  renderRoster(); buildPages(); renderDaybar(); showPages(); renderLoad(); reportStatus();
+  renderRoster(); renderDays(); buildPages(); renderDaybar(); showPages(); renderLoad(); reportStatus();
   const when = o.savedAt ? new Date(o.savedAt) : null;
   return {ok:true, msg:'تم فتح النسخة' + (when ? ' المحفوظة في ' + when.toLocaleString('ar-EG') : '') + '.'};
 }
@@ -1154,7 +1428,10 @@ document.getElementById('btnReset').onclick = () => {
 };
 
 renderRoster();
+renderDays();
+document.getElementById('btnAddDay').onclick = () => addDay();
 showTab('roster');
+syncDays();
 run(20270102);
 showTab('roster');
 </script>
