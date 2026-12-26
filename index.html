@@ -49,6 +49,14 @@
   .addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
   .addrow input{padding:7px 9px;border:1px solid #c8d2e2;border-radius:8px;font-family:inherit;font-size:14px}
   .addrow input[type=text]{min-width:200px}
+  .addrow .datelbl{font-weight:700;color:#12264a;font-size:14px}
+  .addrow input#newDate{width:126px;min-width:126px;direction:ltr;text-align:center;
+    letter-spacing:.4px;font-variant-numeric:tabular-nums;font-size:15px}
+  .addrow input#newDate::placeholder{color:#8fa0bb;direction:ltr;letter-spacing:.4px}
+  .addrow .datebox{display:flex;align-items:center;gap:7px}
+  .addrow .cal{display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;color:#12264a}
+  .nativehide{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0}
+  .datehint{margin-top:6px}
   .addrow .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:#3b4d70}
   #pasteBox{width:100%;font-family:inherit;font-size:14px;line-height:1.9;padding:10px 12px;
     border:1px solid #c8d2e2;border-radius:10px;resize:vertical;direction:ltr;text-align:left;background:#fbfcfe}
@@ -234,11 +242,17 @@
         خانة المادة اختيارية وبتظهر في أول كل صفحة لليوم الجديد. لو شلت يوم، التوزيع هيتعاد من غير.</p>
       <table class="rost" id="daytable"></table>
       <div class="addrow">
-        <input type="date" id="newDate">
+        <span class="datebox">
+          <label class="datelbl" for="newDate">التاريخ</label>
+          <input type="text" id="newDate" dir="ltr" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="2027-01-14">
+          <button type="button" class="small cal" id="btnPickDate" aria-label="اختيار التاريخ من التقويم" title="اختيار من التقويم"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 10.2h18M8 3.2v3.6M16 3.2v3.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+        </span>
+        <input type="date" id="newDateNative" class="nativehide" tabindex="-1" aria-hidden="true">
         <input type="text" id="newSubj" placeholder="المادة (اختياري)">
         <button class="small" id="btnAddDay">+ إضافة يوم</button>
         <span id="daymsg" class="savemsg"></span>
       </div>
+      <p class="hint datehint">اكتب التاريخ بالشكل ده: <span class="fmt">2027-01-14</span> — سنة، بعدها شهر، بعدها يوم. أو دوس على زر التقويم واختار التاريخ.</p>
     </div>
 
     <div class="card">
@@ -815,14 +829,40 @@ function capacityGap(){
   return out;
 }
 
+function normDigits(v){
+  return String(v == null ? '' : v)
+    .replace(/[\u0660-\u0669]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)))
+    .replace(/[\u06F0-\u06F9]/g, c => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
+}
+
+function parseDateInput(raw){
+  const s = normDigits(raw).trim().replace(/[\/\\.,]/g, '-').replace(/\s+/g, '');
+  if (!s) return null;
+  const p = s.split('-').filter(x => x !== '');
+  if (p.length !== 3) return null;
+  if (!p.every(x => /^[0-9]{1,4}$/.test(x))) return null;
+  let y, m, d;
+  if (p[0].length === 4){ y = +p[0]; m = +p[1]; d = +p[2]; }
+  else if (p[2].length === 4){ d = +p[0]; m = +p[1]; y = +p[2]; }
+  else return null;
+  if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, m-1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m-1 || dt.getDate() !== d) return null;
+  return {y:y, m:m, d:d, dt:dt};
+}
+
 function addDay(){
   const dv = document.getElementById('newDate').value;
   const msg = document.getElementById('daymsg');
   msg.className = 'savemsg';
-  if (!dv){ msg.textContent = 'اختار التاريخ الأول.'; msg.className = 'savemsg err'; return; }
-  const parts = dv.split('-').map(Number);
-  const y = parts[0], m = parts[1], dd = parts[2];
-  const dt = new Date(y, m-1, dd);
+  if (!String(dv||'').trim()){ msg.textContent = 'اكتب التاريخ الأول بالشكل 2027-01-14.'; msg.className = 'savemsg err'; return; }
+  const parsed = parseDateInput(dv);
+  if (!parsed){
+    msg.textContent = 'التاريخ مش مفهوم. اكتبه بالشكل 2027-01-14 (سنة-شهر-يوم).';
+    msg.className = 'savemsg err'; return;
+  }
+  const y = parsed.y, m = parsed.m, dd = parsed.d;
+  const dt = parsed.dt;
   const wd = ['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];
   const date = y + '/' + pad2(m) + '/' + pad2(dd);
   if (S.days.some(x => x.date === date)){ msg.textContent = 'اليوم ده متضاف بالفعل.'; msg.className = 'savemsg err'; return; }
@@ -832,6 +872,7 @@ function addDay(){
   syncDays(); saveState(); renderDays(); renderDaybar();
   SOL = null; document.getElementById('pages').innerHTML = '';
   document.getElementById('newDate').value = ''; document.getElementById('newSubj').value = '';
+  const nat = document.getElementById('newDateNative'); if (nat) nat.value = '';
   const gap = capacityGap();
   msg.textContent = 'اتضاف ' + WDNAME[wd] + ' ' + arNum(date) + ' — اضغط «وزّع التوزيع» عشان يدخل في التوزيع.';
   setStatus('اتضاف يوم جديد: <b>' + WDNAME[wd] + ' ' + arNum(date) + '</b> — اضغط «وزّع التوزيع» لإعادة التوزيع على الأيام كلها.' +
@@ -1500,6 +1541,29 @@ document.getElementById('btnReset').onclick = () => {
 renderRoster();
 renderDays();
 document.getElementById('btnAddDay').onclick = () => addDay();
+
+/* حقل التاريخ: كتابة يدوية واضحة + زر تقويم اختياري */
+(function(){
+  const txt = document.getElementById('newDate');
+  const nat = document.getElementById('newDateNative');
+  const btn = document.getElementById('btnPickDate');
+  if (btn && nat){
+    btn.onclick = function(){
+      try{
+        if (typeof nat.showPicker === 'function') nat.showPicker();
+        else nat.click();
+      }catch(e){ try{ nat.click(); }catch(e2){} }
+    };
+    nat.onchange = function(){ if (nat.value) txt.value = nat.value; };
+  }
+  if (txt){
+    txt.onblur = function(){
+      const p = parseDateInput(txt.value);
+      if (p) txt.value = p.y + '-' + pad2(p.m) + '-' + pad2(p.d);
+    };
+    txt.onkeydown = function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); addDay(); } };
+  }
+})();
 showTab('roster');
 syncDays();
 run(20270102);
