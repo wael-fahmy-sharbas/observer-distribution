@@ -680,17 +680,17 @@ function loadState(){
     const raw = localStorage.getItem(STORE);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    if (!s || !s.teachers || !s.teachers.prep) return null;
-    if (!s.manual) s.manual = {};
-    if (!s.groundMode) s.groundMode = 'rotate';
-    if (!Array.isArray(s.days) || !s.days.length) s.days = DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)));
-    return s;
+    if (!s || typeof s !== 'object') return null;
+    return normalizeState(s);
   }catch(e){ return null; }
 }
 function saveState(){
   try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){}
 }
-let S = loadState() || defaultState();
+let S = (function(){
+  try { return normalizeState(loadState() || defaultState()); }
+  catch(e){ try { return defaultState(); } catch(e2){ return {teachers:{prep:[],primary:[]}, monitorList:{prep:[],primary:[]}, saturdayOpen:false, manual:{}, groundMode:'rotate', days:[]}; } }
+})();
 let SOL = null;
 let dirty = true;
 let curDay = 'd1';
@@ -717,19 +717,63 @@ function arDate(d){ return d.date.replace(/\//g, '/'); }
 
 /* ==================== بيانات المعلمين ==================== */
 function migrateMonitors(o){
-  if (o && o.monitorList && o.monitorList.prep) return o.monitorList;
+  const def = () => ({
+    prep: DEFAULT_MONITOR_LIST.prep.map(m => ({name:m.name, floors:m.floors.slice()})),
+    primary: DEFAULT_MONITOR_LIST.primary.map(m => ({name:m.name, floors:m.floors.slice()}))
+  });
+  const src = (o && o.monitorList && typeof o.monitorList === 'object') ? o.monitorList : null;
+  const oldNames = (o && o.monitors && typeof o.monitors === 'object') ? o.monitors : null;
+  if (!src && !oldNames) return def();
   const map = {prep:['ground','p_first','p_third'], primary:['b_second','b_third','b_admin']};
   const out = {prep:[], primary:[]};
   ['prep','primary'].forEach(st => {
-    const names = (o && o.monitors && o.monitors[st]) || [];
-    names.forEach((n, i) => {
-      const nm = trimName(n);
-      if (nm) out[st].push({name: nm, floors: map[st][i] ? [map[st][i]] : []});
-    });
+    if (src){
+      const arr = Array.isArray(src[st]) ? src[st] : [];
+      arr.forEach(m => {
+        if (!m || typeof m !== 'object') return;
+        const nm = trimName(m.name);
+        const floors = Array.isArray(m.floors) ? m.floors.filter(f => FLOORS.some(x => x.key === f)) : [];
+        if (!nm && !floors.length) return;
+        out[st].push({name: nm, floors: floors});
+      });
+    } else {
+      const names = Array.isArray(oldNames[st]) ? oldNames[st] : [];
+      names.forEach((n, i) => {
+        const nm = trimName(n);
+        if (nm) out[st].push({name: nm, floors: map[st][i] ? [map[st][i]] : []});
+      });
+    }
   });
-  if (!out.prep.length && !out.primary.length)
-    return {prep: DEFAULT_MONITOR_LIST.prep.map(m=>({name:m.name,floors:m.floors.slice()})),
-            primary: DEFAULT_MONITOR_LIST.primary.map(m=>({name:m.name,floors:m.floors.slice()}))};
+  if (!out.prep.length && !out.primary.length) return def();
+  return out;
+}
+
+/* أي حالة محفوظة — قديمة أو ناقصة — بتتظبط هنا قبل ما الصفحة ترسم */
+function normalizeState(raw){
+  const s = (raw && typeof raw === 'object') ? raw : {};
+  const out = {
+    teachers: {prep:[], primary:[]},
+    monitorList: null,
+    saturdayOpen: !!s.saturdayOpen,
+    manual: (s.manual && typeof s.manual === 'object' && !Array.isArray(s.manual)) ? s.manual : {},
+    groundMode: s.groundMode || 'rotate',
+    days: (Array.isArray(s.days) && s.days.length) ? s.days.filter(d => d && d.key && d.wd) : DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)))
+  };
+  if (!out.days.length) out.days = DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)));
+  ['prep','primary'].forEach(st => {
+    const arr = (s.teachers && Array.isArray(s.teachers[st])) ? s.teachers[st] : null;
+    if (!arr){
+      out.teachers[st] = DEFAULT_TEACHERS[st].map(t => ({name:t.name, days:(t.days||[]).slice(), excluded:!!t.excluded}));
+      return;
+    }
+    out.teachers[st] = arr.filter(t => t && typeof t === 'object').map(t => ({
+      name: typeof t.name === 'string' ? t.name : '',
+      days: Array.isArray(t.days) ? t.days.slice() : [],
+      excluded: !!t.excluded,
+      avail: (t.avail && typeof t.avail === 'object' && !Array.isArray(t.avail)) ? t.avail : undefined
+    }));
+  });
+  out.monitorList = migrateMonitors(s);
   return out;
 }
 
@@ -1699,15 +1743,7 @@ function restoreFromJSON(txt){
   try { o = JSON.parse(txt); } catch(e){ return {ok:false, msg:'الملف ده مش ملف نسخة صالحة.'}; }
   if (!o || o.app !== 'sharbas-observer-program' || !o.teachers || !o.teachers.prep)
     return {ok:false, msg:'الملف ده مش نسخة محفوظة من البرنامج.'};
-  S = {
-    teachers: {prep: Array.isArray(o.teachers.prep) ? o.teachers.prep : [],
-               primary: Array.isArray(o.teachers.primary) ? o.teachers.primary : []},
-    monitorList: migrateMonitors(o),
-    saturdayOpen: !!o.saturdayOpen,
-    manual: o.manual || {},
-    groundMode: o.groundMode || 'rotate',
-    days: (Array.isArray(o.days) && o.days.length) ? o.days : DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)))
-  };
+  S = normalizeState(o);
   syncDays();
   saveState();
   if (o.dist && o.dist.prep && o.dist.primary){
@@ -1773,8 +1809,11 @@ document.getElementById('btnReset').onclick = () => {
   S = defaultState(); saveState(); renderRoster(); renderDaybar(); markDirty();
 };
 
-renderRoster();
-renderDays();
+try { renderRoster(); renderDays(); }
+catch(e){
+  S = defaultState(); saveState();
+  try { renderRoster(); renderDays(); } catch(e2){}
+}
 document.getElementById('btnAddDay').onclick = () => addDay();
 
 /* حقل التاريخ: كتابة يدوية واضحة + زر تقويم اختياري */
