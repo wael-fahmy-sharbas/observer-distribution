@@ -145,6 +145,9 @@
   .slot-txt{display:none}
   table.grid td.nm.manual{background:#fff6d9}
   .stag{font-size:.82em;color:#4a5a78;font-weight:400}
+  .shortfall{margin-top:6px;border:1px solid #e0b4ae;background:#fff6f4;border-radius:8px;padding:6px 10px;
+    font-size:13px;line-height:1.7;color:#7a1d16}
+  .shortfall .shortnote{display:block;color:#8a3a33;font-size:12.5px}
   .restline{font-size:9.8pt;color:#2b3b5c;margin-top:4px;padding:3px 8px;border:1px dashed #b9c6da;border-radius:5px;background:#fbfcfe}
   .restline.cross{background:#fffdf3;border-color:#e0d4ae;color:#6a5520}
   .monmode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid #e3e9f2}
@@ -362,12 +365,14 @@ const STAGES = {
   },
   primary: {
     key:'primary', name:'المرحلة الابتدائية',
-    periods:[{key:'p1', label:'الفترة الأولى', committees:8},
+    periods:[{key:'p1', label:'الفترة الأولى', committees:10},
              {key:'p2', label:'الفترة الثانية', committees:6}],
     monitors:[
+      {role:'مبنى الإذاعة — الدور الأرضي (لجان ١ و٢) — مشترك', shared:true},
       {role:'مبنى الإذاعة — الدور الثاني (لجان ٣ و٤)'},
       {role:'مبنى الإذاعة — الدور الثالث (لجان ٥ و٦)'},
-      {role:'مبنى الإدارة — الدور الثاني (لجان ٧ و٨)', period:'p1'}
+      {role:'مبنى الإدارة — الدور الثاني (لجان ٧ و٨)', period:'p1'},
+      {role:'مبنى الإدارة — الدور الثالث (لجان ٩ و١٠)', period:'p1'}
     ]
   }
 };
@@ -419,7 +424,7 @@ const DEFAULT_TEACHERS = {
 
 const DEFAULT_MONITORS = {
   prep: ['اميمه عبد العزيز سليمان','عصام عبده حسين','فتحيه حسن الأبيض'],
-  primary: ['سحر محمد محمد خضر','ميمي حامد مرزوق الطحان','صباح عبد العليم يوسف']
+  primary: ['سحر محمد محمد خضر','ميمي حامد مرزوق الطحان','صباح عبد العليم يوسف','','']
 };
 
 /* ================= عشوائية ================= */
@@ -714,7 +719,7 @@ function renderRoster(){
   m.innerHTML = ['prep','primary'].map(st =>
     '<div style="margin:6px 0 12px"><div style="font-weight:700;margin-bottom:6px">'+
     (st==='prep'?'مراقبو أدوار الإعدادية':'مراقبو أدوار الابتدائية')+'</div>'+
-    [0,1,2].map(k => '<input type="text" data-mon="'+st+'" data-k="'+k+'" value="'+esc(S.monitors[st][k]||'')+'" '+
+    STAGES[st].monitors.map((mm, k) => '<input type="text" data-mon="'+st+'" data-k="'+k+'" value="'+esc(S.monitors[st][k]||'')+'" '+
       'style="width:32%;margin-left:6px;padding:7px 9px;border:1px solid #c8d2e2;border-radius:8px;font-family:inherit;font-size:14px" placeholder="اسم المراقب '+(k+1)+'">').join('')+
     '</div>'
   ).join('') +
@@ -1036,6 +1041,29 @@ function run(seed){
   buildPages(); renderDaybar(); showPages(); renderLoad(); reportStatus();
 }
 
+function periodGap(){
+  const out = [];
+  ['prep','primary'].forEach(st => {
+    const sol = SOL[st]; if (!sol) return;
+    STAGES[st].periods.forEach(p => {
+      const need = p.committees * 2;
+      let minAvail = Infinity, worst = null;
+      DAYS.forEach(d => {
+        const av = sol.teachers.filter(t => isAvailable(t, d, S.saturdayOpen)).length;
+        if (av < minAvail){ minAvail = av; worst = d; }
+      });
+      if (minAvail < need) out.push({stage:st, label:p.label, need:need, minAvail:minAvail, short:need-minAvail, worst:worst});
+    });
+  });
+  return out;
+}
+
+function demandOf(st){
+  let s = 0;
+  STAGES[st].periods.forEach(p => { s += p.committees * 2; });
+  return s * S.days.length;
+}
+
 function reportStatus(){
   if (!SOL) return;
   const p = SOL.prep, b = SOL.primary;
@@ -1043,15 +1071,40 @@ function reportStatus(){
   const vac = p.vacant + b.vacant;
   const pick = (sol) => sol.load.filter((x,i)=> sol.availDays[i] >= 3);
   const pl = pick(p), bl = pick(b);
-  const fmt = a => a.length ? (Math.min.apply(null,a) + '–' + Math.max.apply(null,a)) : '—';
+  const fmt = a => a.length ? (arNum(Math.min.apply(null,a)) + '–' + arNum(Math.max.apply(null,a))) : '—';
   setStatus(
     'تم التوزيع. ' +
-    '<b>الإعدادية:</b> ' + (7*12 - p.vacant) + ' تكليف، نصيب المعلم ' + fmt(pl) + ' يوم. ' +
-    '<b>الابتدائية:</b> ' + (7*28 - b.vacant) + ' تكليف، نصيب المعلم ' + fmt(bl) + ' فترة (ومعلمين عندهم يوم حضور واحد في الكشف). ' +
+    '<b>الإعدادية:</b> ' + arNum(demandOf('prep') - p.vacant) + ' تكليف، نصيب المعلم ' + fmt(pl) + ' يوم. ' +
+    '<b>الابتدائية:</b> ' + arNum(demandOf('primary') - b.vacant) + ' تكليف، نصيب المعلم ' + fmt(bl) + ' فترة (ومعلمين عندهم يوم حضور واحد في الكشف). ' +
     (vac === 0 ? '<span class="ok">مفيش خانة شاغرة.</span>'
-               : '<span class="bad">فيه ' + vac + ' خانة شاغرة.</span> ضيف معلمين للمرحلة أو شيل يوم.') + ' ' +
+               : '<span class="bad">فيه ' + arNum(vac) + ' خانة شاغرة.</span> ضيف معلمين للمرحلة أو شيل يوم.') + ' ' +
     (bad === 0 ? '<span class="ok">مفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</span>'
-               : '<span class="bad">فيه ' + bad + ' ملاحظة تحتاج مراجعة.</span>')
+               : '<span class="bad">فيه ' + arNum(bad) + ' ملاحظة تحتاج مراجعة.</span>') +
+    (function(){
+      const g = periodGap();
+      if (!g.length) return '';
+      return '<div class="shortfall"><b>ناقص معلمين:</b> ' + g.map(function(x){
+        return (x.stage === 'prep' ? 'الإعدادية' : 'الابتدائية') + ' — ' + x.label + ': كل يوم محتاجة ' +
+          arNum(x.need) + ' ملاحظ، وأقل عدد متاح في اليوم ' + arNum(x.minAvail) + ' (يوم ' + x.worst.label +
+          ') → ناقصة <b>' + arNum(x.short) + ' معلمين</b>';
+      }).join(' · ') + ' <span class="shortnote">يعني ضيف ' + arNum(Math.max.apply(null, g.map(x=>x.short))) +
+      ' معلم في المرحلة دي، أو شيل يوم، أو قلّل اللجان.</span></div>';
+    })() +
+    (function(){
+      const t = monitorTotals();
+      const gap = monitorGap();
+      if (!gap.length){
+        return '<div class="shortfall" style="border-color:#b9d3bd;background:#f5fbf6;color:#1c5c34">' +
+          '<b>مراقبو الأدوار:</b> كل دور له مراقب — ' + arNum(t.morningFloors) + ' أدوار الصبح و' +
+          arNum(t.morningPeople) + ' مراقب، والفترة الثانية ' + arNum(t.p2Floors) + ' أدوار و' + arNum(t.p2People) + ' مراقب.</div>';
+      }
+      return '<div class="shortfall" style="border-color:#e0d4ae;background:#fffdf3;color:#6a5520">' +
+        '<b>مراقب دور ناقص: ' + arNum(gap.length) + '</b> — ' + gap.join(' · ') + '. ' +
+        'الفترة الصباحية فيها ' + arNum(t.morningFloors) + ' دور و' + arNum(t.morningPeople) + ' مراقب، ' +
+        'والفترة الثانية ' + arNum(t.p2Floors) + ' أدوار و' + arNum(t.p2People) + ' مراقب. ' +
+        'السطر بيطلع في الكشف مكتوب عليه «محتاج مراقب» — ضيف الاسم في «بيانات المعلمين» تحت «مراقبو الأدوار» ' +
+        'وهيتوزّع لوحده على الأدوار بالتبادل.</div>';
+    })()
   );
   const mIss = manualIssues();
   const note = document.getElementById('manualnote');
@@ -1101,28 +1154,100 @@ function manualIssues(){
   return Array.from(new Set(out));
 }
 
+function mNames(st){ return S.monitors[st].map(n => (n||'').trim()).filter(Boolean); }
+
+function rotList(arr, off){
+  return arr.map((_, k) => arr[(off + k) % arr.length]);
+}
+
+/* توزيع مراقبي الأدوار: كل دور له مراقب، والاسم بيلف على الأدوار يوم بيوم */
 function monitorPlan(dIdx){
-  const prep = S.monitors.prep.map(n => (n||'').trim()).filter(Boolean);
-  const prim = S.monitors.primary.map(n => (n||'').trim()).filter(Boolean);
+  const P = mNames('prep'), B = mNames('primary');
   const mode = S.groundMode || 'rotate';
-  const plan = {prep:{}, primary:{}};
+  const prepFloors = STAGES.prep.monitors.filter(m => !m.shared).length;
+  const primFloors = STAGES.primary.monitors.filter(m => !m.shared && (!m.period || m.period === 'p1')).length;
+  const prepSpare = P.length - prepFloors;
+  const primSpare = B.length - primFloors;
+  let groundBy;
+  if (mode === 'prep') groundBy = 'prep';
+  else if (mode === 'primary') groundBy = 'primary';
+  else groundBy = (prepSpare >= primSpare) ? 'prep' : 'primary';
+  if (groundBy === 'prep' && !P.length) groundBy = 'primary';
+  if (groundBy === 'primary' && !B.length) groundBy = 'prep';
+
+  const pRot = rotList(P, dIdx), bRot = rotList(B, dIdx);
+  const plan = {prep:{}, primary:{}, primary2:{}};
+
+  let pStart = 0;
+  if (groundBy === 'prep'){
+    if (pRot.length) plan.prep[0] = {name: pRot[0], stage: 'prep'};
+    pStart = 1;
+  } else if (bRot.length){
+    plan.prep[0] = {name: bRot[0], stage: 'primary'};
+  }
+  let k = 0;
   for (let si = 1; si < STAGES.prep.monitors.length; si++){
-    if (si < prep.length) plan.prep[si] = {name: prep[(si + dIdx) % prep.length], stage:'prep'};
+    if (pStart + k < pRot.length) plan.prep[si] = {name: pRot[pStart + k], stage: 'prep'};
+    k++;
   }
-  for (let si = 0; si < STAGES.primary.monitors.length; si++){
-    if (si < prim.length) plan.primary[si] = {name: prim[(si + dIdx) % prim.length], stage:'primary'};
+
+  let bStart = 0;
+  if (groundBy === 'primary'){
+    if (bRot.length) plan.primary[0] = {name: bRot[0], stage: 'primary'};
+    bStart = 1;
+  } else if (pRot.length){
+    plan.primary[0] = {name: pRot[0], stage: 'prep'};
   }
-  const usePrimary = (mode === 'primary') || (mode === 'rotate' && dIdx % 2 === 1);
-  if (usePrimary && prim.length){
-    plan.prep[0] = {name: prim[dIdx % prim.length], stage:'primary'};
-    if (prep.length) plan.primary[0] = {name: prep[dIdx % prep.length], stage:'prep'};
-    else delete plan.primary[0];
-  } else if (prep.length){
-    plan.prep[0] = {name: prep[dIdx % prep.length], stage:'prep'};
-  } else if (prim.length){
-    plan.prep[0] = {name: prim[dIdx % prim.length], stage:'primary'};
-  }
+  let kk = 0;
+  STAGES.primary.monitors.forEach((m, si) => {
+    if (si === 0) return;
+    if (m.period && m.period !== 'p1') return;
+    if (bStart + kk < bRot.length) plan.primary[si] = {name: bRot[bStart + kk], stage: 'primary'};
+    kk++;
+  });
+
+  STAGES.primary.monitors.forEach((m, si) => {
+    if (m.period && m.period !== 'p2') return;
+    if (si < bRot.length) plan.primary2[si] = {name: bRot[si], stage: 'primary'};
+  });
   return plan;
+}
+
+function planFor(plan, st, pKey){
+  if (st === 'primary' && pKey === 'p2') return plan.primary2;
+  return plan[st];
+}
+
+/* الأدوار اللي ملهاش مراقب */
+function monitorGap(){
+  const plan = monitorPlan(0);
+  const out = [];
+  let sharedSeen = false;
+  const walk = (st, map, pKey) => {
+    STAGES[st].monitors.forEach((m, si) => {
+      if (m.period && m.period !== pKey) return;
+      if (map[si]) return;
+      if (m.shared){ if (sharedSeen) return; sharedSeen = true; }
+      out.push((st === 'prep' ? 'الإعدادية' : 'الابتدائية') + ' — ' + m.role);
+    });
+  };
+  walk('prep', plan.prep, 'p');
+  walk('primary', plan.primary, 'p1');
+  walk('primary', plan.primary2, 'p2');
+  return out;
+}
+
+function monitorTotals(){
+  const P = mNames('prep'), B = mNames('primary');
+  const prepFloors = STAGES.prep.monitors.length;
+  const primP1 = STAGES.primary.monitors.filter(m => !m.period || m.period === 'p1').length;
+  const primP2 = STAGES.primary.monitors.filter(m => !m.period || m.period === 'p2').length;
+  const morningFloors = prepFloors + primP1 - 1;
+  return {
+    morningFloors: morningFloors, morningPeople: P.length + B.length,
+    morningShort: Math.max(0, morningFloors - (P.length + B.length)),
+    p2Floors: primP2, p2People: B.length, p2Short: Math.max(0, primP2 - B.length)
+  };
 }
 
 /* ==================== التعديل اليدوي ==================== */
@@ -1181,17 +1306,19 @@ function committeesTable(st, dIdx, pKey){
 
 function restingLine(st, dIdx, pKey){
   const plan = monitorPlan(dIdx);
-  const names = S.monitors[st].map(n => (n||'').trim()).filter(Boolean);
+  const map = planFor(plan, st, pKey);
+  const names = mNames(st);
   const onPage = new Set();
   STAGES[st].monitors.forEach((m, si) => {
     if (m.period && m.period !== pKey) return;
-    const a = plan[st][si];
+    const a = map[si];
     if (a) onPage.add(a.name);
   });
   const other = (st === 'prep') ? 'primary' : 'prep';
+  const otherMap = (st === 'prep') ? plan.primary : plan.prep;
   const elsewhere = new Set();
-  Object.keys(plan[other] || {}).forEach(si => {
-    const a = plan[other][si];
+  Object.keys(otherMap).forEach(si => {
+    const a = otherMap[si];
     if (a && a.stage === st) elsewhere.add(a.name);
   });
   const off = names.filter(n => !onPage.has(n) && !elsewhere.has(n));
@@ -1202,15 +1329,16 @@ function restingLine(st, dIdx, pKey){
 function monitorsTable(st, dIdx, pKey){
   const stage = STAGES[st];
   const plan = monitorPlan(dIdx);
+  const map = planFor(plan, st, pKey);
   let rows = '';
   stage.monitors.forEach((m, si) => {
     if (m.period && m.period !== pKey) return;
-    const a = plan[st][si];
+    const a = map[si];
     let nm;
     if (!a){
-      nm = '<span class="empty">محتاج اسم</span>';
+      nm = '<span class="empty">محتاج مراقب</span>';
     } else {
-      const tag = (m.shared || a.stage !== st)
+      const tag = (a.stage !== st)
         ? ' <span class="stag">(' + (a.stage === 'prep' ? 'إعدادي' : 'ابتدائي') + ')</span>' : '';
       nm = esc(a.name) + tag;
     }
@@ -1290,7 +1418,7 @@ function pageHTML(st, dIdx, pKey, pageNo){
 function infoPageHTML(){
   const rows = [
     'أيام الامتحان ' + arNum(S.days.length) + ': ' + S.days.map(d => d.label + ' ' + arNum(d.date)).join('، ') + '.',
-    'الإعدادية: ٦ لجان × ملاحظين = ١٢ ملاحظًا، و٣ مراقبي أدوار. الابتدائية: الفترة الأولى ٨ لجان × ملاحظين = ١٦، والفترة الثانية ٦ لجان × ملاحظين = ١٢، أي ٢٨ مكانًا كل يوم.',
+    'الإعدادية: ٦ لجان × ملاحظين = ١٢ ملاحظًا، و٣ مراقبي أدوار. الابتدائية: الفترة الأولى ١٠ لجان × ملاحظين = ٢٠، والفترة الثانية ٦ لجان × ملاحظين = ١٢، أي ٣٢ مكانًا كل يوم.',
     'الفترة الأولى للصفوف من الأول إلى الرابع (٨:٠٠)، والفترة الثانية للخامس والسادس (١٠:٠٠، ويوم ١٣ يناير ١١:٠٠). المعلم ممكن يكون في لجنة صباحية ولجنة مسائية مختلفة في نفس اليوم.',
     'مفيش معلم بيتكرر في نفس اللجنة في نفس الفترة خلال أيام الامتحانات السبعة.',
     'يوم ٣ يناير في الإعدادية فيه فترتان: التربية الفنية ٨:٠٠–١٠:٠٠، ثم الكمبيوتر ١٠:٣٠–١١:٣٠، والفريق نفسه بيخدمهما.',
@@ -1467,7 +1595,7 @@ function restoreFromJSON(txt){
   S = {
     teachers: {prep: Array.isArray(o.teachers.prep) ? o.teachers.prep : [],
                primary: Array.isArray(o.teachers.primary) ? o.teachers.primary : []},
-    monitors: (o.monitors && o.monitors.prep) ? o.monitors : {prep:['','',''], primary:['','','']},
+    monitors: (o.monitors && o.monitors.prep) ? o.monitors : {prep:['','',''], primary:['','','','']},
     saturdayOpen: !!o.saturdayOpen,
     manual: o.manual || {},
     groundMode: o.groundMode || 'rotate',
