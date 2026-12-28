@@ -148,8 +148,6 @@
   .shortfall{margin-top:6px;border:1px solid #e0b4ae;background:#fff6f4;border-radius:8px;padding:6px 10px;
     font-size:13px;line-height:1.7;color:#7a1d16}
   .shortfall .shortnote{display:block;color:#8a3a33;font-size:12.5px}
-  .restline{font-size:9.8pt;color:#2b3b5c;margin-top:4px;padding:3px 8px;border:1px dashed #b9c6da;border-radius:5px;background:#fbfcfe}
-  .restline.cross{background:#fffdf3;border-color:#e0d4ae;color:#6a5520}
   .monmode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid #e3e9f2}
   .monmode select{padding:6px 10px;border:1px solid #c8d2e2;border-radius:8px;font-family:inherit;font-size:14px}
   .monmode .mhint{color:#5b6b85;font-size:13px;flex:1 1 280px;line-height:1.6}
@@ -1125,27 +1123,31 @@ function teacherName(st, i){ return (SOL[st].teachers[i] || {}).name || '—'; }
 function manualIssues(){
   if (!SOL) return [];
   const out = [];
+  const seenCommittee = {};
+  const perPeriod = {};
   ['prep','primary'].forEach(st => {
     const sol = SOL[st];
-    const seen = {};
+    if (!sol) return;
     for (let d = 0; d < DAYS.length; d++){
       for (let p = 0; p < sol.periods.length; p++){
-        const com = effectiveCommittees(st, d, p);
-        const inPeriod = {};
+        const com = effectiveNames(st, d, p);
         com.forEach((arr, ci) => {
           const inC = {};
-          arr.forEach(idx => {
-            if (idx === null || !sol.teachers[idx]) return;
-            const t = sol.teachers[idx];
-            if (!isAvailable(t, DAYS[d], S.saturdayOpen))
-              out.push(t.name + ' مش من أيام حضوره (' + DAYS[d].label + ' ' + arNum(DAYS[d].date) + ')');
-            if (inC[idx]) out.push(t.name + ' مرتين في لجنة ' + arNum(ci+1));
-            inC[idx] = 1;
-            if (inPeriod[idx]) out.push(t.name + ' في أكتر من لجنة في نفس الفترة (' + DAYS[d].label + ')');
-            inPeriod[idx] = 1;
-            const k = idx + '|' + p + '|' + ci;
-            if (seen[k]) out.push(t.name + ' في لجنة ' + arNum(ci+1) + ' في يومين');
-            seen[k] = 1;
+          arr.forEach(cell => {
+            if (!cell) return;
+            const nm = cell.name;
+            const f = findTeacherAnywhere(nm);
+            if (f && !isAvailable(f.t, DAYS[d], S.saturdayOpen))
+              out.push(nm + ' مش من أيام حضوره (' + DAYS[d].label + ' ' + arNum(DAYS[d].date) + ')');
+            if (inC[nm]) out.push(nm + ' مرتين في لجنة ' + arNum(ci+1));
+            inC[nm] = 1;
+            const pp = nm + '|' + d + '|' + p;
+            perPeriod[pp] = (perPeriod[pp] || 0) + 1;
+            if (perPeriod[pp] === 2) out.push(nm + ' في أكتر من لجنة في نفس الفترة (' + DAYS[d].label + ')');
+            const kc = nm + '|' + st + '|' + p + '|' + ci;
+            if (seenCommittee[kc] !== undefined && seenCommittee[kc] !== d)
+              out.push(nm + ' في لجنة ' + arNum(ci+1) + ' في يومين');
+            if (seenCommittee[kc] === undefined) seenCommittee[kc] = d;
           });
         });
       }
@@ -1253,6 +1255,53 @@ function monitorTotals(){
 /* ==================== التعديل اليدوي ==================== */
 function ovKey(st, dIdx, pIdx, ci, pos){ return st+'|'+DAYS[dIdx].key+'|'+pIdx+'|'+ci+'|'+pos; }
 
+function trimName(n){ return String(n == null ? '' : n).trim(); }
+
+/* المعلم ممكن يكون في الإعدادي أو الابتدائي — البحث في المرحلتين */
+function findTeacherAnywhere(name){
+  const n = trimName(name);
+  if (!n) return null;
+  for (const st of ['prep','primary']){
+    const arr = S.teachers[st] || [];
+    for (let i = 0; i < arr.length; i++){
+      if (trimName(arr[i].name) === n) return {stage: st, idx: i, t: arr[i]};
+    }
+  }
+  return null;
+}
+
+/* كل المعلمين المتاحين للاختيار اليدوي من المرحلتين */
+function allTeachersForPicker(){
+  const out = [];
+  ['prep','primary'].forEach(st => {
+    (S.teachers[st] || []).forEach(t => {
+      const n = trimName(t.name);
+      if (!n || t.excluded) return;
+      if (out.some(x => x.name === n)) return;
+      out.push({name: n, stage: st, days: t.days || []});
+    });
+  });
+  return out;
+}
+
+/* أسماء الملاحظين في كل خانة بعد التعديل اليدوي (مع المرحلة الأصلية) */
+function effectiveNames(st, dIdx, pIdx){
+  const sol = SOL[st];
+  const base = sol.assign[dIdx][pIdx].committees;
+  return base.map((arr, ci) => arr.map((idx, pos) => {
+    const k = ovKey(st, dIdx, pIdx, ci, pos);
+    if (S.manual && Object.prototype.hasOwnProperty.call(S.manual, k)){
+      const nm = trimName(S.manual[k]);
+      if (!nm) return null;
+      const f = findTeacherAnywhere(nm);
+      if (!f) return null;
+      return {name: nm, stage: f.stage};
+    }
+    if (idx === null || !sol.teachers[idx]) return null;
+    return {name: sol.teachers[idx].name, stage: st};
+  }));
+}
+
 function effectiveCommittees(st, dIdx, pIdx){
   const sol = SOL[st];
   const base = sol.assign[dIdx][pIdx].committees;
@@ -1270,22 +1319,26 @@ function effectiveCommittees(st, dIdx, pIdx){
 function manualCount(){ return S.manual ? Object.keys(S.manual).length : 0; }
 
 function slotCell(st, dIdx, pIdx, ci, pos){
-  const sol = SOL[st];
-  const com = effectiveCommittees(st, dIdx, pIdx);
-  const idx = com[ci][pos];
-  const nm = (idx === null || !sol.teachers[idx]) ? '' : sol.teachers[idx].name;
+  const com = effectiveNames(st, dIdx, pIdx);
+  const cell = com[ci][pos];
+  const nm = cell ? cell.name : '';
   const k = ovKey(st, dIdx, pIdx, ci, pos);
   const manual = !!(S.manual && Object.prototype.hasOwnProperty.call(S.manual, k));
-  const opts = ['<option value=""'+(!nm ? ' selected' : '')+'>— شاغر —</option>'].concat(
-    sol.teachers.map(t => {
-      const av = isAvailable(t, DAYS[dIdx], S.saturdayOpen);
-      return '<option value="'+esc(t.name)+'"'+(t.name === nm ? ' selected' : '')+'>'+
-             esc(t.name)+(av ? '' : ' (غير متاح)')+'</option>';
-    })
-  ).join('');
+  const day = DAYS[dIdx];
+  const all = allTeachersForPicker();
+  const optFor = (x) => {
+    const av = isAvailable({name: x.name, days: x.days}, day, S.saturdayOpen);
+    return '<option value="'+esc(x.name)+'"'+(x.name === nm ? ' selected' : '')+'>'+
+      esc(x.name)+(av ? '' : ' (غير متاح)')+'</option>';
+  };
+  const opts = '<option value=""'+(!nm ? ' selected' : '')+'>— شاغر —</option>'+
+    '<optgroup label="الإعدادي">'+all.filter(x => x.stage === 'prep').map(optFor).join('')+'</optgroup>'+
+    '<optgroup label="الابتدائي">'+all.filter(x => x.stage === 'primary').map(optFor).join('')+'</optgroup>';
+  const tag = (cell && cell.stage !== st)
+    ? ' <span class="stag">(' + (cell.stage === 'prep' ? 'إعدادي' : 'ابتدائي') + ')</span>' : '';
   return '<td class="nm'+(manual ? ' manual' : '')+'">'+
-    '<select class="slot-sel" data-ov="'+esc(k)+'" title="اختر المعلم">'+opts+'</select>'+
-    '<span class="slot-txt">'+(nm ? esc(nm) : '<span class="empty">شاغر</span>')+'</span></td>';
+    '<select class="slot-sel" data-ov="'+esc(k)+'" title="اختر المعلم — من الإعدادي أو الابتدائي">'+opts+'</select>'+
+    '<span class="slot-txt">'+(nm ? esc(nm)+tag : '<span class="empty">شاغر</span>')+'</span></td>';
 }
 
 function committeesTable(st, dIdx, pKey){
@@ -1302,28 +1355,6 @@ function committeesTable(st, dIdx, pKey){
   return '<table class="grid"><thead><tr><th style="width:12%">اللجنة</th><th style="width:31%">الملاحظ الأول</th>'+
     '<th style="width:13%">التوقيع</th><th style="width:31%">الملاحظ الثاني</th><th style="width:13%">التوقيع</th></tr></thead><tbody>'+
     rows+'</tbody></table>';
-}
-
-function restingLine(st, dIdx, pKey){
-  const plan = monitorPlan(dIdx);
-  const map = planFor(plan, st, pKey);
-  const names = mNames(st);
-  const onPage = new Set();
-  STAGES[st].monitors.forEach((m, si) => {
-    if (m.period && m.period !== pKey) return;
-    const a = map[si];
-    if (a) onPage.add(a.name);
-  });
-  const other = (st === 'prep') ? 'primary' : 'prep';
-  const otherMap = (st === 'prep') ? plan.primary : plan.prep;
-  const elsewhere = new Set();
-  Object.keys(otherMap).forEach(si => {
-    const a = otherMap[si];
-    if (a && a.stage === st) elsewhere.add(a.name);
-  });
-  const off = names.filter(n => !onPage.has(n) && !elsewhere.has(n));
-  const cross = names.filter(n => !onPage.has(n) && elsewhere.has(n));
-  return {off: off, cross: cross, other: other};
 }
 
 function monitorsTable(st, dIdx, pKey){
@@ -1344,25 +1375,25 @@ function monitorsTable(st, dIdx, pKey){
     }
     rows += '<tr><td class="nm">'+esc(m.role)+'</td><td class="nm">'+nm+'</td><td class="sig"></td></tr>';
   });
-  const rest = restingLine(st, dIdx, pKey);
-  const otherName = (rest.other === 'prep') ? 'الإعدادي' : 'الابتدائي';
   return '<table class="grid mon" style="font-size:10.5pt"><thead><tr><th>الدور</th><th>اسم مراقب الدور</th>'+
-    '<th style="width:20%">التوقيع</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    (rest.off.length ? '<div class="restline"><b>مستريح في الفترة دي:</b> ' + rest.off.join(' · ') + '</div>' : '')+
-    (rest.cross.length ? '<div class="restline cross"><b>على دور المرحلة التانية النهاردة (' + otherName + '):</b> ' + rest.cross.join(' · ') + '</div>' : '');
+    '<th style="width:20%">التوقيع</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 
 function reserveLine(st, dIdx, pKey){
   const sol = SOL[st];
   let pIdx = sol.periods.findIndex(p => p.key === pKey);
   if (pIdx < 0) pIdx = 0;
-  const assigned = new Set();
-  effectiveCommittees(st, dIdx, pIdx).forEach(arr => arr.forEach(i => { if (i !== null) assigned.add(i); }));
+  const busy = new Set();
+  ['prep','primary'].forEach(other => {
+    const s2 = SOL[other];
+    if (!s2 || !s2.periods[pIdx]) return;
+    effectiveNames(other, dIdx, pIdx).forEach(arr => arr.forEach(c => { if (c) busy.add(c.name); }));
+  });
   const day = DAYS[dIdx];
   const free = [];
-  sol.teachers.forEach((t, i) => {
+  sol.teachers.forEach(t => {
     if (!isAvailable(t, day, S.saturdayOpen)) return;
-    if (!assigned.has(i)) free.push(t.name);
+    if (!busy.has(trimName(t.name))) free.push(t.name);
   });
   return free.length ? free.join(' · ') : 'مفيش — كل المتاحين مكلفين في الفترة دي.';
 }
@@ -1482,7 +1513,7 @@ function renderDaybar(){
   if (hint){
     const prepPages = S.days.reduce((n,d) => n + (d.twoPrep ? 2 : 1), 0);
     const primPages = S.days.length * 2;
-    hint.innerHTML = 'دوس على أي اسم في اللجان وغيّره من القايمة — التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» يرجّع الأوتوماتيك. ' +
+    hint.innerHTML = 'دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه بيظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» يرجّع الأوتوماتيك. ' +
       'الطباعة بتطلع ' + arNum(totalPages()) + ' صفحة: تعليمات + ' + arNum(prepPages) + ' إعدادي + ' + arNum(primPages) + ' ابتدائي.';
   }
 }
@@ -1505,10 +1536,20 @@ function renderLoad(){
         }
         const parts = [];
         sol.periods.forEach((p, pIdx) => {
-          const arr = effectiveCommittees(st, dIdx, pIdx);
-          let hit = null;
-          arr.forEach((a, ci) => { if (a.indexOf(i) >= 0) hit = ci+1; });
-          if (hit !== null){ parts.push(arNum(hit)); daySet.add(dIdx); }
+          let hit = null, borrowed = false;
+          effectiveNames(st, dIdx, pIdx).forEach((a, ci) => {
+            a.forEach(c => { if (c && c.name === t.name) hit = ci+1; });
+          });
+          if (hit === null){
+            ['prep','primary'].forEach(other => {
+              const s2 = SOL[other];
+              if (other === st || !s2 || !s2.periods[pIdx]) return;
+              effectiveNames(other, dIdx, pIdx).forEach((a, ci) => {
+                a.forEach(c => { if (c && c.name === t.name){ hit = ci+1; borrowed = true; } });
+              });
+            });
+          }
+          if (hit !== null){ parts.push(arNum(hit) + (borrowed ? '+' : '')); daySet.add(dIdx); }
           else parts.push('—');
         });
         cells += '<td>'+(parts.join(' / '))+'</td>';
@@ -1517,7 +1558,8 @@ function renderLoad(){
         cells+'<td><b>'+arNum(daySet.size)+'</b></td><td><b>'+arNum(sol.load[i])+'</b></td></tr>';
     });
     document.getElementById('load-'+st).innerHTML =
-      '<table class="rost">'+head+'<tbody>'+rows+'</tbody></table>';
+      '<table class="rost">'+head+'<tbody>'+rows+'</tbody></table>'+
+      '<p class="hint" style="margin-top:6px">العلامة <b>+</b> جنب رقم اللجنة معناها إنه مكلّف في لجنة من المرحلة التانية في الفترة دي.</p>';
   });
 }
 
@@ -1528,8 +1570,8 @@ function buildSaveFile(){
     const sol = SOL[st];
     dist[st] = {
       assign: DAYS.map((d, dIdx) => sol.periods.map((p, pIdx) =>
-        effectiveCommittees(st, dIdx, pIdx).map(arr =>
-          arr.map(i => (i === null || !sol.teachers[i]) ? null : sol.teachers[i].name))))
+        effectiveNames(st, dIdx, pIdx).map(arr =>
+          arr.map(c => c ? c.name : null))))
     };
   });
   return JSON.stringify({
