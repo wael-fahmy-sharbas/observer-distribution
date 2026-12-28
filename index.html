@@ -757,9 +757,20 @@ function normalizeState(raw){
     saturdayOpen: !!s.saturdayOpen,
     manual: (s.manual && typeof s.manual === 'object' && !Array.isArray(s.manual)) ? s.manual : {},
     groundMode: s.groundMode || 'rotate',
-    days: (Array.isArray(s.days) && s.days.length) ? s.days.filter(d => d && d.key && d.wd) : DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)))
+    days: []
   };
-  if (!out.days.length) out.days = DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)));
+  const savedDays = (Array.isArray(s.days) ? s.days : []).filter(d => d && d.key && d.wd);
+  const baseDays = DEFAULT_DAYS.map(d => JSON.parse(JSON.stringify(d)));
+  if (!savedDays.length){
+    out.days = baseDays;
+  } else {
+    out.days = savedDays.slice();
+    // أي يوم من أيام الامتحان السبعة ناقص في النسخة المحفوظة بيتكمّل من قائمة البرنامج
+    baseDays.forEach(d => {
+      if (!out.days.some(x => x.key === d.key)) out.days.push(JSON.parse(JSON.stringify(d)));
+    });
+    out.days.sort((a,b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  }
   ['prep','primary'].forEach(st => {
     const arr = (s.teachers && Array.isArray(s.teachers[st])) ? s.teachers[st] : null;
     if (!arr){
