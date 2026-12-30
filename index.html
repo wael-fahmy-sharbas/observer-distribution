@@ -35,7 +35,9 @@ main{max-width:1180px;margin:0 auto;padding:16px}
 .card p{line-height:1.9;margin:6px 0}
 table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 th,td{border:1px solid #cfd9e2;padding:6px 8px;text-align:center}
-th{background:#0b2a4a;color:#fff}
+th{background:#0b2a4a;color:#fff;font-weight:800}
+/* عناوين جدول التوزيع واسم اللجنة بخط عريض غامق بطلب وائل */
+.comm-table th,.mon-table th{font-weight:800}
 td input[type=text],td input[type=number],td input[type=date],td input[type=time]{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:5px 6px;font-family:inherit;font-size:14px;text-align:center}
 td input[type=checkbox]{width:18px;height:18px;accent-color:#0b2a4a}
 textarea{width:100%;min-height:110px;border:1px solid #b9c8d6;border-radius:8px;padding:10px;font-family:inherit;font-size:14px;line-height:1.8}
@@ -104,7 +106,7 @@ footer b{color:#ffd977}
 .modal h3{margin:0 0 10px;color:#0b2a4a}
 .modal label{font-size:13px;font-weight:bold;display:block;margin:8px 0 4px}
 .modal select,.modal input[type=text]{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
-.comm-name{font-weight:bold;font-size:15px}
+.comm-name{font-weight:800;color:#000;font-size:15px}
 .seat-range{font-size:13px;font-weight:bold;color:#0b2a4a;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
 .seat-quick{display:none;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-top:5px;font-size:11px;color:#555;white-space:nowrap}
 .seat-quick.open{display:flex}
@@ -151,6 +153,8 @@ footer b{color:#ffd977}
   /* خط طباعة أكبر بطلب وائل، وكل مرحلة/فترة بكل لجانها في ورقة واحدة */
   .page table{margin:3px 0;font-size:14px;line-height:1.35}
   .page th,.page td{padding:3.5px 5px}
+  .page th{font-weight:800}
+  .page .comm-name{font-weight:800;color:#000}
   .page tr{page-break-inside:avoid}
   .page .comm-table col:nth-child(1){width:40% !important}
   .page .comm-table col:nth-child(2){width:20% !important}
@@ -294,7 +298,7 @@ footer b{color:#ffd977}
     </div>
     <div class="card">
       <h2>أرقام جلوس اللجان</h2>
-      <p>كل لجنة فيها <b>مجموعتين</b>. في <b>المرحلة الإعدادية الصفان مكتوبان جاهزين</b> في كل لجنة: المجموعة الأولى «الصف الأول الإعدادي» والمجموعة الثانية «الصف الثاني الإعدادي»، <b>وأرقام جلوس لجان الإعدادي من ١ إلى ٦ مدخلة جاهزة</b> في كل الأيام وتقدر تعدّلها لو احتجت. مثال: لجنة ١ — «الصف الأول الإعدادي: أرقام الجلوس من ٦٥٠ إلى ٦٦٩»، والمجموعة الثانية تحتها «الصف الثاني الإعدادي: أرقام الجلوس من ٨٠٠ إلى ٨١٧». وفي <b>الابتدائية الفترة الأولى (الصباحية)</b> أرقام الجلوس مدخلة جاهزة كمان: لجان ١ إلى ٥ فيها «الصف الأول الابتدائي» و«الصف الثالث الابتدائي»، ولجان ٦ إلى ١٠ فيها «الصف الثاني الابتدائي» و«الصف الرابع الابتدائي»، مثال لجنة ١: «الصف الأول الابتدائي: أرقام الجلوس من ١ إلى ١٩» وتحتها «الصف الثالث الابتدائي: أرقام الجلوس من ٢٠٠ إلى ٢١٧». وفي <b>الابتدائية الفترة الثانية (المسائية)</b> لجان ١ إلى ٦ فيها «الصف الخامس الابتدائي» و«الصف السادس الابتدائي» وأرقامها مدخلة جاهزة كمان، مثال لجنة ١: «الصف الخامس الابتدائي: أرقام الجلوس من ٥٠٠ إلى ٥١٧» و«الصف السادس الابتدائي: أرقام الجلوس من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي رقم أو صف لو احتجت. كل مجموعة هتظهر <b>مرة واحدة بس</b> تحت اسم اللجنة في التوزيع، و<b>في الطباعة</b> كمان (طباعة هذا اليوم وطباعة الكل)، ولو لسه ما دخلتش أرقام مش هيظهر سطر فاضي.</p>
+      <p>كل لجنة فيها <b>مجموعتين</b>. في <b>المرحلة الإعدادية الصفان مكتوبان جاهزين</b> في كل لجنة: المجموعة الأولى «ص١ ع» والمجموعة الثانية «ص٢ ع»، <b>وأرقام جلوس لجان الإعدادي من ١ إلى ٦ مدخلة جاهزة</b> في كل الأيام وتقدر تعدّلها لو احتجت. مثال: لجنة ١ — «ص١ ع من ٦٥٠ إلى ٦٦٩»، والمجموعة الثانية تحتها «ص٢ ع من ٨٠٠ إلى ٨١٧». وفي <b>الابتدائية الفترة الأولى (الصباحية)</b> أرقام الجلوس مدخلة جاهزة كمان: لجان ١ إلى ٥ فيها «ص١ ب» و«ص٣ ب»، ولجان ٦ إلى ١٠ فيها «ص٢ ب» و«ص٤ ب»، مثال لجنة ١: «ص١ ب من ١ إلى ١٩» وتحتها «ص٣ ب من ٢٠٠ إلى ٢١٧». وفي <b>الابتدائية الفترة الثانية (المسائية)</b> لجان ١ إلى ٦ فيها «ص٥ ب» و«ص٦ ب» وأرقامها مدخلة جاهزة كمان، مثال لجنة ١: «ص٥ ب من ٥٠٠ إلى ٥١٧» و«ص٦ ب من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي رقم أو صف لو احتجت. كل مجموعة هتظهر <b>مرة واحدة بس</b> تحت اسم اللجنة في التوزيع، و<b>في الطباعة</b> كمان (طباعة هذا اليوم وطباعة الكل)، ولو لسه ما دخلتش أرقام مش هيظهر سطر فاضي.</p>
       <p>الاختيار الافتراضي «كل الأيام» يعني الأرقام دي ثابتة في كل أيام الامتحانات. ولو أرقام يوم معين مختلفة، اختار اليوم ده واكتب أرقامه لوحده، وهي هتتطبق على اليوم ده بس بدل الأرقام العامة.</p>
       <div class="seat-form">
         <div><label>الأرقام دي تخص</label><select id="seatScope" onchange="renderSeatRanges()"></select></div>
@@ -330,7 +334,7 @@ footer b{color:#ffd977}
   <section id="tab-dist" class="tabpane">
     <div class="card">
       <h2>التوزيع</h2>
-      <p>للتبديل بالمدرس الاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» في أول القايمة — هيتبدل على طول والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة هيبدّلوا الأماكن مع بعض. تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، والتعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها (الصف: أرقام الجلوس من رقم إلى رقم) في الطباعة؛ وفي لجان الإعدادي الصف الأول والثاني وأرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
+      <p>للتبديل بالمدرس الاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» في أول القايمة — هيتبدل على طول والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة هيبدّلوا الأماكن مع بعض. تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، والتعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها في الطباعة، ومختصرة «ص١ ع من رقم إلى رقم» في الإعدادي و«ص١ ب من رقم إلى رقم» في الابتدائي؛ وفي لجان الإعدادي أرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
       <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
@@ -366,7 +370,7 @@ footer b{color:#ffd977}
       <h3>٣ — التعديل اليدوي</h3>
       <p>دوس على اسم المعلم وغيّره من القائمة. تعديلك بيتحفظ ويتعلّم بالأصفر. الطباعة والتوزيع من غير نت. لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة، أو دوس «وزّع التوزيع» عشان يرجّع التوزيع الأوتوماتيكي. ولو فيه ملاحظ مينفعش يدخل لجنة معينة لصلة قرابة أو مشكلة، امنعه من قسم «منع ملاحظ من دخول لجنة» في تبويب بيانات المعلمين — تقدر تمنع مدرس واحد أو أكتر من مدرس مع بعض (علّم على أسمائهم، وتقدر تبحث بالاسم) من لجنة أو أكتر من لجنة (علّم على اللجان اللي عايزها، زي ١ و٣ و٥) في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وكلهم هيتطبق عليهم نفس المنع والسبب — أو دوس زر «استبعاد» اللي جنب اسمه في التوزيع وعلّم على المدرسين واللجان واختار نوع المنع، والبرنامج هيبدّله بملاحظ تاني على طول. ولو حطيت ملاحظ يدويًا في لجنة هو مستبعد منها هيظهر تنبيه أحمر على الشاشة بس.</p>
       <h3>أرقام جلوس اللجان</h3>
-      <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «الصف الأول الإعدادي» والثانية «الصف الثاني الإعدادي»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «الصف الأول الابتدائي» و«الصف الثالث الابتدائي»، ولجان ٦ إلى ١٠ فيها «الصف الثاني الابتدائي» و«الصف الرابع الابتدائي». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «الصف الخامس الابتدائي» و«الصف السادس الابتدائي» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «الصف الخامس الابتدائي: أرقام الجلوس من ٥٠٠ إلى ٥١٧» و«الصف السادس الابتدائي: أرقام الجلوس من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
+      <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «ص١ ع» والثانية «ص٢ ع»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «ص١ ب» و«ص٣ ب»، ولجان ٦ إلى ١٠ فيها «ص٢ ب» و«ص٤ ب». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «ص٥ ب» و«ص٦ ب» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «ص٥ ب من ٥٠٠ إلى ٥١٧» و«ص٦ ب من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
       <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
@@ -491,7 +495,7 @@ function defaultState(){
     monitorManual: {}, monitorRolesV: 3,
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 3
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 3, prepSeatLabelV: 2
   };
 }
 var state = defaultState();
@@ -761,7 +765,7 @@ function mergeSplitStagePages(){
   state.manual = newManual;
   return true;
 }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var monitorsFixed = ensureMonitorData(); var mergedPages = mergeSplitStagePages(); var primFixed = applyPrimTeacherFix(); var prepFixed = applyPrepTeacherFix(); if(primFixed || prepFixed || mergedPages || monitorsFixed) saveLocal(); return true; } }catch(e){} return false; }
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var monitorsFixed = ensureMonitorData(); var mergedPages = mergeSplitStagePages(); var primFixed = applyPrimTeacherFix(); var prepFixed = applyPrepTeacherFix(); var seatLabelFixed = applyPrepSeatLabelFix(); if(primFixed || prepFixed || mergedPages || monitorsFixed || seatLabelFixed) saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -771,6 +775,35 @@ function ensureSeatRanges(){
   ["prep","p1","p2"].forEach(function(k){ if(!state.seatRanges.general[k]) state.seatRanges.general[k]={}; });
   if(!state.seatRanges.byDay) state.seatRanges.byDay = {};
   return state.seatRanges;
+}
+/* ترحيل مرة واحدة: تسميات الصفوف في أرقام الجلوس بقيت مختصرة:
+   الإعدادي «ص١ ع» و«ص٢ ع»، والابتدائي «ص١ ب» إلى «ص٦ ب»، بدل
+   «الصف الأول الإعدادي» إلخ و«الصف الأول الابتدائي» إلخ.
+   يحوّل التسميات القديمة المحفوظة (عام وأيام معينة، إعدادي وابتدائي)
+   دون مسح الأرقام أو أي تعديلات أخرى، وعلامة prepSeatLabelV=2 تمنع
+   إعادة التحويل حتى تُحترم تعديلات وائل بعد ذلك لو غيّر التسمية بنفسه. */
+function applyPrepSeatLabelFix(){
+  if((state.prepSeatLabelV||0) >= 2) return false;
+  ensureSeatRanges();
+  var map = {"الصف الأول الإعدادي":"ص١ ع", "الصف الثاني الإعدادي":"ص٢ ع",
+             "الصف الأول الابتدائي":"ص١ ب", "الصف الثاني الابتدائي":"ص٢ ب",
+             "الصف الثالث الابتدائي":"ص٣ ب", "الصف الرابع الابتدائي":"ص٤ ب",
+             "الصف الخامس الابتدائي":"ص٥ ب", "الصف السادس الابتدائي":"ص٦ ب"};
+  function fixEntry(e){
+    if(!e || typeof e!=="object") return;
+    ["label","label2"].forEach(function(f){
+      var v = cleanSeat(e[f]);
+      if(map[v]) e[f] = map[v];
+    });
+  }
+  ["prep","p1","p2"].forEach(function(key){
+    var gen = state.seatRanges.general[key] || {};
+    Object.keys(gen).forEach(function(c){ fixEntry(gen[c]); });
+  });
+  var byDay = state.seatRanges.byDay || {};
+  Object.keys(byDay).forEach(function(k){ fixEntry(byDay[k]); });
+  state.prepSeatLabelV = 2;
+  return true;
 }
 function seatStageKey(stage, period){ return stage==="prep" ? "prep" : (period==="p2" ? "p2" : "p1"); }
 function seatDayKey(dayIdx, stage, period, committee){ return dayIdx+"|"+seatStageKey(stage,period)+"|"+committee; }
@@ -787,8 +820,8 @@ function normalizeSeatEntry(e){
    ولجان ٦-١٠: الثاني والرابع) لأن الصفوف ١-٤ تمتحن في الفترة الأولى نفسها على ١٠ لجان،
    فصفوفها محفوظة مع أرقام كل لجنة في SEAT_DEFAULT_RANGES. */
 var SEAT_DEFAULT_LABELS = {
-  prep:{label:"الصف الأول الإعدادي", label2:"الصف الثاني الإعدادي"},
-  p2:{label:"الصف الخامس الابتدائي", label2:"الصف السادس الابتدائي"}
+  prep:{label:"ص١ ع", label2:"ص٢ ع"},
+  p2:{label:"ص٥ ب", label2:"ص٦ ب"}
 };
 /* أرقام جلوس الإعدادي والابتدائي مدخلة جاهزة في كل الأيام، وقابلة للتعديل.
    تظهر عند عدم وجود بيانات محفوظة للجنة، وأي تعديل محفوظ يفضل زي ما هو. */
@@ -804,16 +837,16 @@ var SEAT_DEFAULT_RANGES = {
   /* الابتدائي الفترة الأولى: الصفوف ١-٤ في نفس الفترة على ١٠ لجان،
      لجان ١-٥: الأول + الثالث، ولجان ٦-١٠: الثاني + الرابع */
   p1:{
-    1:{label:"الصف الأول الابتدائي", from:"1", to:"19", label2:"الصف الثالث الابتدائي", from2:"200", to2:"217"},
-    2:{label:"الصف الأول الابتدائي", from:"20", to:"38", label2:"الصف الثالث الابتدائي", from2:"218", to2:"235"},
-    3:{label:"الصف الأول الابتدائي", from:"39", to:"56", label2:"الصف الثالث الابتدائي", from2:"236", to2:"253"},
-    4:{label:"الصف الأول الابتدائي", from:"57", to:"74", label2:"الصف الثالث الابتدائي", from2:"254", to2:"271"},
-    5:{label:"الصف الأول الابتدائي", from:"75", to:"92", label2:"الصف الثالث الابتدائي", from2:"272", to2:"288"},
-    6:{label:"الصف الثاني الابتدائي", from:"100", to:"116", label2:"الصف الرابع الابتدائي", from2:"300", to2:"317"},
-    7:{label:"الصف الثاني الابتدائي", from:"117", to:"132", label2:"الصف الرابع الابتدائي", from2:"318", to2:"335"},
-    8:{label:"الصف الثاني الابتدائي", from:"133", to:"148", label2:"الصف الرابع الابتدائي", from2:"336", to2:"353"},
-    9:{label:"الصف الثاني الابتدائي", from:"149", to:"164", label2:"الصف الرابع الابتدائي", from2:"354", to2:"371"},
-    10:{label:"الصف الثاني الابتدائي", from:"165", to:"180", label2:"الصف الرابع الابتدائي", from2:"372", to2:"388"}
+    1:{label:"ص١ ب", from:"1", to:"19", label2:"ص٣ ب", from2:"200", to2:"217"},
+    2:{label:"ص١ ب", from:"20", to:"38", label2:"ص٣ ب", from2:"218", to2:"235"},
+    3:{label:"ص١ ب", from:"39", to:"56", label2:"ص٣ ب", from2:"236", to2:"253"},
+    4:{label:"ص١ ب", from:"57", to:"74", label2:"ص٣ ب", from2:"254", to2:"271"},
+    5:{label:"ص١ ب", from:"75", to:"92", label2:"ص٣ ب", from2:"272", to2:"288"},
+    6:{label:"ص٢ ب", from:"100", to:"116", label2:"ص٤ ب", from2:"300", to2:"317"},
+    7:{label:"ص٢ ب", from:"117", to:"132", label2:"ص٤ ب", from2:"318", to2:"335"},
+    8:{label:"ص٢ ب", from:"133", to:"148", label2:"ص٤ ب", from2:"336", to2:"353"},
+    9:{label:"ص٢ ب", from:"149", to:"164", label2:"ص٤ ب", from2:"354", to2:"371"},
+    10:{label:"ص٢ ب", from:"165", to:"180", label2:"ص٤ ب", from2:"372", to2:"388"}
   },
   /* الابتدائي الفترة الثانية (المسائية): الخامس + السادس في نفس اللجان ١-٦ */
   p2:{
@@ -946,10 +979,11 @@ function seatRangeLines(dayIdx, stage, period, committee){
   var seen = {};
   return groups.map(function(g, i){
     var range = "";
-    if(g.from!=="" && g.to!=="") range = "أرقام الجلوس من "+toAr(g.from)+" إلى "+toAr(g.to);
-    else if(g.from!=="") range = "أرقام الجلوس من "+toAr(g.from);
-    else if(g.to!=="") range = "أرقام الجلوس إلى "+toAr(g.to);
-    if(g.label && range) return g.label+": "+range;
+    // مختصر في الإعدادي والابتدائي: «ص١ ع من ٦٥٠ إلى ٦٦٩»، «ص١ ب من ١ إلى ١٩»
+    if(g.from!=="" && g.to!=="") range = "من "+toAr(g.from)+" إلى "+toAr(g.to);
+    else if(g.from!=="") range = "من "+toAr(g.from);
+    else if(g.to!=="") range = "إلى "+toAr(g.to);
+    if(g.label && range) return g.label+" "+range;
     if(groups.length>1) return (i===0 ? "المجموعة الأولى" : "المجموعة الثانية")+": "+range;
     return range;
   }).filter(function(line){
@@ -2287,7 +2321,7 @@ function loadBackup(ev){
   r.onload = function(){
     try{
       var s = JSON.parse(r.result);
-      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
+      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
       else alert("الملف ده مش نسخة صالحة من البرنامج.");
     }catch(e){ alert("تعذّر قراءة الملف."); }
   };
