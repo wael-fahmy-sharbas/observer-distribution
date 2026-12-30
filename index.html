@@ -60,7 +60,9 @@ select.observer.manual{background:#fff3a3;border-color:#d4a017}
 .page .gradesline{margin-top:8px}
 .page .instr-body{line-height:2.1;font-size:15px}
 .page ul{line-height:2;margin:6px 0}
-.page .signs{display:flex;justify-content:space-between;margin-top:26px;font-size:15px;font-weight:bold}
+.page .signs{display:flex;justify-content:space-between;gap:24px;margin-top:22px;font-size:15px;font-weight:bold;line-height:1.5}
+.page .sign-box{display:flex;flex-direction:column;gap:12px}
+.page .sign-line{font-weight:normal;white-space:nowrap}
 .page .pageno{text-align:center;color:#555;margin-top:18px;font-size:13px}
 .page .reserve{margin-top:14px;font-size:14px;line-height:1.9}
 .page h3{margin:14px 0 6px}
@@ -149,7 +151,8 @@ footer b{color:#ffd977}
   .page .seat-range{font-size:10.5px;line-height:1.35}
   .page h3{margin:7px 0 3px;font-size:14px}
   .page .reserve{margin-top:6px;font-size:12px;line-height:1.5}
-  .page .signs{margin-top:9px;font-size:13px}
+  .page .signs{margin-top:7px;font-size:12.5px;line-height:1.35}
+  .page .sign-box{gap:9px}
   .page .pageno{margin-top:5px;font-size:11px}
   .page .instr-body{font-size:13.5px;line-height:1.85}
   .page .instr-body p{margin:4px 0}
@@ -1107,7 +1110,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   h += '</tbody></table>';
   var res = reserveList(page);
   h += '<div class="reserve"><b>غير المكلفين في هذه الفترة (احتياطي):</b> '+(res.length?esc(res.join(" · ")):'مفيش — كل المتاحين مكلفين في الفترة دي')+'</div>';
-  h += '<div class="signs"><span>مسؤول التوزيع: .........</span><span>مدير المدرسة: .........</span></div>';
+  h += '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>';
   h += '<div class="pageno">إعداد أ. وائل فهمي &nbsp;•&nbsp; صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div>';
   h += '</div>';
   return h;
@@ -1128,7 +1131,7 @@ function instructionsPageHTML(pageNo, totalPages){
     + '<p><b>٧ —</b> المحافظة على نظافة اللجان، وعدم الكتابة على المقاعد أو الجدران.</p>'
     + '<p><b>٨ —</b> في حالة الغياب أو التأخير يُبلَّغ مسؤول التوزيع فورًا لتكليف الاحتياطي.</p>'
     + '</div>'
-    + '<div class="signs"><span>مسؤول التوزيع: .........</span><span>مدير المدرسة: .........</span></div>'
+    + '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
     + '<div class="pageno">إعداد أ. وائل فهمي &nbsp;•&nbsp; صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div></div>';
   return h;
 }
