@@ -80,12 +80,16 @@ footer b{color:#ffd977}
 .modal label{font-size:13px;font-weight:bold;display:block;margin:8px 0 4px}
 .modal select,.modal input[type=text]{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 .comm-name{font-weight:bold;font-size:15px}
-.seat-range{font-size:13px;font-weight:bold;color:#0b2a4a;line-height:1.7;white-space:nowrap}
+.seat-range{font-size:13px;font-weight:bold;color:#0b2a4a;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
 .seat-quick{display:none;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-top:5px;font-size:11px;color:#555;white-space:nowrap}
 .seat-quick.open{display:flex}
-.seat-quick-row{display:flex;gap:4px;align-items:center;justify-content:center}
+.seat-quick-row{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
 .seat-quick input{width:56px;padding:3px 4px;border:1px solid #b9c8d6;border-radius:5px;text-align:center;font-family:inherit;font-size:12px}
-.seat-quick input.seat-label-input{width:104px}
+.seat-quick input.seat-label-input{width:150px}
+.seat-field-label{display:block;font-size:12px;font-weight:bold;color:#0b2a4a;margin:2px 0 3px}
+.seat-quick .seat-field-label{display:inline;margin:0}
+.seat-hint{font-size:11px;color:#666;line-height:1.5;margin:2px 0 5px}
+.seat-group>input[type=text]{width:100%;box-sizing:border-box}
 .seat-edit-btn{margin-top:4px;padding:2px 8px;font-size:11px}
 .seat-cell{vertical-align:top;min-width:210px}
 .seat-group{border:1px solid #d5dee7;border-radius:8px;padding:6px;margin-bottom:6px;background:#f8fbfd}
@@ -194,7 +198,7 @@ footer b{color:#ffd977}
     </div>
     <div class="card">
       <h2>أرقام جلوس اللجان</h2>
-      <p>كل لجنة فيها <b>مجموعتين</b>، فاكتب لكل مجموعة أرقام الجلوس اللي فيها: من رقم كام إلى رقم كام، وتقدر تكتب اسم الصف أو المجموعة (اختياري). مثال: لجنة ١ — المجموعة الأولى من ١٠٠١ إلى ١٠٢٠، والمجموعة الثانية من ٢٠٠١ إلى ٢٠٢٠. كل مجموعة هتظهر <b>مرة واحدة بس</b> تحت اسم اللجنة في التوزيع، و<b>في الطباعة</b> كمان (طباعة هذا اليوم وطباعة الكل). سيب خانات المجموعة التانية فاضية لو اللجنة فيها مجموعة واحدة بس.</p>
+      <p>كل لجنة فيها <b>مجموعتين</b>. لكل مجموعة اكتب <b>الصف قبل أرقام الجلوس</b>: الصف، وبعده من رقم جلوس كام إلى رقم جلوس كام. مثال: لجنة ١ — «الصف الأول الإعدادي: أرقام الجلوس من ١٠٠١ إلى ١٠٢٠»، والمجموعة الثانية تحتها «الصف الثاني الإعدادي: أرقام الجلوس من ٢٠٠١ إلى ٢٠٢٠». كل مجموعة هتظهر <b>مرة واحدة بس</b> تحت اسم اللجنة في التوزيع، و<b>في الطباعة</b> كمان (طباعة هذا اليوم وطباعة الكل). سيب خانات المجموعة التانية فاضية لو اللجنة فيها مجموعة واحدة بس.</p>
       <p>الاختيار الافتراضي «كل الأيام» يعني الأرقام دي ثابتة في كل أيام الامتحانات. ولو أرقام يوم معين مختلفة، اختار اليوم ده واكتب أرقامه لوحده، وهي هتتطبق على اليوم ده بس بدل الأرقام العامة.</p>
       <div class="seat-form">
         <div><label>الأرقام دي تخص</label><select id="seatScope" onchange="renderSeatRanges()"></select></div>
@@ -204,7 +208,7 @@ footer b{color:#ffd977}
         <thead><tr><th>اللجنة</th><th>المرحلة الإعدادية</th><th>الابتدائية — الفترة الأولى</th><th>الابتدائية — الفترة الثانية</th></tr></thead>
         <tbody id="seatBody"></tbody>
       </table></div>
-      <p style="color:#555;font-size:13px">تقدر كمان تعدّل الأرقام بسرعة من تبويب «التوزيع»: دوس زر «تعديل الأرقام» تحت اسم اللجنة، واكتب المجموعتين. الأرقام نفسها بتظهر مرة واحدة بس تحت اسم اللجنة، وخانات التعديل مش بتتطبع.</p>
+      <p style="color:#555;font-size:13px">تقدر كمان تعدّل بسرعة من تبويب «التوزيع»: دوس زر «تعديل الأرقام» تحت اسم اللجنة، واكتب لكل مجموعة الصف قبل أرقام الجلوس. الصف والأرقام بيظهروا مرة واحدة بس تحت اسم اللجنة، وخانات التعديل مش بتتطبع.</p>
     </div>
     <div class="card">
       <h2>منع ملاحظ من دخول لجنة</h2>
@@ -230,7 +234,7 @@ footer b{color:#ffd977}
   <section id="tab-dist" class="tabpane">
     <div class="card">
       <h2>التوزيع</h2>
-      <p>دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه يظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٣ صفحة: تعليمات + ٨ إعدادي + ١٤ ابتدائي. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة تقدر تكتب أرقام الجلوس (من رقم إلى رقم) وهتظهر في الطباعة.</p>
+      <p>دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه يظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٣ صفحة: تعليمات + ٨ إعدادي + ١٤ ابتدائي. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة تقدر تكتب الصف قبل أرقام الجلوس (الصف: أرقام الجلوس من رقم إلى رقم) وهيظهر في الطباعة.</p>
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
       <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
@@ -265,7 +269,7 @@ footer b{color:#ffd977}
       <h3>٣ — التعديل اليدوي</h3>
       <p>دوس على اسم المعلم وغيّره من القائمة. تعديلك بيتحفظ ويتعلّم بالأصفر. الطباعة والتوزيع من غير نت. لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة، أو دوس «وزّع التوزيع» عشان يرجّع التوزيع الأوتوماتيكي. ولو فيه ملاحظ مينفعش يدخل لجنة معينة لصلة قرابة أو مشكلة، امنعه من قسم «منع ملاحظ من دخول لجنة» في تبويب بيانات المعلمين — تقدر تمنع أي ملاحظ من لجنة في يوم معين، أو من لجنة معينة في كل الأيام، أو منع كامل من دخول أي لجنة — أو دوس زر «استبعاد» اللي جنب اسمه في التوزيع واختار نوع المنع، والبرنامج هيبدّله بملاحظ تاني على طول.</p>
       <h3>أرقام جلوس اللجان</h3>
-      <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين اكتب لكل لجنة مجموعتين: لكل مجموعة اسم الصف أو المجموعة (اختياري) ومن رقم جلوس كام إلى رقم كام، لكل مرحلة وفترة. كل لجنة ليها مجموعتين، وكل مجموعة ليها أرقامها واسمها الاختياري، وكل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين الأرقام هتخص اليوم ده بس. وتقدر تعدّلها بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
+      <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين اكتب لكل لجنة مجموعتين: لكل مجموعة اكتب الصف قبل أرقام الجلوس، يعني خانة «الصف» الأول وبعدها «من رقم جلوس» و«إلى رقم جلوس»، لكل مرحلة وفترة. مثال: «الصف الأول الإعدادي: أرقام الجلوس من ١٠٠١ إلى ١٠٢٠». كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة. لو اخترت «كل الأيام» الصف والأرقام هيثبتوا في كل الأيام، ولو اخترت يوم معين هيخصّوا اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
       <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٣ صفحة بتنسيق ورقي A4. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
@@ -400,18 +404,20 @@ function seatRangeLines(dayIdx, stage, period, committee){
   var groups = [
     {label:r.label, from:r.from, to:r.to},
     {label:r.label2, from:r.from2, to:r.to2}
-  ].filter(function(g){ return g.from!=="" || g.to!==""; });
-  // كل مجموعة سطر واحد بس — مفيش تكرار لنفس الأرقام
+  ].filter(function(g){ return g.label!=="" || g.from!=="" || g.to!==""; });
+  // الصف يظهر قبل أرقام الجلوس، وكل مجموعة سطر واحد بس — مفيش تكرار لنفس الصف والأرقام
   var seen = {};
   return groups.map(function(g, i){
-    var range;
-    if(g.from!=="" && g.to!=="") range = "من "+toAr(g.from)+" إلى "+toAr(g.to);
-    else if(g.from!=="") range = "من "+toAr(g.from);
-    else range = "إلى "+toAr(g.to);
-    var title = g.label || (groups.length>1 ? (i===0 ? "المجموعة الأولى" : "المجموعة الثانية") : "أرقام الجلوس");
-    return title+": "+range;
+    var range = "";
+    if(g.from!=="" && g.to!=="") range = "أرقام الجلوس من "+toAr(g.from)+" إلى "+toAr(g.to);
+    else if(g.from!=="") range = "أرقام الجلوس من "+toAr(g.from);
+    else if(g.to!=="") range = "أرقام الجلوس إلى "+toAr(g.to);
+    if(g.label && range) return g.label+": "+range;
+    if(g.label) return g.label;
+    if(groups.length>1) return (i===0 ? "المجموعة الأولى" : "المجموعة الثانية")+": "+range;
+    return range;
   }).filter(function(line){
-    if(seen[line]) return false;
+    if(!line || seen[line]) return false;
     seen[line] = true;
     return true;
   });
@@ -478,11 +484,13 @@ function renderSeatRanges(){
         var ff = g===1 ? "from" : "from2";
         var tf = g===1 ? "to" : "to2";
         html += '<div class="seat-group"><div class="seat-group-title">المجموعة '+(g===1?"الأولى":"الثانية")+'</div>'
-          + '<input type="text" value="'+esc(vals[lf])+'" placeholder="'+esc(ph[lf]||"اسم الصف / المجموعة (اختياري)")+'" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+lf+'">'
-          + '<div class="seat-group-nums"><span>من</span>'
-          + '<input type="text" inputmode="numeric" value="'+esc(vals[ff])+'" placeholder="'+esc(ph[ff]||"من رقم جلوس")+'" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+ff+'">'
-          + '<span>إلى</span>'
-          + '<input type="text" inputmode="numeric" value="'+esc(vals[tf])+'" placeholder="'+esc(ph[tf]||"إلى رقم جلوس")+'" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+tf+'">'
+          + '<label class="seat-field-label">الصف</label>'
+          + '<input type="text" value="'+esc(vals[lf])+'" placeholder="'+esc(ph[lf]||"مثال: الصف الأول الإعدادي")+'" title="الصف — اكتبه قبل أرقام الجلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+lf+'">'
+          + '<div class="seat-hint">اكتب الصف قبل أرقام الجلوس.</div>'
+          + '<div class="seat-group-nums"><span>من رقم جلوس</span>'
+          + '<input type="text" inputmode="numeric" value="'+esc(vals[ff])+'" placeholder="'+esc(ph[ff]||"من رقم جلوس")+'" title="من رقم جلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+ff+'">'
+          + '<span>إلى رقم جلوس</span>'
+          + '<input type="text" inputmode="numeric" value="'+esc(vals[tf])+'" placeholder="'+esc(ph[tf]||"إلى رقم جلوس")+'" title="إلى رقم جلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+tf+'">'
           + '</div></div>';
       });
       html += '</td>';
@@ -732,8 +740,9 @@ function pageHTML(page, pageNo, totalPages, forPrint){
         var tf = g===1 ? "to" : "to2";
         var attrs = ' onchange="quickSeatField(this)" data-day="'+page.dayIdx+'" data-stage="'+page.stage+'" data-period="'+page.period+'" data-committee="'+no+'"';
         h += '<div class="seat-quick-row"><span>'+(g===1?"المجموعة الأولى":"المجموعة الثانية")+'</span></div>'
-          + '<div class="seat-quick-row"><input type="text" class="seat-label-input" value="'+esc(seatR[lf])+'" placeholder="اسم الصف / المجموعة" title="اسم الصف أو المجموعة"'+attrs+' data-field="'+lf+'"></div>'
-          + '<div class="seat-quick-row"><span>من</span><input type="text" inputmode="numeric" value="'+esc(seatR[ff])+'" placeholder="رقم" title="أرقام الجلوس من"'+attrs+' data-field="'+ff+'"><span>إلى</span><input type="text" inputmode="numeric" value="'+esc(seatR[tf])+'" placeholder="رقم" title="أرقام الجلوس إلى"'+attrs+' data-field="'+tf+'"></div>';
+          + '<div class="seat-quick-row"><label class="seat-field-label">الصف</label><input type="text" class="seat-label-input" value="'+esc(seatR[lf])+'" placeholder="مثال: الصف الأول الإعدادي" title="الصف — اكتبه قبل أرقام الجلوس"'+attrs+' data-field="'+lf+'"></div>'
+          + '<div class="seat-quick-row seat-hint">اكتب الصف قبل أرقام الجلوس.</div>'
+          + '<div class="seat-quick-row"><span>من رقم جلوس</span><input type="text" inputmode="numeric" value="'+esc(seatR[ff])+'" placeholder="من رقم جلوس" title="من رقم جلوس"'+attrs+' data-field="'+ff+'"><span>إلى رقم جلوس</span><input type="text" inputmode="numeric" value="'+esc(seatR[tf])+'" placeholder="إلى رقم جلوس" title="إلى رقم جلوس"'+attrs+' data-field="'+tf+'"></div>';
       });
       h += '</div>';
     }
