@@ -138,7 +138,7 @@ footer b{color:#ffd977}
   .page .phead h2{font-size:16px;margin:3px 0 0;line-height:1.35}
   .page hr{border-top-width:1.5px;margin:5px 0}
   .page .dayline{font-size:13px;line-height:1.5}
-  .page .gradesline{margin-top:3px;font-size:12.5px;line-height:1.5}
+  .page .gradesline{display:none !important}
   .page ul{line-height:1.5;margin:1px 0}
   .page table{margin:5px 0}
   .page .reserve{margin-top:8px;line-height:1.6}
@@ -990,7 +990,7 @@ function observerOptions(selected){
   });
   return html;
 }
-function pageHeaderHTML(page){
+function pageHeaderHTML(page, forPrint){
   var day = state.days[page.dayIdx];
   var stageLabel = page.stage==="prep" ? "المرحلة الإعدادية" : "المرحلة الابتدائية";
   var periodLabel = page.stage==="prep" ? "الفترة" : (page.period==="p1" ? "الفترة الأولى" : "الفترة الثانية");
@@ -1000,15 +1000,18 @@ function pageHeaderHTML(page){
     + '<div class="creditline">إعداد أ. وائل فهمي</div>'
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
     + '<h2>توزيع الملاحظين على اللجان</h2></div><hr>'
-    + '<div class="dayline">'+dayNameFromDate(day.date)+' '+fmtDate(day.date)+'<br>'+stageLabel+' • '+periodLabel+' — '+page.time+' صباحًا'+timeNote+'<br>المادة: '+esc(page.subject)+'</div>'
-    + '<div class="gradesline"><b>الصفوف الممتحنة:</b><ul>'
-    + defaultGrades(day).map(function(g){ return "<li>"+esc(g)+"</li>"; }).join("")
-    + '</ul></div>';
+    + '<div class="dayline">'+dayNameFromDate(day.date)+' '+fmtDate(day.date)+'<br>'+stageLabel+' • '+periodLabel+' — '+page.time+' صباحًا'+timeNote+'<br>المادة: '+esc(page.subject)+'</div>';
+  /* قطعة الفصول الممتحنة على الشاشة فقط، محذوفة من الطباعة بطلب وائل */
+  if(!forPrint){
+    h += '<div class="gradesline"><b>الصفوف الممتحنة:</b><ul>'
+      + defaultGrades(day).map(function(g){ return "<li>"+esc(g)+"</li>"; }).join("")
+      + '</ul></div>';
+  }
   return h;
 }
 function pageHTML(page, pageNo, totalPages, forPrint){
   var key = periodKey(page);
-  var h = '<div class="page">' + pageHeaderHTML(page);
+  var h = '<div class="page">' + pageHeaderHTML(page, forPrint);
   h += '<table><thead><tr><th>اللجنة</th><th>الملاحظ الأول</th><th>التوقيع</th><th>الملاحظ الثاني</th><th>التوقيع</th></tr></thead><tbody>';
   page.committees.forEach(function(slot, i){
     var no = page.startNo + i;
