@@ -200,7 +200,6 @@ footer b{color:#ffd977}
   <div class="titles">
     <h1>مدرسة شرباص للتعليم الأساسي — برنامج توزيع الملاحظين</h1>
     <p>امتحانات الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧ — من غير نت ومن غير جوجل، بيشتغل على الجهاز — نسخة ٣</p>
-    <div class="credit">إعداد أ. وائل فهمي</div>
   </div>
   <div class="topbtns" id="topUI">
     <button class="btn-gold" onclick="distributeAll()">وزّع التوزيع</button>
@@ -1460,7 +1459,6 @@ function pageHeaderHTML(page, forPrint){
   var timeNote = (page.dayIdx===6 && page.stage==="prim" && page.period==="p2") ? " (يوم ١٣ يناير ١١:٠٠)" : "";
   var h = '<div class="phead"><img src="'+LOGO+'" alt="شعار المدرسة">'
     + '<div class="gov">محافظة دمياط<br>مديرية التربية والتعليم<br>إدارة فارسكور التعليمية<br>مدرسة شرباص للتعليم الأساسي</div>'
-    + '<div class="creditline">إعداد أ. وائل فهمي</div>'
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
     + '<h2>توزيع الملاحظين على اللجان</h2></div><hr>'
     + '<div class="dayline">'+dayNameFromDate(day.date)+' '+fmtDate(day.date)+'<br>'+stageLabel+' • '+periodLabel+' — '+page.time+' صباحًا'+timeNote+'<br>المادة: '+esc(page.subject)+'</div>';
@@ -1553,7 +1551,6 @@ function pageHTML(page, pageNo, totalPages, forPrint){
 function instructionsPageHTML(pageNo, totalPages){
   var h = '<div class="page page-roomy"><div class="phead"><img src="'+LOGO+'" alt="شعار المدرسة">'
     + '<div class="gov">محافظة دمياط<br>مديرية التربية والتعليم<br>إدارة فارسكور التعليمية<br>مدرسة شرباص للتعليم الأساسي</div>'
-    + '<div class="creditline">إعداد أ. وائل فهمي</div>'
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
     + '<h2>تعليمات توزيع الملاحظين على اللجان</h2></div><hr>'
     + '<div class="instr-body">'
