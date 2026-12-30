@@ -57,6 +57,8 @@ select.observer.manual{background:#fff3a3;border-color:#d4a017}
 .page .phead .creditline{font-size:15px;font-weight:bold;color:#0b2a4a;margin-top:4px}
 .page hr{border:none;border-top:2px solid #0b2a4a;margin:10px 0}
 .page .dayline{font-size:16px;font-weight:bold;text-align:center;line-height:1.9}
+.page .gradesline{margin-top:8px}
+.page .instr-body{line-height:2.1;font-size:15px}
 .page ul{line-height:2;margin:6px 0}
 .page .signs{display:flex;justify-content:space-between;margin-top:26px;font-size:15px;font-weight:bold}
 .page .pageno{text-align:center;color:#555;margin-top:18px;font-size:13px}
@@ -104,14 +106,31 @@ footer b{color:#ffd977}
 .seat-form select{border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 #printArea{display:none}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:10mm 12mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
   .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
-  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0 4mm;page-break-after:always}
+  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0 2mm;page-break-after:always}
   .page:last-child{page-break-after:auto}
+  /* ترويسة طباعة مصغّرة: نفس المحتوى، مساحة أقل بكثير للجدول */
+  .page .phead{line-height:1.35}
+  .page .phead img{width:44px;height:44px}
+  .page .phead .gov{font-size:11px;line-height:1.35}
+  .page .phead .creditline{font-size:12px;margin-top:1px;line-height:1.35}
+  .page .phead .meta{font-size:11px;line-height:1.35}
+  .page .phead h2{font-size:16px;margin:3px 0 0;line-height:1.35}
+  .page hr{border-top-width:1.5px;margin:5px 0}
+  .page .dayline{font-size:13px;line-height:1.5}
+  .page .gradesline{margin-top:3px;font-size:12.5px;line-height:1.5}
+  .page ul{line-height:1.5;margin:1px 0}
+  .page table{margin:5px 0}
+  .page .reserve{margin-top:8px;line-height:1.6}
+  .page .signs{margin-top:14px;font-size:14px}
+  .page .pageno{margin-top:8px}
+  .page .instr-body{font-size:13.5px;line-height:1.85}
+  .page .instr-body p{margin:4px 0}
 }
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
@@ -821,7 +840,7 @@ function pageHeaderHTML(page){
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
     + '<h2>توزيع الملاحظين على اللجان</h2></div><hr>'
     + '<div class="dayline">'+dayNameFromDate(day.date)+' '+fmtDate(day.date)+'<br>'+stageLabel+' • '+periodLabel+' — '+page.time+' صباحًا'+timeNote+'<br>المادة: '+esc(page.subject)+'</div>'
-    + '<div style="margin-top:8px"><b>الصفوف الممتحنة:</b><ul>'
+    + '<div class="gradesline"><b>الصفوف الممتحنة:</b><ul>'
     + defaultGrades(day).map(function(g){ return "<li>"+esc(g)+"</li>"; }).join("")
     + '</ul></div>';
   return h;
@@ -888,7 +907,7 @@ function instructionsPageHTML(pageNo, totalPages){
     + '<div class="creditline">إعداد أ. وائل فهمي</div>'
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
     + '<h2>تعليمات توزيع الملاحظين على اللجان</h2></div><hr>'
-    + '<div style="line-height:2.1;font-size:15px">'
+    + '<div class="instr-body">'
     + '<p><b>١ —</b> الحضور إلى المدرسة قبل موعد بدء الامتحان بوقت كافٍ، والالتزام الكامل بالزي المدرسي والمظهر اللائق.</p>'
     + '<p><b>٢ —</b> يلتزم كل ملاحظ باللجنة المكلف بها، ولا يغادرها إلا بعد انتهاء وقت الامتحان وتسليم أوراق الإجابة.</p>'
     + '<p><b>٣ —</b> الالتزام بالهدوء التام داخل اللجان، وعدم التحدث أو الالتفات، ومنع الغش بكل صوره.</p>'
