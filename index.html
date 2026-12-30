@@ -75,6 +75,21 @@ footer b{color:#ffd977}
 .excl-form label{font-size:13px;font-weight:bold;color:#0b2a4a;display:block;margin-bottom:4px}
 .excl-form select,.excl-form input[type=text]{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 .excl-btn{padding:3px 8px;font-size:12px}
+.excl-comms{display:flex;flex-wrap:wrap;gap:6px}
+.excl-comms label{display:inline-flex;align-items:center;gap:4px;border:1px solid #b9c8d6;border-radius:6px;padding:6px 9px;font-size:14px;font-weight:bold;color:#0b2a4a;cursor:pointer;background:#f8fbfd;margin:0}
+.excl-comms label:has(input:checked){background:#ffe9a8;border-color:#c9a227}
+.excl-comms input{width:17px;height:17px;cursor:pointer}
+.excl-comms.disabled{opacity:.45;pointer-events:none}
+.excl-comm-tools{display:flex;gap:6px;margin-top:6px}
+.excl-teachers{max-height:190px;overflow-y:auto;border:1px solid #b9c8d6;border-radius:8px;padding:8px;background:#f8fbfd}
+.excl-teachers .grp{font-size:12px;font-weight:bold;color:#0b2a4a;margin:6px 0 4px}
+.excl-teachers label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:normal;color:#222;padding:5px 6px;border-radius:6px;cursor:pointer;margin:0}
+.excl-teachers label:hover{background:#eef4fa}
+.excl-teachers label:has(input:checked){background:#ffe9a8;font-weight:bold}
+.excl-teachers input{width:17px;height:17px;flex:none;cursor:pointer}
+.excl-search{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px;margin-bottom:6px;box-sizing:border-box}
+.excl-count{font-size:13px;font-weight:bold;color:#0b2a4a}
+.excl-warn{background:#fde8e8;border:1px solid #d9534f;color:#8b1a1a;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:bold;line-height:1.7;margin-top:6px}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal-overlay.open{display:flex}
 .modal{background:#fff;border-radius:12px;padding:20px;max-width:460px;width:100%}
@@ -109,7 +124,7 @@ footer b{color:#ffd977}
   @page{size:A4;margin:10mm 12mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
-  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn{display:none !important}
+  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
   .page{border:none;border-radius:0;max-width:none;margin:0;padding:0 2mm;page-break-after:always}
@@ -231,19 +246,19 @@ footer b{color:#ffd977}
     </div>
     <div class="card">
       <h2>منع ملاحظ من دخول لجنة</h2>
-      <p>تقدر تمنع <b>أي ملاحظ</b> — من الإعدادية أو الابتدائية — من دخول لجنة لسبب ما (صلة قرابة أو مشكلة أو سبب آخر). اختار نوع المنع: لجنة معينة في يوم معين، أو لجنة معينة في كل الأيام، أو منع كامل من دخول أي لجنة. السبب والملاحظة بيظهروا هنا على الشاشة بس للإدارة، و<b>مش بيظهروا خالص في الطباعة</b>.</p>
+      <p>تقدر تمنع <b>مدرس واحد أو أكتر من مدرس مع بعض</b> — من الإعدادية أو الابتدائية — من دخول لجنة أو <b>أكتر من لجنة</b> لسبب ما (صلة قرابة أو مشكلة أو سبب آخر). علّم على المدرسين اللي عايز تمنعهم، وعلّم على اللجان (ممكن كذا لجنة في نفس المنع، زي ١ و٣ و٥)، واختار نوع المنع: اللجان دي في يوم معين، أو اللجان دي في كل الأيام، أو منع كامل من دخول أي لجنة. المنع هيتطبق على كل المدرسين المختارين مع بعض بنفس السبب. السبب والملاحظة بيظهروا هنا على الشاشة بس للإدارة، و<b>مش بيظهروا خالص في الطباعة</b>.</p>
       <div class="excl-form">
-        <div><label>المعلم (أي ملاحظ)</label><select id="exclTeacher"></select></div>
-        <div><label>نوع المنع</label><select id="exclScope" onchange="updateExclForm()"><option value="day">لجنة معينة في يوم معين</option><option value="committeeAllDays">لجنة معينة في كل الأيام</option><option value="all">منع كامل — لا يدخل أي لجنة</option></select></div>
+        <div style="grid-column:span 2"><label>المدرسون (علّم على مدرس واحد أو أكتر) <span class="excl-count" id="exclTeacherCount"></span></label><input type="text" class="excl-search" id="exclTeacherSearch" placeholder="ابحث عن مدرس بالاسم…" oninput="renderExclTeachers()"><div class="excl-teachers" id="exclTeachers"></div><div class="excl-comm-tools"><button type="button" class="btn small" onclick="setExclTeachers(true)">تحديد الكل</button><button type="button" class="btn small" onclick="setExclTeachers(false)">إلغاء التحديد</button></div></div>
+        <div><label>نوع المنع</label><select id="exclScope" onchange="updateExclForm()"><option value="day">لجان معينة في يوم معين</option><option value="committeeAllDays">لجان معينة في كل الأيام</option><option value="all">منع كامل — لا يدخل أي لجنة</option></select></div>
         <div><label>اليوم</label><select id="exclDay" onchange="updateExclCommittees()"></select></div>
         <div><label>المرحلة / الفترة</label><select id="exclStage" onchange="updateExclCommittees()"><option value="all">كل المراحل والفترات</option><option value="prep">المرحلة الإعدادية</option><option value="p1">الابتدائية — الفترة الأولى</option><option value="p2">الابتدائية — الفترة الثانية</option></select></div>
-        <div><label>اللجنة</label><select id="exclCommittee"></select></div>
+        <div style="grid-column:span 2"><label>اللجان (علّم على لجنة واحدة أو أكتر)</label><div class="excl-comms" id="exclCommittees"></div><div class="excl-comm-tools"><button type="button" class="btn small" onclick="setExclCommittees('exclCommittees',true)">تحديد الكل</button><button type="button" class="btn small" onclick="setExclCommittees('exclCommittees',false)">إلغاء التحديد</button></div></div>
         <div><label>السبب</label><select id="exclReason"><option value="صلة قرابة">صلة قرابة</option><option value="مشكلة">مشكلة</option><option value="أخرى">أخرى</option></select></div>
         <div><label>ملاحظة (اختياري)</label><input type="text" id="exclNote" placeholder="اكتب تفاصيل السبب لو حابب"></div>
         <div><button class="btn gold" onclick="addExclusion()">+ إضافة المنع</button></div>
       </div>
       <div style="overflow-x:auto"><table>
-        <thead><tr><th>المعلم</th><th>نوع المنع</th><th>اليوم</th><th>المرحلة / الفترة</th><th>اللجنة</th><th>السبب</th><th>ملاحظة</th><th></th></tr></thead>
+        <thead><tr><th>المدرسون</th><th>نوع المنع</th><th>اليوم</th><th>المرحلة / الفترة</th><th>اللجان</th><th>السبب</th><th>ملاحظة</th><th></th></tr></thead>
         <tbody id="exclBody"></tbody>
       </table></div>
       <p id="exclEmpty" style="color:#555"></p>
@@ -286,13 +301,13 @@ footer b{color:#ffd977}
       <h3>٢ — التوزيع</h3>
       <p>زر «وزّع التوزيع» بيوزع الملاحظين على اللجان، والبرنامج بيحسب نصيب كل معلم. عدد الملاحظين في اللجنة (الافتراضي ٢). المعلم الغير متاح مبيتوزعش. مراقب الدور مش بيتوزع في لجنة. التوزيع بيوزع الحمل بعدالة: الإعدادي نصيب المعلم ٣–٦ يوم، والابتدائي ١١–١٢ فترة، ومفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</p>
       <h3>٣ — التعديل اليدوي</h3>
-      <p>دوس على اسم المعلم وغيّره من القائمة. تعديلك بيتحفظ ويتعلّم بالأصفر. الطباعة والتوزيع من غير نت. لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة، أو دوس «وزّع التوزيع» عشان يرجّع التوزيع الأوتوماتيكي. ولو فيه ملاحظ مينفعش يدخل لجنة معينة لصلة قرابة أو مشكلة، امنعه من قسم «منع ملاحظ من دخول لجنة» في تبويب بيانات المعلمين — تقدر تمنع أي ملاحظ من لجنة في يوم معين، أو من لجنة معينة في كل الأيام، أو منع كامل من دخول أي لجنة — أو دوس زر «استبعاد» اللي جنب اسمه في التوزيع واختار نوع المنع، والبرنامج هيبدّله بملاحظ تاني على طول.</p>
+      <p>دوس على اسم المعلم وغيّره من القائمة. تعديلك بيتحفظ ويتعلّم بالأصفر. الطباعة والتوزيع من غير نت. لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة، أو دوس «وزّع التوزيع» عشان يرجّع التوزيع الأوتوماتيكي. ولو فيه ملاحظ مينفعش يدخل لجنة معينة لصلة قرابة أو مشكلة، امنعه من قسم «منع ملاحظ من دخول لجنة» في تبويب بيانات المعلمين — تقدر تمنع مدرس واحد أو أكتر من مدرس مع بعض (علّم على أسمائهم، وتقدر تبحث بالاسم) من لجنة أو أكتر من لجنة (علّم على اللجان اللي عايزها، زي ١ و٣ و٥) في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وكلهم هيتطبق عليهم نفس المنع والسبب — أو دوس زر «استبعاد» اللي جنب اسمه في التوزيع وعلّم على المدرسين واللجان واختار نوع المنع، والبرنامج هيبدّله بملاحظ تاني على طول. ولو حطيت ملاحظ يدويًا في لجنة هو مستبعد منها هيظهر تنبيه أحمر على الشاشة بس.</p>
       <h3>أرقام جلوس اللجان</h3>
       <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «الصف الأول الإعدادي» والثانية «الصف الثاني الإعدادي»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «الصف الأول الابتدائي» و«الصف الثالث الابتدائي»، ولجان ٦ إلى ١٠ فيها «الصف الثاني الابتدائي» و«الصف الرابع الابتدائي». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «الصف الخامس الابتدائي» و«الصف السادس الابتدائي» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «الصف الخامس الابتدائي: أرقام الجلوس من ٥٠٠ إلى ٥١٧» و«الصف السادس الابتدائي: أرقام الجلوس من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
       <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٣ صفحة بتنسيق ورقي A4. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
-      <p>• عدد الملاحظين في اللجنة (الافتراضي ٢).<br>• المعلم الغير متاح مبيتوزعش.<br>• مراقب الدور مش بيتوزع في لجنة.<br>• لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة.<br>• منع الملاحظ ممكن يكون من لجنة في يوم معين، أو من لجنة معينة في كل الأيام، أو منع كامل من دخول أي لجنة، وبيشتغل مع أي ملاحظ. السبب بيظهر على الشاشة بس ومش بيظهر في الطباعة.<br>• البرنامج بيحفظ تعديلاتك تلقائيًا على الجهاز، وبيشتغل من غير نت ومن غير جوجل.</p>
+      <p>• عدد الملاحظين في اللجنة (الافتراضي ٢).<br>• المعلم الغير متاح مبيتوزعش.<br>• مراقب الدور مش بيتوزع في لجنة.<br>• لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة.<br>• منع الملاحظ ممكن يكون لمدرس واحد أو أكتر من مدرس مع بعض، من لجنة واحدة أو أكتر من لجنة في نفس المنع، في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وبيشتغل مع أي ملاحظ. السبب والتنبيه بيظهروا على الشاشة بس ومش بيظهروا في الطباعة.<br>• البرنامج بيحفظ تعديلاتك تلقائيًا على الجهاز، وبيشتغل من غير نت ومن غير جوجل.</p>
       <p><b>برنامج توزيع الملاحظين — مدرسة شرباص للتعليم الأساسي — نسخة ٣ — من غير نت ومن غير جوجل — إعداد أ. وائل فهمي</b></p>
     </div>
   </section>
@@ -306,8 +321,15 @@ footer b{color:#ffd977}
   <div class="modal">
     <h3>استبعاد ملاحظ من اللجنة</h3>
     <p id="exclModalText" style="line-height:1.9"></p>
+    <label>المدرسون (المدرس ده معلّم عليه، وتقدر تعلّم على مدرسين تانيين معاه) <span class="excl-count" id="exclModalTeacherCount"></span></label>
+    <input type="text" class="excl-search" id="exclModalTeacherSearch" placeholder="ابحث عن مدرس بالاسم…" oninput="renderExclModalTeachers()">
+    <div class="excl-teachers" id="exclModalTeachers"></div>
+    <div class="excl-comm-tools"><button type="button" class="btn small" onclick="setExclModalTeachers(true)">تحديد الكل</button><button type="button" class="btn small" onclick="setExclModalTeachers(false)">إلغاء التحديد</button></div>
     <label>نوع المنع</label>
-    <select id="exclModalScope"><option value="day">لجنة معينة في يوم معين (اللجنة دي في اليوم ده)</option><option value="committeeAllDays">لجنة معينة في كل الأيام (نفس رقم اللجنة كل يوم)</option><option value="all">منع كامل — لا يدخل أي لجنة</option></select>
+    <select id="exclModalScope" onchange="updateExclModalForm()"><option value="day">لجان معينة في يوم معين (اللجان دي في اليوم ده)</option><option value="committeeAllDays">لجان معينة في كل الأيام (نفس أرقام اللجان كل يوم)</option><option value="all">منع كامل — لا يدخل أي لجنة</option></select>
+    <label>اللجان (علّم على لجنة واحدة أو أكتر)</label>
+    <div class="excl-comms" id="exclModalCommittees"></div>
+    <div class="excl-comm-tools"><button type="button" class="btn small" onclick="setExclCommittees('exclModalCommittees',true)">تحديد الكل</button><button type="button" class="btn small" onclick="setExclCommittees('exclModalCommittees',false)">إلغاء التحديد</button></div>
     <label>السبب</label>
     <select id="exclModalReason"><option value="صلة قرابة">صلة قرابة</option><option value="مشكلة">مشكلة</option><option value="أخرى">أخرى</option></select>
     <label>ملاحظة (اختياري)</label>
@@ -735,14 +757,43 @@ function exclusionStageMatches(x, stage, period){
   if(x.stage==="all") return true;
   return x.stage===stage && (x.period||"")===(period||"");
 }
+function exclusionTeachers(x){
+  // استبعاد متعدد المدرسين: teachers:[...] — والقديم مدرس واحد: teacher:"..."
+  var list = [];
+  if(x && Array.isArray(x.teachers) && x.teachers.length) list = x.teachers;
+  else if(x && x.teacher) list = [x.teacher];
+  var seen = {}, out = [];
+  list.forEach(function(n){ n = String(n||"").trim(); if(n && !seen[n]){ seen[n]=true; out.push(n); } });
+  return out;
+}
+function exclusionCommittees(x){
+  // استبعاد متعدد اللجان: committees:[1,3,5] — والقديم لجنة واحدة: committee:1
+  var list = [];
+  if(x && Array.isArray(x.committees)) list = x.committees;
+  else if(x && x.committee!=null) list = [x.committee];
+  var seen = {}, out = [];
+  list.forEach(function(c){ c = parseInt(c,10); if(c>=1 && !seen[c]){ seen[c]=true; out.push(c); } });
+  return out.sort(function(a,b){ return a-b; });
+}
+function exclusionCommitteesLabel(x){
+  var cs = exclusionCommittees(x);
+  if(!cs.length) return "كل اللجان";
+  if(cs.length===1) return "لجنة "+toAr(cs[0]);
+  return "لجان "+cs.map(function(c){ return toAr(c); }).join("، ");
+}
+function exclusionMatches(x, name, dayIdx, stage, period, committee){
+  if(!x || exclusionTeachers(x).indexOf(name)===-1) return false;
+  var scope = exclusionScope(x);
+  if(scope==="all") return exclusionStageMatches(x, stage, period);
+  if(exclusionCommittees(x).indexOf(committee)===-1) return false;
+  if(scope==="committeeAllDays") return exclusionStageMatches(x, stage, period);
+  return x.dayIdx===dayIdx && exclusionStageMatches(x, stage, period);
+}
 function isExcludedFrom(name, dayIdx, stage, period, committee){
-  return (state.exclusions||[]).some(function(x){
-    if(x.teacher!==name) return false;
-    var scope = exclusionScope(x);
-    if(scope==="all") return exclusionStageMatches(x, stage, period);
-    if(scope==="committeeAllDays") return x.committee===committee && exclusionStageMatches(x, stage, period);
-    return x.dayIdx===dayIdx && x.committee===committee && exclusionStageMatches(x, stage, period);
-  });
+  return (state.exclusions||[]).some(function(x){ return exclusionMatches(x, name, dayIdx, stage, period, committee); });
+}
+function exclusionWarningsFor(name, dayIdx, stage, period, committee){
+  return (state.exclusions||[]).filter(function(x){ return exclusionMatches(x, name, dayIdx, stage, period, committee); });
 }
 function isFullyBanned(name, stage, period){
   return (state.exclusions||[]).some(function(x){ return x.teacher===name && exclusionScope(x)==="all" && exclusionStageMatches(x, stage, period); });
@@ -750,13 +801,14 @@ function isFullyBanned(name, stage, period){
 function exclusionScopeLabel(x){
   var scope = exclusionScope(x);
   if(scope==="all") return "منع كامل — لا يدخل أي لجنة";
-  if(scope==="committeeAllDays") return "لجنة معينة في كل الأيام";
-  return "لجنة معينة في يوم معين";
+  var many = exclusionCommittees(x).length>1;
+  if(scope==="committeeAllDays") return many ? "لجان معينة في كل الأيام" : "لجنة معينة في كل الأيام";
+  return many ? "لجان معينة في يوم معين" : "لجنة معينة في يوم معين";
 }
 function exclusionDesc(x){
   var scope = exclusionScope(x), day = state.days[x.dayIdx];
   var when = scope==="day" ? (day?dayNameFromDate(day.date)+" "+fmtDate(day.date):"") : "كل الأيام";
-  var comm = scope==="all" ? "كل اللجان" : "لجنة "+toAr(x.committee);
+  var comm = scope==="all" ? "كل اللجان" : exclusionCommitteesLabel(x);
   return exclusionScopeLabel(x)+" — "+when+" — "+exclusionPeriodLabel(x.stage,x.period)+" — "+comm+" — "+esc(x.reason)+(x.note?" ("+esc(x.note)+")":"");
 }
 function pickObserver(pool, used, loadMap, allTeachers, dayIdx, stage, period, committee){
@@ -917,7 +969,13 @@ function pageHTML(page, pageNo, totalPages, forPrint){
         h += '<td>'+(val?esc(val):'— شاغر —')+'</td>';
       } else {
         h += '<td><select class="observer'+(cls?' manual':'')+'" data-mankey="'+esc(manKey)+'" onchange="manualChange(this)">'+observerOptions(val||"")+'</select>';
-        if(val){ h += '<br><button class="btn small red excl-btn" onclick="openExcludeModal(this)" data-day="'+page.dayIdx+'" data-stage="'+page.stage+'" data-period="'+page.period+'" data-committee="'+no+'" data-teacher="'+esc(val)+'">استبعاد</button>'; }
+        if(val){
+          var warns = exclusionWarningsFor(val, page.dayIdx, page.stage, page.period, no);
+          if(warns.length){
+            h += '<div class="excl-warn">⚠ تنبيه: الملاحظ ده مستبعد من اللجنة دي'+warns.map(function(w){ return ' ('+esc(w.reason)+(w.note?' — '+esc(w.note):'')+')'; }).join('')+' — غيّره من القايمة. التنبيه ده على الشاشة بس ومش بيظهر في الطباعة.</div>';
+          }
+          h += '<br><button class="btn small red excl-btn" onclick="openExcludeModal(this)" data-day="'+page.dayIdx+'" data-stage="'+page.stage+'" data-period="'+page.period+'" data-committee="'+no+'" data-teacher="'+esc(val)+'">استبعاد</button>';
+        }
         h += '</td>';
       }
       if(s===0) h += '<td></td>';
@@ -962,7 +1020,7 @@ function manualChange(sel){
   var k = sel.getAttribute("data-mankey");
   state.manual[k] = sel.value || "";
   sel.classList.add("manual");
-  saveLocal(); renderQuota(); renderStatus();
+  saveLocal(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus();
 }
 
 /* ===== العرض ===== */
@@ -1186,8 +1244,8 @@ function renderQuota(){
     if(!exs.length){ qe.innerHTML = "<p>مفيش استبعادات من اللجان.</p>"; }
     else {
       var grouped = {};
-      exs.forEach(function(x){ (grouped[x.teacher] = grouped[x.teacher]||[]).push(x); });
-      var qh = '<table><thead><tr><th>المعلم</th><th>الاستبعادات</th></tr></thead><tbody>';
+      exs.forEach(function(x){ exclusionTeachers(x).forEach(function(name){ (grouped[name] = grouped[name]||[]).push(x); }); });
+      var qh = '<table><thead><tr><th>المدرس</th><th>الاستبعادات</th></tr></thead><tbody>';
       Object.keys(grouped).forEach(function(name){
         var items = grouped[name].map(function(x){ return exclusionDesc(x); }).join("<br>");
         qh += '<tr><td>'+esc(name)+'</td><td style="text-align:right">'+items+'</td></tr>';
@@ -1204,31 +1262,110 @@ function renderQuota(){
   document.getElementById("quotaNotes").innerHTML = notes.map(function(n){ return "• "+esc(n); }).join("<br>");
 }
 var pendingExclude = null;
-function renderExclusions(){
-  var ts = document.getElementById("exclTeacher"); if(!ts) return;
-  var prevT = ts.value, prevD = document.getElementById("exclDay").value, prevS = document.getElementById("exclStage").value, prevC = document.getElementById("exclCommittee").value, prevScope = document.getElementById("exclScope") ? document.getElementById("exclScope").value : "day";
-  var th = "";
-  [["prep","الإعدادية"],["prim","الابتدائية"]].forEach(function(g){
+var exclTeacherChecked = {};
+var exclModalTeacherChecked = {};
+function exclTeacherGroups(stageVal){
+  // حسب المرحلة/الفترة المختارة: إعدادي / ابتدائي (أولى أو ثانية) / الكل
+  if(stageVal==="prep") return [["prep","الإعدادية"]];
+  if(stageVal==="p1" || stageVal==="p2") return [["prim","الابتدائية"]];
+  return [["prep","الإعدادية"],["prim","الابتدائية"]];
+}
+function teacherPickerHTML(groups, checkedMap, search, onchangeFn){
+  var q = String(search||"").trim();
+  var h = "", any = false;
+  groups.forEach(function(g){
     var list = g[0]==="prep" ? state.prep : state.prim;
-    th += '<optgroup label="'+g[1]+'">';
-    list.forEach(function(t){ th += '<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>'; });
-    th += '</optgroup>';
+    var rows = "";
+    list.forEach(function(t){
+      if(q && t.name.indexOf(q)===-1) return;
+      any = true;
+      rows += '<label><input type="checkbox" value="'+esc(t.name)+'"'+(checkedMap[t.name]?' checked':'')+' onchange="'+onchangeFn+'(this)"> '+esc(t.name)+'</label>';
+    });
+    if(rows) h += '<div class="grp">'+g[1]+'</div>'+rows;
   });
-  ts.innerHTML = th;
+  if(!any) h = '<div style="color:#555;font-size:13px;padding:6px">مفيش مدرس بالاسم ده.</div>';
+  return h;
+}
+function checkedNames(map){ return Object.keys(map).filter(function(n){ return map[n]; }); }
+function renderExclTeachers(){
+  var box = document.getElementById("exclTeachers"); if(!box) return;
+  var st = document.getElementById("exclStage") ? document.getElementById("exclStage").value : "all";
+  var search = document.getElementById("exclTeacherSearch") ? document.getElementById("exclTeacherSearch").value : "";
+  box.innerHTML = teacherPickerHTML(exclTeacherGroups(st), exclTeacherChecked, search, "exclTeacherToggle");
+  var c = document.getElementById("exclTeacherCount");
+  if(c){ var n = checkedNames(exclTeacherChecked).length; c.textContent = n ? ("— مختار "+toAr(n)+" مدرس") : ""; }
+}
+function exclTeacherToggle(inp){ exclTeacherChecked[inp.value] = inp.checked; var c=document.getElementById("exclTeacherCount"); if(c){ var n=checkedNames(exclTeacherChecked).length; c.textContent=n?("— مختار "+toAr(n)+" مدرس"):""; } }
+function setExclTeachers(on){
+  // تحديد الكل: يعلّم على الظاهرين حاليًا (حسب المرحلة والبحث) — إلغاء التحديد: يفضّي الاختيار كله
+  if(!on){ exclTeacherChecked = {}; }
+  else {
+    var box = document.getElementById("exclTeachers");
+    if(box) box.querySelectorAll('input[type=checkbox]').forEach(function(i){ exclTeacherChecked[i.value]=true; });
+  }
+  renderExclTeachers();
+}
+function renderExclModalTeachers(){
+  var box = document.getElementById("exclModalTeachers"); if(!box) return;
+  var search = document.getElementById("exclModalTeacherSearch") ? document.getElementById("exclModalTeacherSearch").value : "";
+  box.innerHTML = teacherPickerHTML([["prep","الإعدادية"],["prim","الابتدائية"]], exclModalTeacherChecked, search, "exclModalTeacherToggle");
+  var c = document.getElementById("exclModalTeacherCount");
+  if(c){ var n = checkedNames(exclModalTeacherChecked).length; c.textContent = n ? ("— مختار "+toAr(n)+" مدرس") : ""; }
+}
+function exclModalTeacherToggle(inp){ exclModalTeacherChecked[inp.value] = inp.checked; var c=document.getElementById("exclModalTeacherCount"); if(c){ var n=checkedNames(exclModalTeacherChecked).length; c.textContent=n?("— مختار "+toAr(n)+" مدرس"):""; } }
+function setExclModalTeachers(on){
+  if(!on){ exclModalTeacherChecked = {}; }
+  else {
+    var box = document.getElementById("exclModalTeachers");
+    if(box) box.querySelectorAll('input[type=checkbox]').forEach(function(i){ exclModalTeacherChecked[i.value]=true; });
+  }
+  renderExclModalTeachers();
+}
+function committeeCheckboxesHTML(n, checkedList, onchangeFn){
+  var h = "";
+  for(var c=1;c<=n;c++){
+    h += '<label><input type="checkbox" value="'+c+'"'+(checkedList.indexOf(c)!==-1?' checked':'')+' onchange="'+onchangeFn+'()"> لجنة '+toAr(c)+'</label>';
+  }
+  return h;
+}
+function selectedCommitteesIn(boxId){
+  var box = document.getElementById(boxId); if(!box) return [];
+  var out = [];
+  box.querySelectorAll('input[type=checkbox]:checked').forEach(function(i){ out.push(parseInt(i.value,10)); });
+  return out.sort(function(a,b){ return a-b; });
+}
+function setExclCommittees(boxId, on){
+  var box = document.getElementById(boxId); if(!box) return;
+  box.querySelectorAll('input[type=checkbox]').forEach(function(i){ i.checked = !!on; });
+}
+function exclCommitteeCount(stageVal, dayIdx, scope){
+  if(stageVal==="all") return 10;
+  var stage = stageVal==="prep" ? "prep" : "prim";
+  var period = stageVal==="prep" ? "" : stageVal;
+  if(scope==="committeeAllDays"){
+    var n = 0; state.days.forEach(function(d,i){ n = Math.max(n, committeeCountFor(i, stage, period)); });
+    return n;
+  }
+  return committeeCountFor(dayIdx, stage, period);
+}
+function renderExclusions(){
+  var daySel = document.getElementById("exclDay"); if(!daySel) return;
+  var prevD = daySel.value, prevS = document.getElementById("exclStage").value;
+  var prevScope = document.getElementById("exclScope") ? document.getElementById("exclScope").value : "day";
+  var prevComms = selectedCommitteesIn("exclCommittees");
   var dh = "";
   state.days.forEach(function(d,i){ dh += '<option value="'+i+'">'+dayNameFromDate(d.date)+" "+fmtDate(d.date)+'</option>'; });
-  document.getElementById("exclDay").innerHTML = dh;
-  if(prevT) ts.value = prevT;
-  if(prevD!=="") document.getElementById("exclDay").value = prevD;
+  daySel.innerHTML = dh;
+  if(prevD!=="") daySel.value = prevD;
   if(prevS) document.getElementById("exclStage").value = prevS;
   if(document.getElementById("exclScope")) document.getElementById("exclScope").value = prevScope || "day";
-  updateExclCommittees(prevC); updateExclForm();
+  updateExclCommittees(prevComms); updateExclForm();
   var tb = document.getElementById("exclBody"); var exs = state.exclusions||[];
   var hh = "";
   exs.forEach(function(x, idx){
     var day = state.days[x.dayIdx];
     var sc = exclusionScope(x);
-    hh += '<tr><td>'+esc(x.teacher)+'</td><td>'+exclusionScopeLabel(x)+'</td><td>'+(sc==="day"?(day?dayNameFromDate(day.date)+" "+fmtDate(day.date):""):"كل الأيام")+'</td><td>'+exclusionPeriodLabel(x.stage,x.period)+'</td><td>'+(sc==="all"?"كل اللجان":toAr(x.committee))+'</td><td>'+esc(x.reason)+'</td><td>'+esc(x.note||"")+'</td><td><button class="btn small red" onclick="deleteExclusion('+idx+')">حذف</button></td></tr>';
+    hh += '<tr><td>'+exclusionTeachers(x).map(esc).join('<br>')+'</td><td>'+exclusionScopeLabel(x)+'</td><td>'+(sc==="day"?(day?dayNameFromDate(day.date)+" "+fmtDate(day.date):""):"كل الأيام")+'</td><td>'+exclusionPeriodLabel(x.stage,x.period)+'</td><td>'+(sc==="all"?"كل اللجان":exclusionCommitteesLabel(x))+'</td><td>'+esc(x.reason)+'</td><td>'+esc(x.note||"")+'</td><td><button class="btn small red" onclick="deleteExclusion('+idx+')">حذف</button></td></tr>';
   });
   tb.innerHTML = hh;
   document.getElementById("exclEmpty").textContent = exs.length ? "" : "مفيش استبعادات لسه — ضيف أول استبعاد من النموذج اللي فوق.";
@@ -1237,47 +1374,55 @@ function updateExclForm(){
   var scopeEl = document.getElementById("exclScope"); if(!scopeEl) return;
   var scope = scopeEl.value;
   document.getElementById("exclDay").disabled = (scope!=="day");
-  document.getElementById("exclCommittee").disabled = (scope==="all");
-  updateExclCommittees(document.getElementById("exclCommittee").value);
+  var box = document.getElementById("exclCommittees");
+  if(box) box.classList.toggle("disabled", scope==="all");
+  updateExclCommittees(selectedCommitteesIn("exclCommittees"));
+}
+function sameNameSet(a,b){
+  if(a.length!==b.length) return false;
+  var set = {}; a.forEach(function(n){ set[n]=true; });
+  return b.every(function(n){ return set[n]; });
 }
 function isDuplicateExclusion(ex){
   return (state.exclusions||[]).some(function(x){
-    if(x.teacher!==ex.teacher || exclusionScope(x)!==exclusionScope(ex)) return false;
+    if(!sameNameSet(exclusionTeachers(x), exclusionTeachers(ex))) return false;
+    if(exclusionScope(x)!==exclusionScope(ex)) return false;
     if(x.stage!==ex.stage || (x.period||"")!==(ex.period||"")) return false;
     if(exclusionScope(ex)==="day" && x.dayIdx!==ex.dayIdx) return false;
-    if(exclusionScope(ex)!=="all" && x.committee!==ex.committee) return false;
+    if(exclusionScope(ex)!=="all" && exclusionCommittees(x).join(",")!==exclusionCommittees(ex).join(",")) return false;
     return true;
   });
 }
 function updateExclCommittees(keep){
   var di = parseInt(document.getElementById("exclDay").value||"0",10);
   var st = document.getElementById("exclStage").value;
-  var stage = st==="prep" ? "prep" : "prim";
-  var period = st==="prep" ? "" : st;
-  var n = st==="all" ? 10 : committeeCountFor(di, stage, period);
-  // في منع لجنة في كل الأيام، اعرض أكبر عدد لجان في أي يوم للمرحلة/الفترة المختارة
-  var scopeEl2 = document.getElementById("exclScope");
-  if(scopeEl2 && scopeEl2.value==="committeeAllDays" && st!=="all"){
-    n = 0; state.days.forEach(function(d,i){ n = Math.max(n, committeeCountFor(i, stage, period)); });
+  var scopeEl = document.getElementById("exclScope");
+  var scope = scopeEl ? scopeEl.value : "day";
+  var n = exclCommitteeCount(st, di, scope);
+  var keepList = Array.isArray(keep) ? keep : selectedCommitteesIn("exclCommittees");
+  keepList = keepList.filter(function(c){ return c>=1 && c<=n; });
+  var box = document.getElementById("exclCommittees");
+  if(box){
+    box.innerHTML = committeeCheckboxesHTML(n, keepList, "exclCommitteesChanged");
+    box.classList.toggle("disabled", scope==="all");
   }
-  var sel = document.getElementById("exclCommittee");
-  var h = "";
-  for(var c=1;c<=n;c++){ h += '<option value="'+c+'">لجنة '+toAr(c)+'</option>'; }
-  sel.innerHTML = h;
-  if(keep && +keep>=1 && +keep<=n) sel.value = keep;
+  renderExclTeachers();
 }
+function exclCommitteesChanged(){ /* الاختيار محفوظ في مربعات الاختيار نفسها */ }
 function addExclusion(){
-  var teacher = document.getElementById("exclTeacher").value;
+  var teachers = checkedNames(exclTeacherChecked);
   var scope = document.getElementById("exclScope").value;
   var dayIdx = parseInt(document.getElementById("exclDay").value,10);
   var st = document.getElementById("exclStage").value;
   var stage = st==="all" ? "all" : (st==="prep" ? "prep" : "prim");
   var period = (st==="prep" || st==="all") ? "" : st;
-  var committee = parseInt(document.getElementById("exclCommittee").value,10);
+  var committees = selectedCommitteesIn("exclCommittees");
   var reason = document.getElementById("exclReason").value;
   var note = document.getElementById("exclNote").value.trim();
-  if(!teacher){ alert("اختار المعلم الأول."); return; }
-  var ex = {teacher:teacher, scope:scope, dayIdx:(scope==="day"?dayIdx:null), stage:stage, period:period, committee:(scope==="all"?null:committee), reason:reason, note:note};
+  if(!teachers.length){ alert("علّم على مدرس واحد على الأقل الأول."); return; }
+  if(scope!=="all" && !committees.length){ alert("علّم على لجنة واحدة على الأقل، أو اختار «منع كامل»."); return; }
+  var ex = {teacher:teachers[0], teachers:teachers, scope:scope, dayIdx:(scope==="day"?dayIdx:null), stage:stage, period:period,
+    committee:(scope==="all"?null:committees[0]), committees:(scope==="all"?[]:committees), reason:reason, note:note};
   if(isDuplicateExclusion(ex)){ alert("المنع ده متسجّل قبل كده."); return; }
   state.exclusions.push(ex);
   document.getElementById("exclNote").value = "";
@@ -1297,13 +1442,14 @@ function effectiveAssigned(page, ci, s){
 function applyExclusionNow(ex){
   if(!state.dist) return;
   var replaced = false;
+  exclusionTeachers(ex).forEach(function(teacherName){
   state.dist.pages.forEach(function(page){
     page.committees.forEach(function(slot, ci){
       var no = page.startNo + ci;
-      if(!isExcludedFrom(ex.teacher, page.dayIdx, page.stage, page.period, no)) return;
+      if(!isExcludedFrom(teacherName, page.dayIdx, page.stage, page.period, no)) return;
       [0,1].forEach(function(s){
         var cur = effectiveAssigned(page, ci, s);
-        if(cur!==ex.teacher) return;
+        if(cur!==teacherName) return;
         var used = {};
         state.dist.pages.forEach(function(p2){
           if(p2.dayIdx!==page.dayIdx || p2.stage!==page.stage || p2.period!==page.period) return;
@@ -1311,7 +1457,7 @@ function applyExclusionNow(ex){
             [0,1].forEach(function(s2){ var v = effectiveAssigned(p2, ci2, s2); if(v) used[v]=true; });
           });
         });
-        delete used[ex.teacher];
+        delete used[teacherName];
         var stageList = page.stage==="prep" ? state.prep : state.prim;
         var loadMap = page.stage==="prep" ? state.dist.prepLoad : state.dist.primLoad;
         var pool = page.stage==="prep" ? availTeachers("prep", page.dayIdx) : availTeachers("prim", page.dayIdx);
@@ -1342,34 +1488,54 @@ function applyExclusionNow(ex){
         var key = periodKey(page)+"|"+ci+"|"+s;
         state.manual[key] = rep ? rep.name : "";
         if(rep && !crossStage){ loadMap[rep.name] = (loadMap[rep.name]||0)+1; }
-        loadMap[ex.teacher] = Math.max(0,(loadMap[ex.teacher]||0)-1);
+        loadMap[teacherName] = Math.max(0,(loadMap[teacherName]||0)-1);
         if(!rep){ if(page.stage==="prep") state.dist.prepTotal--; else state.dist.primTotal--; state.dist.vacant++; }
         replaced = true;
       });
     });
   });
+  });
   if(replaced){ saveLocal(); renderDistPreview(); renderPrint(); renderStatus(); }
+}
+function updateExclModalForm(){
+  var scope = document.getElementById("exclModalScope").value;
+  var box = document.getElementById("exclModalCommittees");
+  if(box) box.classList.toggle("disabled", scope==="all");
 }
 function openExcludeModal(btn){
   pendingExclude = { dayIdx: parseInt(btn.getAttribute("data-day"),10), stage: btn.getAttribute("data-stage"), period: btn.getAttribute("data-period"), committee: parseInt(btn.getAttribute("data-committee"),10), teacher: btn.getAttribute("data-teacher") };
   var day = state.days[pendingExclude.dayIdx];
-  document.getElementById("exclModalText").innerHTML = "هتستبعد <b>"+esc(pendingExclude.teacher)+"</b> من لجنة <b>"+toAr(pendingExclude.committee)+"</b> — "+exclusionPeriodLabel(pendingExclude.stage, pendingExclude.period)+" — يوم "+dayNameFromDate(day.date)+" "+fmtDate(day.date)+".";
-  document.getElementById("exclModalNote").value = ""; document.getElementById("exclModalScope").value = "day";
+  document.getElementById("exclModalText").innerHTML = "هتستبعد <b>"+esc(pendingExclude.teacher)+"</b> من لجنة <b>"+toAr(pendingExclude.committee)+"</b> — "+exclusionPeriodLabel(pendingExclude.stage, pendingExclude.period)+" — يوم "+dayNameFromDate(day.date)+" "+fmtDate(day.date)+". تقدر تعلّم على مدرسين تانيين ولجان تانية معاه في نفس الاستبعاد.";
+  document.getElementById("exclModalNote").value = "";
+  document.getElementById("exclModalScope").value = "day";
+  var search = document.getElementById("exclModalTeacherSearch"); if(search) search.value = "";
+  exclModalTeacherChecked = {}; exclModalTeacherChecked[pendingExclude.teacher] = true;
+  renderExclModalTeachers();
+  var stVal = pendingExclude.stage==="prep" ? "prep" : pendingExclude.period;
+  var n = exclCommitteeCount(stVal, pendingExclude.dayIdx, "committeeAllDays");
+  document.getElementById("exclModalCommittees").innerHTML = committeeCheckboxesHTML(n, [pendingExclude.committee], "exclCommitteesChanged");
+  updateExclModalForm();
   document.getElementById("exclModal").classList.add("open");
 }
 function closeExcludeModal(){ pendingExclude = null; document.getElementById("exclModal").classList.remove("open"); }
 function confirmQuickExclude(){
   if(!pendingExclude) return;
+  var teachers = checkedNames(exclModalTeacherChecked);
+  if(!teachers.length){ alert("علّم على مدرس واحد على الأقل."); return; }
   var reason = document.getElementById("exclModalReason").value;
   var note = document.getElementById("exclModalNote").value.trim();
   var scope = document.getElementById("exclModalScope").value;
-  var ex = { teacher: pendingExclude.teacher, scope: scope,
+  var committees = selectedCommitteesIn("exclModalCommittees");
+  if(scope!=="all" && !committees.length){ alert("علّم على لجنة واحدة على الأقل، أو اختار «منع كامل»."); return; }
+  var ex = { teacher: teachers[0], teachers: teachers, scope: scope,
     dayIdx: (scope==="day" ? pendingExclude.dayIdx : null),
     stage: (scope==="all" ? "all" : pendingExclude.stage),
     period: (scope==="all" ? "" : pendingExclude.period),
-    committee: (scope==="all" ? null : pendingExclude.committee),
+    committee: (scope==="all" ? null : committees[0]),
+    committees: (scope==="all" ? [] : committees),
     reason: reason, note: note };
-  if(!isDuplicateExclusion(ex)) state.exclusions.push(ex);
+  if(isDuplicateExclusion(ex)){ alert("المنع ده متسجّل قبل كده."); return; }
+  state.exclusions.push(ex);
   closeExcludeModal();
   applyExclusionNow(ex);
   saveLocal(); renderExclusions(); renderQuota();
