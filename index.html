@@ -381,7 +381,7 @@ function normalizeSeatEntry(e){
   // التوافق مع البيانات القديمة: {from,to} بس = المجموعة الأولى
   return {label:cleanSeat(e.label), from:cleanSeat(e.from), to:cleanSeat(e.to),
           label2:cleanSeat(e.label2), from2:cleanSeat(e.from2), to2:cleanSeat(e.to2),
-          cleared:cleanSeat(e.cleared)};
+          cleared:cleanSeat(e.cleared), defaultsV:cleanSeat(e.defaultsV)};
 }
 /* الصفان جاهزان مسبقًا في الإعدادي وفي الابتدائي الفترة الثانية (المسائية)، ووائل يدخل أرقام الجلوس بس.
    الابتدائي الفترة الأولى من غير صفوف افتراضية. */
@@ -425,32 +425,63 @@ function seatEntryHasData(e, key){
     Object.keys(SEAT_DEFAULT_LABELS).forEach(function(kk){ known.push(SEAT_DEFAULT_LABELS[kk].label, SEAT_DEFAULT_LABELS[kk].label2); });
     customLabel = (r.label && known.indexOf(r.label)<0) || (r.label2 && known.indexOf(r.label2)<0);
   }
-  return !!(r.cleared || customLabel || r.from || r.to || r.from2 || r.to2);
+  // «ممسوحة» القديمة (من نسخ قبل إدخال أرقام الإعدادي الجاهزة) لا تحجب الأرقام:
+  // المسح المقصود بعد هذا الإصلاح فقط هو المعلّم defaultsV=2 في finalizeSeatEntry
+  return !!((r.cleared && r.defaultsV==="2") || customLabel || r.from || r.to || r.from2 || r.to2);
 }
 function defaultSeatEntry(key, committee){
   var d = SEAT_DEFAULT_RANGES[key] && SEAT_DEFAULT_RANGES[key][committee];
   if(!d) return null;
   return withSeatDefaults({from:d.from, to:d.to, from2:d.from2, to2:d.to2}, key);
 }
-/* الأرقام العامة الفعلية للجنة: المحفوظة لو موجودة، وإلا الافتراضية الجاهزة */
+/* تركيب بيانات محفوظة فوق بديل (عام/افتراضي) مجموعةً مجموعة، لا لجنةً كاملة:
+   مجموعة فيها أرقام أدخلها المستخدم تبقى كما هي، ومجموعة فارغة في بيانات
+   قديمة فارغة/جزئية/«ممسوحة» تُملأ من البديل — فتظهر أرقام الإعدادي الجاهزة
+   في كل لجنة ١-٦ حتى لو عند المستخدم حفظ قديم. المسح المقصود بعد هذا
+   الإصلاح معلّم defaultsV=2 ويُحترم كما هو. */
+function mergeSeatEntry(saved, fallback, key){
+  var r = normalizeSeatEntry(saved);
+  var f = withSeatDefaults(fallback, key);
+  var intentional = (r.defaultsV==="2");
+  var out = {label:"", from:"", to:"", label2:"", from2:"", to2:"",
+             cleared: intentional ? r.cleared : "", defaultsV: r.defaultsV};
+  [[ "label","from","to" ],[ "label2","from2","to2" ]].forEach(function(g){
+    var hasNums = !!(r[g[1]] || r[g[2]]);
+    if(hasNums || intentional){
+      out[g[1]] = r[g[1]]; out[g[2]] = r[g[2]];
+    } else {
+      out[g[1]] = f[g[1]]; out[g[2]] = f[g[2]];
+    }
+    out[g[0]] = r[g[0]] || f[g[0]];
+  });
+  return withSeatDefaults(out, key);
+}
+/* الأرقام العامة الفعلية للجنة: المحفوظة مركّبة فوق الافتراضية الجاهزة،
+   فالمجموعة الناقصة في حفظ قديم لا تخفي أرقامها الجاهزة */
 function effectiveGeneralSeatEntry(key, committee){
   ensureSeatRanges();
   var gen = state.seatRanges.general[key][committee];
-  if(gen && seatEntryHasData(gen, key)){
-    var g = withSeatDefaults(gen, key); g.source = "general"; return g;
-  }
   var def = defaultSeatEntry(key, committee);
-  if(def){ def.source = "default"; return def; }
-  var empty = withSeatDefaults(null, key); empty.source = ""; return empty;
+  var fallback = def || withSeatDefaults(null, key);
+  if(gen){
+    var g = mergeSeatEntry(gen, fallback, key);
+    g.source = seatEntryHasData(gen, key) ? "general" : (def ? "default" : "");
+    return g;
+  }
+  fallback.source = def ? "default" : "";
+  return fallback;
 }
 /* بعد أي تعديل: لو مفيش أرقام ولا صف معدل، علّمها «ممسوحة قصدًا» عشان
-   الأرقام الافتراضية ما ترجعش لوحدها، وزر مسح أرقام اليوم يرجّع للعام */
+   الأرقام الافتراضية ما ترجعش لوحدها، وزر مسح أرقام اليوم يرجّع للعام.
+   defaultsV=2 يميّز تعديلات ما بعد إصلاح أرقام الإعدادي عن الحفظ القديم
+   الفارغ/الجزئي/«الممسوح» الذي يجب ألا يحجب الأرقام الجاهزة. */
 function finalizeSeatEntry(e, key){
   var r = withSeatDefaults(e, key);
   var d = SEAT_DEFAULT_LABELS[key];
   var customLabel = d ? ((r.label && r.label!==d.label) || (r.label2 && r.label2!==d.label2))
                       : !!(r.label || r.label2);
   r.cleared = (customLabel || r.from || r.to || r.from2 || r.to2) ? "" : "1";
+  r.defaultsV = "2";
   delete r.source;
   return r;
 }
@@ -458,11 +489,16 @@ function getSeatRange(dayIdx, stage, period, committee){
   ensureSeatRanges();
   var dk = seatDayKey(dayIdx, stage, period, committee);
   var key = seatStageKey(stage,period);
+  var general = effectiveGeneralSeatEntry(key, committee);
   var over = state.seatRanges.byDay[dk];
-  if(over && seatEntryHasData(over, key)){
-    var o = withSeatDefaults(over, key); o.source = "day"; return o;
+  if(over){
+    // أرقام يوم معين مركّبة فوق العامة/الجاهزة مجموعةً مجموعة:
+    // حفظ يوم قديم فارغ/جزئي/«ممسوح» لا يحجب أرقام الإعدادي في ذلك اليوم
+    var o = mergeSeatEntry(over, general, key);
+    o.source = seatEntryHasData(over, key) ? "day" : general.source;
+    return o;
   }
-  return effectiveGeneralSeatEntry(key, committee);
+  return general;
 }
 function seatRangeLines(dayIdx, stage, period, committee){
   var r = getSeatRange(dayIdx, stage, period, committee);
@@ -505,6 +541,12 @@ function maxCommittees(){
   state.days.forEach(function(d){ m = Math.max(m, +d.prepN||0, +d.p1N||0, +d.p2N||0); });
   return Math.min(Math.max(m,1), 30);
 }
+function maxCommitteesForKey(key){
+  var field = key==="prep" ? "prepN" : (key==="p1" ? "p1N" : "p2N");
+  var m = 0;
+  state.days.forEach(function(d){ m = Math.max(m, +d[field]||0); });
+  return m;
+}
 function renderSeatRanges(){
   ensureSeatRanges();
   var sel = document.getElementById("seatScope");
@@ -526,23 +568,23 @@ function renderSeatRanges(){
   for(var c=1;c<=maxCommittees();c++){
     html += '<tr><td><div class="comm-name">لجنة '+toAr(c)+'</div></td>';
     keys.forEach(function(k){
+      // لا تعرض خانات فارغة للجان غير موجودة أصلًا (الإعدادي ٦ لجان،
+      // والابتدائي الفترة الأولى ١٠) حتى لا يبدو أن أرقامها ناقصة
+      var maxForKey = maxCommitteesForKey(k);
+      if(c > maxForKey){
+        var stageName = k==="prep" ? "الإعدادي" : (k==="p1" ? "الابتدائي الفترة الأولى" : "الابتدائي الفترة الثانية (المسائية)");
+        html += '<td class="seat-cell"><div class="seat-hint">مفيش لجنة '+stageName+' برقم '+toAr(c)+' — '+stageName+' '+toAr(maxForKey)+' لجان بس، وأرقامها كلها مدخلة فوق.</div></td>';
+        return;
+      }
       var vals, ph = {label:"",from:"",to:"",label2:"",from2:"",to2:""};
       if(cur==="all"){
         vals = effectiveGeneralSeatEntry(k, c);
       } else {
-        var dk = (+cur)+"|"+k+"|"+c;
-        var over = state.seatRanges.byDay[dk];
-        if(over && seatEntryHasData(over, k)){
-          vals = withSeatDefaults(over, k);
-        } else {
-          vals = {label:"",from:"",to:"",label2:"",from2:"",to2:""};
-          var gen = effectiveGeneralSeatEntry(k, c);
-          ["label","from","to","label2","from2","to2"].forEach(function(f){
-            if(gen[f]!=="") ph[f] = gen[f]+" (عام)";
-          });
-          // الإعدادي والابتدائي الفترة الثانية: الصفان مكتوبان جاهزين (أو صف عام سبق تعديله) ووائل يدخل أرقام اليوم بس
-          if(SEAT_DEFAULT_LABELS[k]) vals = withSeatDefaults({label:gen.label, label2:gen.label2}, k);
-        }
+        // اعرض الأرقام الفعلية لذلك اليوم كقيم في الخانات (العامة/الجاهزة
+        // مركّبة مع أرقام اليوم)، لا كتلميح باهت، حتى تظهر في كل لجنة
+        var stageForKey = k==="prep" ? "prep" : "prim";
+        var periodForKey = k==="prep" ? "" : k;
+        vals = getSeatRange(+cur, stageForKey, periodForKey, c);
       }
       html += '<td class="seat-cell">';
       [1,2].forEach(function(g){
@@ -577,13 +619,11 @@ function seatField(inp){
     state.seatRanges.general[k][c] = finalizeSeatEntry(entry, k);
   } else {
     var dk = (+scope)+"|"+k+"|"+c;
-    var dayEntry;
-    if(!state.seatRanges.byDay[dk] || !seatEntryHasData(state.seatRanges.byDay[dk], k)){
-      // ابدأ من الأرقام العامة الفعلية (المجموعتين) عشان تعديل خانة واحدة ما يمسحش الباقي
-      dayEntry = effectiveGeneralSeatEntry(k, c);
-    } else {
-      dayEntry = withSeatDefaults(state.seatRanges.byDay[dk], k);
-    }
+    // ابدأ من أرقام اليوم الفعلية المركّبة (الجاهزة/العامة + أرقام اليوم)
+    // عشان تعديل خانة واحدة ما يمسحش باقي المجموعات ولا يثبّت حفظًا جزئيًا قديمًا
+    var stageForKey2 = k==="prep" ? "prep" : "prim";
+    var periodForKey2 = k==="prep" ? "" : k;
+    var dayEntry = getSeatRange(+scope, stageForKey2, periodForKey2, c);
     dayEntry[f] = v;
     state.seatRanges.byDay[dk] = finalizeSeatEntry(dayEntry, k);
   }
@@ -608,8 +648,9 @@ function quickSeatField(inp){
   var dk = seatDayKey(dayIdx, stage, period, c);
   var over = state.seatRanges.byDay[dk];
   if(over && seatEntryHasData(over, k)){
-    // اليوم ده ليه أرقام خاصة: عدّلها هي
-    var dayEntry = withSeatDefaults(over, k);
+    // اليوم ده ليه أرقام خاصة: عدّلها هي، بدءًا من أرقام اليوم الفعلية
+    // المركّبة حتى لا يثبّت التعديل حفظًا جزئيًا قديمًا ويخفي مجموعة جاهزة
+    var dayEntry = getSeatRange(dayIdx, stage, period, c);
     dayEntry[f] = v;
     state.seatRanges.byDay[dk] = finalizeSeatEntry(dayEntry, k);
   } else {
