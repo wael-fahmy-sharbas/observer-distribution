@@ -125,37 +125,60 @@ footer b{color:#ffd977}
 .seat-form select{border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 #printArea{display:none}
 @media print{
-  @page{size:A4;margin:8mm 12mm}
+  @page{size:A4;margin:6mm 9mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
   .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
-  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0 2mm;page-break-after:always}
+  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0;page-break-after:always}
   .page:last-child{page-break-after:auto}
-  /* ترويسة طباعة مصغّرة: نفس المحتوى، مساحة أقل بكثير للجدول */
-  .page .phead{line-height:1.35}
-  .page .phead img{width:44px;height:44px}
-  .page .phead .gov{font-size:11px;line-height:1.35}
-  .page .phead .creditline{font-size:12px;margin-top:1px;line-height:1.35}
-  .page .phead .meta{font-size:11px;line-height:1.35}
-  .page .phead h2{font-size:16px;margin:3px 0 0;line-height:1.35}
-  .page hr{border-top-width:1.5px;margin:5px 0}
-  .page .dayline{font-size:13px;line-height:1.5}
+  /* ترويسة طباعة صغيرة كما طلب وائل، مع تكبير طفيف متناسق فقط */
+  .page .phead{line-height:1.3}
+  .page .phead img{width:40px;height:40px}
+  .page .phead .gov{font-size:11.5px;line-height:1.3}
+  .page .phead .creditline{font-size:12.5px;margin-top:1px;line-height:1.3}
+  .page .phead .meta{font-size:11.5px;line-height:1.3}
+  .page .phead h2{font-size:17px;margin:2px 0 0;line-height:1.3}
+  .page hr{border-top-width:1.5px;margin:4px 0}
+  .page .dayline{font-size:14px;line-height:1.4}
   .page .gradesline{display:none !important}
   .page ul{line-height:1.5;margin:1px 0}
-  .page table{margin:4px 0;font-size:12px;line-height:1.35}
-  .page th,.page td{padding:3px 5px}
+  /* خط طباعة أكبر بطلب وائل، وكل مرحلة/فترة بكل لجانها في ورقة واحدة */
+  .page table{margin:3px 0;font-size:14px;line-height:1.35}
+  .page th,.page td{padding:3.5px 5px}
   .page tr{page-break-inside:avoid}
-  .page .comm-name{font-size:13px;line-height:1.3}
-  .page .seat-range{font-size:10.5px;line-height:1.35}
-  .page h3{margin:7px 0 3px;font-size:14px}
-  .page .reserve{margin-top:6px;font-size:12px;line-height:1.5}
-  .page .signs{margin-top:7px;font-size:12.5px;line-height:1.35}
-  .page .sign-box{gap:9px}
-  .page .pageno{margin-top:5px;font-size:11px}
-  .page .instr-body{font-size:13.5px;line-height:1.85}
+  .page .comm-table col:nth-child(1){width:40% !important}
+  .page .comm-table col:nth-child(2){width:20% !important}
+  .page .comm-table col:nth-child(3){width:10% !important}
+  .page .comm-table col:nth-child(4){width:20% !important}
+  .page .comm-table col:nth-child(5){width:10% !important}
+  .page .comm-name{font-size:16px;line-height:1.3}
+  .page .seat-range{font-size:12.5px;line-height:1.35}
+  .page h3{margin:6px 0 2px;font-size:15.5px;line-height:1.3}
+  .page .reserve{margin-top:5px;font-size:13.5px;line-height:1.45}
+  .page .signs{margin-top:6px;font-size:14.5px;line-height:1.35}
+  .page .sign-box{gap:8px}
+  .page .pageno{margin-top:4px;font-size:11.5px;line-height:1.3}
+  .page .instr-body{font-size:15px;line-height:1.9}
   .page .instr-body p{margin:4px 0}
+  /* صفحة ١٠ لجان (ابتدائي صباحي) هي الأضيق: أكبر خط يناسب ورقة واحدة */
+  .page-dense table{font-size:13.5px;line-height:1.3}
+  .page-dense th,.page-dense td{padding:2.5px 5px}
+  .page-dense .comm-name{font-size:15px;line-height:1.25}
+  .page-dense .seat-range{font-size:12px;line-height:1.3}
+  .page-dense h3{font-size:15px}
+  .page-dense .reserve{font-size:13px}
+  .page-dense .signs{font-size:14px}
+  .page-dense .sign-box{gap:7px}
+  /* صفحات ٦ لجان فيها مساحة، فخطها أكبر بوضوح */
+  .page-roomy table{font-size:15.5px;line-height:1.4}
+  .page-roomy th,.page-roomy td{padding:5px 6px}
+  .page-roomy .comm-name{font-size:17px;line-height:1.3}
+  .page-roomy .seat-range{font-size:13.5px;line-height:1.4}
+  .page-roomy h3{font-size:16px}
+  .page-roomy .reserve{font-size:14.5px;line-height:1.5}
+  .page-roomy .signs{font-size:15.5px}
 }
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
@@ -382,10 +405,12 @@ function defaultGrades(d){
     "الصف السادس الابتدائي: "+d.p2Subj+" ("+d.p2Time+")"];
 }
 var PREP_NAMES = ["سحر محمد عبد المنعم مطاوع","رباب على جابر سلامة","حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","ابتسام فكري","هبه حواس","عبير رجب السيد الخميسى","سحر ابراهيم ابراهيم الوردانى","منى مسعد احمد القصاص","ناهد عزمى محمد عبد الوهاب","احمد سعد توفيق محمد","مها عزمى محمد عبد الوهاب","مدحت عبد الزراق دهب","هناء إسماعيل الخميسي","هبه السيد عبد الحميد","هاني عطيه الرفاعي","مصطفي ابراهيم بحيلق"];
-var PREP_UNAVAIL = ["حلمي عبد الغني القصبي","محمد عبد القادر سلامه","هبه حواس"];
-/* حضور خاص في الإعدادي: أماني السبت والاثنين والأربعاء فقط */
-var PREP_ATTEND_ONLY = {"اماني إبراهيم بلبوبه":["2027-01-02","2027-01-09","2027-01-11","2027-01-13"]};
-var PREP_ATTEND_NOTE = {"اماني إبراهيم بلبوبه":"السبت والاثنين والأربعاء فقط"};
+var PREP_UNAVAIL = ["محمد عبد القادر سلامه","هبه حواس"];
+/* حضور خاص في الإعدادي: أماني السبت والاثنين والأربعاء فقط، وحلمي الأحد والاثنين فقط */
+var PREP_ATTEND_ONLY = {"اماني إبراهيم بلبوبه":["2027-01-02","2027-01-09","2027-01-11","2027-01-13"],
+  "حلمي عبد الغني القصبي":["2027-01-03","2027-01-10","2027-01-11"]};
+var PREP_ATTEND_NOTE = {"اماني إبراهيم بلبوبه":"السبت والاثنين والأربعاء فقط",
+  "حلمي عبد الغني القصبي":"الأحد والاثنين فقط"};
 var PRIM_NAMES = ["سحر عوض عبدالله العبد","بطه محمد وجيه حسين","سميرة محمد علي الكفراوي","انظار عطية السعيد ولي الله","سهير سعد عبد الصمد الشربينى","عفاف ماهر على حسن","عزيزة ربيع محمد الشافعي","سناء أحمد على عطا","سهام مصطفي على حسن","سنيه محمد نور عبد المطلب","سعاد محمود عطا","هاله الحديدي النجار","امل محمد امين مراد","هيام محمد محمد لفقي","حسام كمال عارف","نجاه السيد البدوي","سماح وهدان العيوطي","سهام قطب عيد","مرفت عوض عثمان","رضا شفيق فايد"];
 var PRIM_UNAVAIL = [];
 var PRIM_EXCLUDED = [];
@@ -418,7 +443,7 @@ function defaultState(){
     monitors: JSON.parse(JSON.stringify(DEFAULT_MONITORS)),
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 1
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 2
   };
 }
 var state = defaultState();
@@ -492,12 +517,12 @@ function applyPrimTeacherFix(){
 }
 
 
-/* إصلاح مرة واحدة لبيانات محفوظة قديمة: أماني إبراهيم بلبوبه موجودة
-   السبت والاثنين والأربعاء فقط في الإعدادي. علامة prepTeacherFixV تمنع إعادة
-   فرض ذلك لو غيّره وائل يدويًا بعد هذا التعديل، وباقي تعديلاته لا تُمس. */
-function applyPrepTeacherFix(){
-  if((state.prepTeacherFixV||0) >= 1) return false;
-  var name = "اماني إبراهيم بلبوبه";
+/* إصلاح مرة واحدة لبيانات محفوظة قديمة في الإعدادي، على خطوتين:
+   1) أماني إبراهيم بلبوبه السبت والاثنين والأربعاء فقط.
+   2) حلمي عبد الغني القصبي الأحد والاثنين فقط.
+   علامة prepTeacherFixV تمنع إعادة فرض أي خطوة لو غيّرها وائل يدويًا
+   بعد تعديلها، وباقي تعديلاته لا تُمس. */
+function applyPrepAttendFix(name){
   var dates = PREP_ATTEND_ONLY[name];
   state.prep.forEach(function(t){
     if(t.name===name){
@@ -506,11 +531,10 @@ function applyPrepTeacherFix(){
       t.exception = PREP_ATTEND_NOTE[name];
     }
   });
-  state.prepTeacherFixV = 1;
   if(state.dist && state.dist.pages){
     if(!state.dist.prepLoad) state.dist.prepLoad = {};
     if(state.dist.prepLoad[name]==null) state.dist.prepLoad[name]=0;
-    /* إزالة أي تعيين قديم لأماني في يوم غير السبت/الاثنين/الأربعاء */
+    /* إزالة أي تعيين قديم في يوم غير أيام حضوره */
     state.dist.pages.forEach(function(page){
       if(page.stage!=="prep") return;
       page.committees.forEach(function(slot, ci){
@@ -525,7 +549,7 @@ function applyPrepTeacherFix(){
         });
       });
     });
-    /* ملء الخانات الشاغرة فقط بأماني في يومي حضورها، دون مسح أي تعديل آخر */
+    /* ملء الخانات الشاغرة فقط به في أيام حضوره، دون مسح أي تعديل آخر */
     state.dist.pages.forEach(function(page){
       if(page.stage!=="prep") return;
       if(dates.indexOf(state.days[page.dayIdx].date)===-1) return;
@@ -552,6 +576,13 @@ function applyPrepTeacherFix(){
       });
     });
   }
+}
+function applyPrepTeacherFix(){
+  var v = state.prepTeacherFixV||0;
+  if(v >= 2) return false;
+  if(v < 1) applyPrepAttendFix("اماني إبراهيم بلبوبه");
+  applyPrepAttendFix("حلمي عبد الغني القصبي");
+  state.prepTeacherFixV = 2;
   return true;
 }
 
@@ -1124,7 +1155,7 @@ function pageHeaderHTML(page, forPrint){
 }
 function pageHTML(page, pageNo, totalPages, forPrint){
   var key = periodKey(page);
-  var h = '<div class="page">' + pageHeaderHTML(page, forPrint);
+  var h = '<div class="page '+(page.committees.length>=10?'page-dense':'page-roomy')+'">' + pageHeaderHTML(page, forPrint);
   h += '<table class="comm-table"><colgroup><col style="width:36%"><col style="width:22%"><col style="width:10%"><col style="width:22%"><col style="width:10%"></colgroup><thead><tr><th>اللجنة</th><th>الملاحظ الأول</th><th>التوقيع</th><th>الملاحظ الثاني</th><th>التوقيع</th></tr></thead><tbody>';
   page.committees.forEach(function(slot, i){
     var no = page.startNo + i;
@@ -1185,7 +1216,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   return h;
 }
 function instructionsPageHTML(pageNo, totalPages){
-  var h = '<div class="page"><div class="phead"><img src="'+LOGO+'" alt="شعار المدرسة">'
+  var h = '<div class="page page-roomy"><div class="phead"><img src="'+LOGO+'" alt="شعار المدرسة">'
     + '<div class="gov">محافظة دمياط<br>مديرية التربية والتعليم<br>إدارة فارسكور التعليمية<br>مدرسة شرباص للتعليم الأساسي</div>'
     + '<div class="creditline">إعداد أ. وائل فهمي</div>'
     + '<div class="meta">العام الدراسي ٢٠٢٦ / ٢٠٢٧ &nbsp;•&nbsp; الفصل الدراسي الأول &nbsp;•&nbsp; امتحانات نصف العام</div>'
