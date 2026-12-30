@@ -441,13 +441,25 @@ function defaultGrades(d){
 var PREP_NAMES = ["سحر محمد عبد المنعم مطاوع","رباب على جابر سلامة","حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","ابتسام فكري","هبه حواس","عبير رجب السيد الخميسى","سحر ابراهيم ابراهيم الوردانى","منى مسعد احمد القصاص","ناهد عزمى محمد عبد الوهاب","احمد سعد توفيق محمد","مها عزمى محمد عبد الوهاب","مدحت عبد الزراق دهب","هناء إسماعيل الخميسي","هبه السيد عبد الحميد","هاني عطيه الرفاعي","مصطفي ابراهيم بحيلق"];
 var PREP_UNAVAIL = ["هبه حواس"];
 /* حضور خاص في الإعدادي: أماني السبت والاثنين والأربعاء فقط، وحلمي الأحد والاثنين فقط،
-   ومحمد عبد القادر سلامه الأحد والاثنين والأربعاء فقط */
+   ومحمد عبد القادر سلامه الأحد والاثنين والأربعاء فقط،
+   ورباب على جابر سلامة السبت والثلاثاء والخميس فقط (الخميس ليس يوم امتحان،
+   فحضورها في أيام الامتحانات السبتين والثلاثاء)،
+   وهاني عطيه الرفاعي غير حاضر الاثنين والخميس (في أيام الامتحانات يغيب
+   الاثنين فقط ويحضر السبتين والأحدين والثلاثاء والأربعاء)،
+   وسحر محمد عبد المنعم مطاوع غير حاضرة الأحد والثلاثاء (تحضر السبتين
+   والاثنين والأربعاء) */
 var PREP_ATTEND_ONLY = {"اماني إبراهيم بلبوبه":["2027-01-02","2027-01-09","2027-01-11","2027-01-13"],
   "حلمي عبد الغني القصبي":["2027-01-03","2027-01-10","2027-01-11"],
-  "محمد عبد القادر سلامه":["2027-01-03","2027-01-10","2027-01-11","2027-01-13"]};
+  "محمد عبد القادر سلامه":["2027-01-03","2027-01-10","2027-01-11","2027-01-13"],
+  "رباب على جابر سلامة":["2027-01-02","2027-01-09","2027-01-12"],
+  "هاني عطيه الرفاعي":["2027-01-02","2027-01-03","2027-01-09","2027-01-10","2027-01-12","2027-01-13"],
+  "سحر محمد عبد المنعم مطاوع":["2027-01-02","2027-01-09","2027-01-11","2027-01-13"]};
 var PREP_ATTEND_NOTE = {"اماني إبراهيم بلبوبه":"السبت والاثنين والأربعاء فقط",
   "حلمي عبد الغني القصبي":"الأحد والاثنين فقط",
-  "محمد عبد القادر سلامه":"الأحد والاثنين والأربعاء فقط"};
+  "محمد عبد القادر سلامه":"الأحد والاثنين والأربعاء فقط",
+  "رباب على جابر سلامة":"السبت والثلاثاء والخميس فقط",
+  "هاني عطيه الرفاعي":"غير حاضر الاثنين والخميس",
+  "سحر محمد عبد المنعم مطاوع":"غير حاضرة الأحد والثلاثاء"};
 var PRIM_NAMES = ["سحر عوض عبدالله العبد","بطه محمد وجيه حسين","سميرة محمد علي الكفراوي","انظار عطية السعيد ولي الله","سهير سعد عبد الصمد الشربينى","عفاف ماهر على حسن","عزيزة ربيع محمد الشافعي","سناء أحمد على عطا","سهام مصطفي على حسن","سنيه محمد نور عبد المطلب","سعاد محمود عطا","هاله الحديدي النجار","امل محمد امين مراد","هيام محمد محمد لفقي","حسام كمال عارف","نجاه السيد البدوي","سماح وهدان العيوطي","سهام قطب عيد","مرفت عوض عثمان","رضا شفيق فايد"];
 var PRIM_UNAVAIL = [];
 var PRIM_EXCLUDED = [];
@@ -495,7 +507,7 @@ function defaultState(){
     monitorManual: {}, monitorRolesV: 3,
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 3, prepSeatLabelV: 2
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 6, prepSeatLabelV: 2
   };
 }
 var state = defaultState();
@@ -595,8 +607,13 @@ function ensureMonitorData(){
    فرض ذلك لو غيّره وائل يدويًا بعد هذا التعديل، وباقي تعديلاته لا تُمس. */
 function applyPrimTeacherFix(){
   if((state.primTeacherFixV||0) >= 1) return false;
-  var fixedNames = ["هاله الحديدي النجار","سهام قطب عيد","مرفت عوض عثمان"];
+  var fixedNames = ["هاله الحديدي النجار","سهام قطب عيد","مرفت عوض عثمان"].filter(function(n){
+    var t = null;
+    state.prim.forEach(function(x){ if(x.name===n) t=x; });
+    return !(t && t.attendManual);
+  });
   state.prim.forEach(function(t){
+    if(t.attendManual) return;
     if(t.name==="هاله الحديدي النجار"){
       t.available = true; t.excluded = false;
       t.attend = state.days.map(function(){ return true; });
@@ -616,7 +633,7 @@ function applyPrimTeacherFix(){
       page.committees.forEach(function(slot, ci){
         [0,1].forEach(function(si){
           var cur = effectiveAssigned(page, ci, si);
-          if(cur && PRIM_ATTEND_ONLY[cur] && state.days[page.dayIdx].date!==PRIM_ATTEND_ONLY[cur]){
+          if(cur && fixedNames.indexOf(cur)!==-1 && PRIM_ATTEND_ONLY[cur] && state.days[page.dayIdx].date!==PRIM_ATTEND_ONLY[cur]){
             var key = periodKey(page)+"|"+ci+"|"+si;
             delete state.manual[key]; slot[si] = null;
             state.dist.primLoad[cur] = Math.max(0,(state.dist.primLoad[cur]||0)-1);
@@ -658,14 +675,24 @@ function applyPrimTeacherFix(){
 }
 
 
-/* إصلاح مرة واحدة لبيانات محفوظة قديمة في الإعدادي، على ثلاث خطوات:
+/* إصلاح مرة واحدة لبيانات محفوظة قديمة في الإعدادي، على ست خطوات:
    1) أماني إبراهيم بلبوبه السبت والاثنين والأربعاء فقط.
    2) حلمي عبد الغني القصبي الأحد والاثنين فقط.
    3) محمد عبد القادر سلامه الأحد والاثنين والأربعاء فقط.
+   4) رباب على جابر سلامة السبت والثلاثاء والخميس فقط (في أيام الامتحانات
+      السبتين والثلاثاء، إذ لا امتحان يوم الخميس).
+   5) هاني عطيه الرفاعي غير حاضر الاثنين والخميس (في أيام الامتحانات يغيب
+      الاثنين فقط).
+   6) سحر محمد عبد المنعم مطاوع غير حاضرة الأحد والثلاثاء.
    علامة prepTeacherFixV تمنع إعادة فرض أي خطوة لو غيّرها وائل يدويًا
    بعد تعديلها، وباقي تعديلاته لا تُمس. */
 function applyPrepAttendFix(name){
   var dates = PREP_ATTEND_ONLY[name];
+  var manualEdited = false;
+  state.prep.forEach(function(t){
+    if(t.name===name && t.attendManual) manualEdited = true;
+  });
+  if(manualEdited) return;
   state.prep.forEach(function(t){
     if(t.name===name){
       t.available = true; t.excluded = false;
@@ -676,7 +703,8 @@ function applyPrepAttendFix(name){
   if(state.dist && state.dist.pages){
     if(!state.dist.prepLoad) state.dist.prepLoad = {};
     if(state.dist.prepLoad[name]==null) state.dist.prepLoad[name]=0;
-    /* إزالة أي تعيين قديم في يوم غير أيام حضوره */
+    /* إزالة أي تعيين قديم في يوم غير أيام حضوره، وملء الخانة باحتياطي
+       حاضر غير مكلف في نفس الفترة إن أمكن، دون مسح أي تعديل آخر */
     state.dist.pages.forEach(function(page){
       if(page.stage!=="prep") return;
       page.committees.forEach(function(slot, ci){
@@ -687,6 +715,24 @@ function applyPrepAttendFix(name){
             delete state.manual[key]; slot[si] = null;
             state.dist.prepLoad[name] = Math.max(0,(state.dist.prepLoad[name]||0)-1);
             state.dist.prepTotal--; state.dist.vacant++;
+            var used = {};
+            siblingPages(page).forEach(function(p2){
+              p2.committees.forEach(function(sl2, ci2){
+                [0,1].forEach(function(s2){ var v = effectiveAssigned(p2, ci2, s2); if(v) used[v]=true; });
+              });
+            });
+            var cands = state.prep.filter(function(t){
+              return t.name!==name && t.available && !t.excluded && t.attend[page.dayIdx]
+                && !used[t.name] && !isFullyBanned(t.name, page.stage, page.period)
+                && !isExcludedFrom(t.name, page.dayIdx, page.stage, page.period, page.startNo+ci);
+            }).sort(function(a,b){
+              return (state.dist.prepLoad[a.name]||0)-(state.dist.prepLoad[b.name]||0);
+            });
+            if(cands.length){
+              slot[si] = cands[0].name;
+              state.dist.prepLoad[cands[0].name] = (state.dist.prepLoad[cands[0].name]||0)+1;
+              state.dist.prepTotal++; state.dist.vacant = Math.max(0, state.dist.vacant-1);
+            }
           }
         });
       });
@@ -721,11 +767,14 @@ function applyPrepAttendFix(name){
 }
 function applyPrepTeacherFix(){
   var v = state.prepTeacherFixV||0;
-  if(v >= 3) return false;
+  if(v >= 6) return false;
   if(v < 1) applyPrepAttendFix("اماني إبراهيم بلبوبه");
   if(v < 2) applyPrepAttendFix("حلمي عبد الغني القصبي");
-  applyPrepAttendFix("محمد عبد القادر سلامه");
-  state.prepTeacherFixV = 3;
+  if(v < 3) applyPrepAttendFix("محمد عبد القادر سلامه");
+  if(v < 4) applyPrepAttendFix("رباب على جابر سلامة");
+  if(v < 5) applyPrepAttendFix("هاني عطيه الرفاعي");
+  applyPrepAttendFix("سحر محمد عبد المنعم مطاوع");
+  state.prepTeacherFixV = 6;
   return true;
 }
 
@@ -1794,8 +1843,71 @@ function renderTeachers(){
   var rb = document.getElementById("primBody"); rb.innerHTML = "";
   state.prim.forEach(function(t,i){ rb.appendChild(teacherRow(t,i,"prim")); });
 }
-function teacherField(stage,i,f,v){ state[stage][i][f]=v; saveLocal(); renderTeachers(); }
-function attendChange(stage,i,di,v){ state[stage][i].attend[di]=v; saveLocal(); renderTeachers(); }
+/* تعديل حضور/إتاحة مدرس يدويًا يجب أن يظهر أثره فورًا: يُحفظ، ويُزال
+   المدرس من لجان أيام غيابه الحالية مع ملء الخانة باحتياطي حاضر إن أمكن،
+   ويُملأ به شاغر في يوم حضوره الجديد إن وُجد، ثم تُحدّث المعاينة والطباعة
+   والنصاب. وعلامة attendManual تمنع ترحيلات الإصلاح الافتراضية من فرض
+   حضور آخر فوق تعديل وائل بعد ذلك، حتى عند فتح نسخة احتياطية قديمة. */
+function applyTeacherEditToDist(stage, t, onlyDayIdx){
+  if(!state.dist || !state.dist.pages) return;
+  recomputeLoads();
+  state.dist.pages.forEach(function(page){
+    if(page.stage!==stage) return;
+    if(onlyDayIdx!=null && page.dayIdx!==onlyDayIdx) return;
+    var eligible = t.available && !t.excluded && t.attend[page.dayIdx];
+    page.committees.forEach(function(slot, ci){
+      [0,1].forEach(function(si){
+        var cur = effectiveAssigned(page, ci, si);
+        if(cur===t.name && !eligible){
+          var key = periodKey(page)+"|"+ci+"|"+si;
+          delete state.manual[key]; slot[si] = null;
+          var used = overlappingAssigned(page);
+          var loadMap = stage==="prep" ? state.dist.prepLoad : state.dist.primLoad;
+          var cands = state[stage].filter(function(x){
+            return x.name!==t.name && x.available && !x.excluded && x.attend[page.dayIdx]
+              && !used[x.name] && !isFullyBanned(x.name, page.stage, page.period)
+              && !isExcludedFrom(x.name, page.dayIdx, page.stage, page.period, page.startNo+ci);
+          }).sort(function(a,b){ return (loadMap[a.name]||0)-(loadMap[b.name]||0); });
+          if(cands.length){
+            slot[si] = cands[0].name;
+            loadMap[cands[0].name] = (loadMap[cands[0].name]||0)+1;
+          }
+        }
+      });
+    });
+    if(eligible && !overlappingAssigned(page)[t.name]
+      && !isFullyBanned(t.name, page.stage, page.period)){
+      var filled = false;
+      page.committees.forEach(function(slot, ci){
+        [0,1].forEach(function(si){
+          if(filled) return;
+          var key = periodKey(page)+"|"+ci+"|"+si;
+          if(state.manual[key]!==undefined) return;
+          if(effectiveAssigned(page, ci, si)) return;
+          if(isExcludedFrom(t.name, page.dayIdx, page.stage, page.period, page.startNo+ci)) return;
+          slot[si] = t.name; filled = true;
+        });
+      });
+    }
+  });
+  recomputeLoads();
+}
+function refreshAfterTeacherEdit(stage, t, onlyDayIdx){
+  applyTeacherEditToDist(stage, t, onlyDayIdx);
+  saveLocal();
+  renderTeachers(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus();
+}
+function teacherField(stage,i,f,v){
+  var t = state[stage][i]; t[f]=v;
+  if(f==="available" || f==="excluded" || f==="exception") t.attendManual = true;
+  refreshAfterTeacherEdit(stage, t, null);
+}
+function attendChange(stage,i,di,v){
+  var t = state[stage][i];
+  if(!Array.isArray(t.attend)) t.attend = state.days.map(function(){ return true; });
+  t.attend[di]=!!v; t.attendManual = true;
+  refreshAfterTeacherEdit(stage, t, di);
+}
 function addTeacher(stage){ state[stage].push({name:"معلم جديد", available:true, excluded:false, exception:"", attend:[true,true,true,true,true,true,true]}); saveLocal(); renderTeachers(); }
 function removeTeacher(stage,i){ state[stage].splice(i,1); saveLocal(); renderTeachers(); }
 function renderMonitors(){
