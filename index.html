@@ -63,6 +63,8 @@ select.observer.manual{background:#fff3a3;border-color:#d4a017}
 .page .signs{display:flex;justify-content:space-between;margin-top:26px;font-size:15px;font-weight:bold}
 .page .pageno{text-align:center;color:#555;margin-top:18px;font-size:13px}
 .page .reserve{margin-top:14px;font-size:14px;line-height:1.9}
+.page h3{margin:14px 0 6px}
+.comm-table,.mon-table{table-layout:fixed}
 footer{background:#0b2a4a;color:#fff;text-align:center;padding:14px;font-size:14px;line-height:1.9}
 footer b{color:#ffd977}
 .dayprint-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:10px 14px;background:#fff8e1;border:1px solid #e8c96a;border-radius:8px}
@@ -121,7 +123,7 @@ footer b{color:#ffd977}
 .seat-form select{border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 #printArea{display:none}
 @media print{
-  @page{size:A4;margin:10mm 12mm}
+  @page{size:A4;margin:8mm 12mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
   .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn{display:none !important}
@@ -140,10 +142,15 @@ footer b{color:#ffd977}
   .page .dayline{font-size:13px;line-height:1.5}
   .page .gradesline{display:none !important}
   .page ul{line-height:1.5;margin:1px 0}
-  .page table{margin:5px 0}
-  .page .reserve{margin-top:8px;line-height:1.6}
-  .page .signs{margin-top:14px;font-size:14px}
-  .page .pageno{margin-top:8px}
+  .page table{margin:4px 0;font-size:12px;line-height:1.35}
+  .page th,.page td{padding:3px 5px}
+  .page tr{page-break-inside:avoid}
+  .page .comm-name{font-size:13px;line-height:1.3}
+  .page .seat-range{font-size:10.5px;line-height:1.35}
+  .page h3{margin:7px 0 3px;font-size:14px}
+  .page .reserve{margin-top:6px;font-size:12px;line-height:1.5}
+  .page .signs{margin-top:9px;font-size:13px}
+  .page .pageno{margin-top:5px;font-size:11px}
   .page .instr-body{font-size:13.5px;line-height:1.85}
   .page .instr-body p{margin:4px 0}
 }
@@ -268,7 +275,7 @@ footer b{color:#ffd977}
   <section id="tab-dist" class="tabpane">
     <div class="card">
       <h2>التوزيع</h2>
-      <p>دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه يظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٣ صفحة: تعليمات + ٨ إعدادي + ١٤ ابتدائي. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها (الصف: أرقام الجلوس من رقم إلى رقم) في الطباعة؛ وفي لجان الإعدادي الصف الأول والثاني وأرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
+      <p>دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه يظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها (الصف: أرقام الجلوس من رقم إلى رقم) في الطباعة؛ وفي لجان الإعدادي الصف الأول والثاني وأرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
       <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
@@ -305,7 +312,7 @@ footer b{color:#ffd977}
       <h3>أرقام جلوس اللجان</h3>
       <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «الصف الأول الإعدادي» والثانية «الصف الثاني الإعدادي»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «الصف الأول الابتدائي» و«الصف الثالث الابتدائي»، ولجان ٦ إلى ١٠ فيها «الصف الثاني الابتدائي» و«الصف الرابع الابتدائي». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «الصف الخامس الابتدائي» و«الصف السادس الابتدائي» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «الصف الخامس الابتدائي: أرقام الجلوس من ٥٠٠ إلى ٥١٧» و«الصف السادس الابتدائي: أرقام الجلوس من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
-      <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٣ صفحة بتنسيق ورقي A4. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
+      <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
       <p>• عدد الملاحظين في اللجنة (الافتراضي ٢).<br>• المعلم الغير متاح مبيتوزعش.<br>• مراقب الدور مش بيتوزع في لجنة.<br>• لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة.<br>• منع الملاحظ ممكن يكون لمدرس واحد أو أكتر من مدرس مع بعض، من لجنة واحدة أو أكتر من لجنة في نفس المنع، في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وبيشتغل مع أي ملاحظ. السبب والتنبيه بيظهروا على الشاشة بس ومش بيظهروا في الطباعة.<br>• البرنامج بيحفظ تعديلاتك تلقائيًا على الجهاز، وبيشتغل من غير نت ومن غير جوجل.</p>
       <p><b>برنامج توزيع الملاحظين — مدرسة شرباص للتعليم الأساسي — نسخة ٣ — من غير نت ومن غير جوجل — إعداد أ. وائل فهمي</b></p>
@@ -475,7 +482,44 @@ function applyPrimTeacherFix(){
   }
   return true;
 }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); if(applyPrimTeacherFix()) saveLocal(); return true; } }catch(e){} return false; }
+
+/* دمج أي صفحات محفوظة قديمة متقسمة لنفس المرحلة/الفترة في صفحة واحدة
+   بكل اللجان، مع الحفاظ على التعيينات والتعديلات اليدوية كما هي. */
+function mergeSplitStagePages(){
+  if(!state.dist || !state.dist.pages) return false;
+  var merged = [], byKey = {}, changed = false;
+  state.dist.pages.forEach(function(page){
+    var k = page.dayIdx+"|"+page.stage+"|"+page.period;
+    if(!byKey[k]){
+      var copy = {};
+      Object.keys(page).forEach(function(f){ copy[f]=page[f]; });
+      copy.committees = []; copy.startNo = 1;
+      byKey[k] = copy; merged.push(copy);
+    } else { changed = true; }
+    var target = byKey[k];
+    (page.committees||[]).forEach(function(slot, i){
+      target.committees[((page.startNo||1)-1)+i] = slot;
+    });
+  });
+  if(!changed) return false;
+  merged.forEach(function(page){
+    for(var i=0;i<page.committees.length;i++){
+      if(!page.committees[i]) page.committees[i] = [null,null];
+    }
+  });
+  state.dist.pages = merged;
+  var newManual = {};
+  Object.keys(state.manual||{}).forEach(function(key){
+    var parts = key.split("|");
+    if(parts.length===6){
+      var nk = parts[0]+"|"+parts[1]+"|"+parts[2]+"|1|"+(((+parts[3]||1)-1)+(+parts[4]||0))+"|"+parts[5];
+      newManual[nk] = state.manual[key];
+    } else { newManual[key] = state.manual[key]; }
+  });
+  state.manual = newManual;
+  return true;
+}
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var mergedPages = mergeSplitStagePages(); if(applyPrimTeacherFix() || mergedPages) saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -920,11 +964,8 @@ function distributeAll(){
         else { slot[s]=null; dist.vacant++; }
       }
     });
-    // تقسيم يوم ٢ يناير الإعدادي على صفحتين (٣ + ٣) ليصبح عدد صفحات الإعدادي ٨
-    var prepChunks = (di===0 && day.prepN===6) ? [prepSlots.slice(0,3), prepSlots.slice(3,6)] : [prepSlots];
-    prepChunks.forEach(function(chunk, ci){
-      dist.pages.push({dayIdx:di, stage:"prep", period:"", time:day.prepTime, subject:day.prepSubj, committees:chunk, startNo: ci===0?1:4});
-    });
+    // كل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها، دون تقسيم
+    dist.pages.push({dayIdx:di, stage:"prep", period:"", time:day.prepTime, subject:day.prepSubj, committees:prepSlots, startNo:1});
     // الابتدائية: فترتان
     [["p1", day.p1N, day.p1Time, day.p1Subj],["p2", day.p2N, day.p2Time, day.p2Subj]].forEach(function(cfg){
       var key = cfg[0], n = cfg[1], time = cfg[2], subj = cfg[3];
@@ -1012,7 +1053,7 @@ function pageHeaderHTML(page, forPrint){
 function pageHTML(page, pageNo, totalPages, forPrint){
   var key = periodKey(page);
   var h = '<div class="page">' + pageHeaderHTML(page, forPrint);
-  h += '<table><thead><tr><th>اللجنة</th><th>الملاحظ الأول</th><th>التوقيع</th><th>الملاحظ الثاني</th><th>التوقيع</th></tr></thead><tbody>';
+  h += '<table class="comm-table"><colgroup><col style="width:36%"><col style="width:22%"><col style="width:10%"><col style="width:22%"><col style="width:10%"></colgroup><thead><tr><th>اللجنة</th><th>الملاحظ الأول</th><th>التوقيع</th><th>الملاحظ الثاني</th><th>التوقيع</th></tr></thead><tbody>';
   page.committees.forEach(function(slot, i){
     var no = page.startNo + i;
     var seatR = getSeatRange(page.dayIdx, page.stage, page.period, no);
@@ -1060,7 +1101,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   });
   h += '</tbody></table>';
   var mons = monitorsForPage(page);
-  h += '<h3 style="margin-top:14px">مراقبة الأدوار</h3><table><thead><tr><th>الدور</th><th>اسم مراقب الدور</th><th>التوقيع</th></tr></thead><tbody>';
+  h += '<h3>مراقبة الأدوار</h3><table class="mon-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup><thead><tr><th>الدور</th><th>اسم مراقب الدور</th><th>التوقيع</th></tr></thead><tbody>';
   if(mons.length){ mons.forEach(function(m){ h += '<tr><td>'+esc(m.building)+' — '+esc(m.floor)+' (لجان '+esc(m.rooms)+')</td><td>'+esc(m.name)+'</td><td></td></tr>'; }); }
   else { h += '<tr><td colspan="3">لا يوجد مراقب لهذه اللجان</td></tr>'; }
   h += '</tbody></table>';
@@ -1647,7 +1688,7 @@ function loadBackup(ev){
   r.onload = function(){
     try{
       var s = JSON.parse(r.result);
-      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); applyPrimTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
+      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); mergeSplitStagePages(); applyPrimTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
       else alert("الملف ده مش نسخة صالحة من البرنامج.");
     }catch(e){ alert("تعذّر قراءة الملف."); }
   };
