@@ -262,19 +262,20 @@ footer b{color:#ffd977}
     <div class="card">
       <h2>مراقبو الأدوار</h2>
       <p>الأدوار مظبوطة كده: <b>الإعدادي في مبنى الإعدادي</b> — الأرضي لجنة ٦، والثاني لجان ٤ و٥، والثالث لجان ١ و٢ و٣. و<b>الابتدائي</b> — مبنى الإذاعة الأرضي لجان ١ و٢، والثاني لجان ٣ و٤، والثالث لجان ٥ و٦، ومبنى الإدارة الثاني والثالث لجان ٧ و٨ و٩ و١٠. في الفترة المسائية تظهر أدوار مبنى الإذاعة الثلاثة بس، ودور مبنى الإدارة مش بيظهر.</p>
-      <p><b>المراقبون نفسهم يتبدلون على الأدوار كل يوم</b> بتناوب ثابت وعادل. صباحًا فيه ٧ أدوار و٦ مراقبين، فدور واحد هيبقى <b>شاغر</b> كل صباح، والشاغر بيتناوب بين الأدوار يوميًا؛ ولو ضفت مراقب سابع هيتملى الشاغر. ومساءً الأدوار الثلاثة بتتناوب بين المراقبين. تقدر تعدّل اسم مراقب دور معين يدويًا من قائمة اسمه في تبويب «التوزيع»، والتعديل بيتحفظ وبيظهر معلّمًا بالأصفر.</p>
+      <p><b>مراقبو الإعدادي لوحدهم ومراقبو الابتدائي لوحدهم</b>، ومفيش تبديل بين المرحلتين. مراقبو الإعدادي (اميمه عبد العزيز سليمان، عصام عبده حسين، فتحيه حسن الأبيض) يتبدلون كل يوم على ٤ أدوار صباحًا: أدوار مبنى الإعدادي الثلاثة <b>ودور مبنى الإذاعة الأرضي لجان ١ و٢</b>، فدور واحد من الأربعة هيبقى <b>شاغر</b> كل صباح والشاغر بيتناوب بينهم. ومراقبو الابتدائي (سحر محمد محمد خضر، ميمي حامد مرزوق الطحان، صباح عبد العليم يوسف) يتبدلون كل يوم على ٣ أدوار صباحًا بس: مبنى الإذاعة الثاني والثالث ومبنى الإدارة، فمفيش شاغر ابتدائي صباحًا. ومساءً دور مبنى الإذاعة الأرضي مع مراقبي الإعدادي، والثاني والثالث مع مراقبي الابتدائي. تقدر تعدّل اسم مراقب دور معين يدويًا من قائمة اسمه في تبويب «التوزيع» داخل نفس المجموعة بس، والتعديل بيتحفظ وبيظهر معلّمًا بالأصفر.</p>
       <h3>أدوار المراقبة</h3>
       <div style="overflow-x:auto"><table>
-        <thead><tr><th>المبنى</th><th>الدور</th><th>اللجان</th><th>المرحلة</th><th>الفترة</th><th></th></tr></thead>
+        <thead><tr><th>المبنى</th><th>الدور</th><th>اللجان</th><th>المرحلة</th><th>مراقبوه</th><th>الفترة</th><th></th></tr></thead>
         <tbody id="monitorRolesBody"></tbody>
       </table></div>
       <button class="btn" onclick="addMonitorRole()">+ إضافة دور</button>
       <h3>أسماء مراقبي الأدوار</h3>
       <div style="overflow-x:auto"><table>
-        <thead><tr><th>اسم مراقب الدور</th><th></th></tr></thead>
+        <thead><tr><th>اسم مراقب الدور</th><th>المرحلة</th><th></th></tr></thead>
         <tbody id="monitorPeopleBody"></tbody>
       </table></div>
-      <button class="btn" onclick="addMonitor()">+ إضافة مراقب</button>
+      <button class="btn" onclick="addMonitor('إعدادي')">+ إضافة مراقب إعدادي</button>
+      <button class="btn" onclick="addMonitor('ابتدائي')">+ إضافة مراقب ابتدائي</button>
       <button class="btn" onclick="resetMonitorRotation()">إعادة التناوب الأوتوماتيكي</button>
     </div>
     <div class="card">
@@ -344,7 +345,7 @@ footer b{color:#ffd977}
     <div class="card">
       <h2>إزاي تستخدم البرنامج</h2>
       <h3>١ — إعداد الأسماء</h3>
-      <p>ضيف المعلمين واحذفهم وحدّد المتاح وغير المتاح، واكتب الاستثناء لو فيه. علّم على أيام الحضور لكل معلم، ولو معلم مش هيحضر خالص شيل علامة «متاح» — كده يبقى مستبعد من اللجان كلها من غير ما تمسح اسمه. ومراقبو الأدوار ليهم جدولان: جدول أدوار المراقبة (المبنى والدور واللجان والمرحلة والفترة) وجدول أسماء المراقبين. الإعدادي في مبنى الإعدادي: الأرضي لجنة ٦، والثاني لجان ٤ و٥، والثالث لجان ١ و٢ و٣. والابتدائي: مبنى الإذاعة الأرضي لجان ١ و٢، والثاني لجان ٣ و٤، والثالث لجان ٥ و٦، ومبنى الإدارة الثاني والثالث لجان ٧ و٨ و٩ و١٠، وفي المسائي تظهر أدوار مبنى الإذاعة الثلاثة بس. المراقبون يتبدلون على الأدوار كل يوم بتناوب ثابت وعادل؛ صباحًا ٧ أدوار و٦ مراقبين فدور واحد شاغر كل صباح ويتناوب الشاغر بين الأدوار، ولو ضفت مراقب سابع هيتملى.</p>
+      <p>ضيف المعلمين واحذفهم وحدّد المتاح وغير المتاح، واكتب الاستثناء لو فيه. علّم على أيام الحضور لكل معلم، ولو معلم مش هيحضر خالص شيل علامة «متاح» — كده يبقى مستبعد من اللجان كلها من غير ما تمسح اسمه. ومراقبو الأدوار ليهم جدولان: جدول أدوار المراقبة (المبنى والدور واللجان والمرحلة والفترة) وجدول أسماء المراقبين. الإعدادي في مبنى الإعدادي: الأرضي لجنة ٦، والثاني لجان ٤ و٥، والثالث لجان ١ و٢ و٣. والابتدائي: مبنى الإذاعة الأرضي لجان ١ و٢، والثاني لجان ٣ و٤، والثالث لجان ٥ و٦، ومبنى الإدارة الثاني والثالث لجان ٧ و٨ و٩ و١٠، وفي المسائي تظهر أدوار مبنى الإذاعة الثلاثة بس. مراقبو الإعدادي لوحدهم يتبدلون كل يوم على ٤ أدوار صباحًا (مبنى الإعدادي الثلاثة ومبنى الإذاعة الأرضي لجان ١ و٢) فدور واحد شاغر كل صباح ويتناوب الشاغر بين الأربعة، ومراقبو الابتدائي لوحدهم يتبدلون كل يوم على ٣ أدوار صباحًا (إذاعة ثاني وثالث وإدارة) فمفيش شاغر ابتدائي صباحًا، ومساءً إذاعة أرضي مع مراقبي الإعدادي وإذاعة ثاني وثالث مع مراقبي الابتدائي.</p>
       <h3>٢ — التوزيع</h3>
       <p>زر «وزّع التوزيع» بيوزع الملاحظين على اللجان، والبرنامج بيحسب نصيب كل معلم. عدد الملاحظين في اللجنة (الافتراضي ٢). المعلم الغير متاح مبيتوزعش. مراقب الدور مش بيتوزع في لجنة. التوزيع بيوزع الحمل بعدالة: الإعدادي نصيب المعلم ٣–٦ يوم، والابتدائي حوالي ١١–١٢ فترة للحاضرين كل الأيام (سهام الأربعاء فقط ومرفت الاثنين فقط)، ومفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</p>
       <h3>٣ — التعديل اليدوي</h3>
@@ -434,15 +435,23 @@ var PRIM_ATTEND_NOTE = {"سهام قطب عيد":"الأربعاء فقط", "م�
 /* أدوار مراقبي الدور كما حددها وائل وصححها:
    الإعدادي في مبنى الإعدادي، والابتدائي في مبنى الإذاعة ومبنى الإدارة.
    أدوار مبنى الإذاعة الابتدائية تعمل صباحًا ومساءً، وباقي الأدوار صباحًا فقط. */
-var DEFAULT_MONITOR_PEOPLE = ["اميمه عبد العزيز سليمان","عصام عبده حسين","فتحيه حسن الأبيض","سحر محمد محمد خضر","ميمي حامد مرزوق الطحان","صباح عبد العليم يوسف"];
+/* مراقبو الإعدادي لوحدهم ومراقبو الابتدائي لوحدهم، ولا تبديل بين المرحلتين. */
+var DEFAULT_MONITOR_PEOPLE = [
+ {name:"اميمه عبد العزيز سليمان", stage:"إعدادي"},
+ {name:"عصام عبده حسين", stage:"إعدادي"},
+ {name:"فتحيه حسن الأبيض", stage:"إعدادي"},
+ {name:"سحر محمد محمد خضر", stage:"ابتدائي"},
+ {name:"ميمي حامد مرزوق الطحان", stage:"ابتدائي"},
+ {name:"صباح عبد العليم يوسف", stage:"ابتدائي"}
+];
 var DEFAULT_MONITOR_ROLES = [
- {id:"prep-ground", building:"مبنى الإعدادي", floor:"الدور الأرضي", rooms:"لجنة ٦", stage:"إعدادي", shifts:"morning"},
- {id:"prep-second", building:"مبنى الإعدادي", floor:"الدور الثاني", rooms:"لجان ٤ و٥", stage:"إعدادي", shifts:"morning"},
- {id:"prep-third", building:"مبنى الإعدادي", floor:"الدور الثالث", rooms:"لجان ١ و٢ و٣", stage:"إعدادي", shifts:"morning"},
- {id:"prim-radio-ground", building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"لجان ١ و٢", stage:"ابتدائي", shifts:"morning,evening"},
- {id:"prim-radio-second", building:"مبنى الإذاعة", floor:"الدور الثاني", rooms:"لجان ٣ و٤", stage:"ابتدائي", shifts:"morning,evening"},
- {id:"prim-radio-third", building:"مبنى الإذاعة", floor:"الدور الثالث", rooms:"لجان ٥ و٦", stage:"ابتدائي", shifts:"morning,evening"},
- {id:"prim-admin", building:"مبنى الإدارة", floor:"الدور الثاني والثالث", rooms:"لجان ٧ و٨ و٩ و١٠", stage:"ابتدائي", shifts:"morning"}
+ {id:"prep-ground", building:"مبنى الإعدادي", floor:"الدور الأرضي", rooms:"لجنة ٦", stage:"إعدادي", monitorStage:"إعدادي", shifts:"morning"},
+ {id:"prep-second", building:"مبنى الإعدادي", floor:"الدور الثاني", rooms:"لجان ٤ و٥", stage:"إعدادي", monitorStage:"إعدادي", shifts:"morning"},
+ {id:"prep-third", building:"مبنى الإعدادي", floor:"الدور الثالث", rooms:"لجان ١ و٢ و٣", stage:"إعدادي", monitorStage:"إعدادي", shifts:"morning"},
+ {id:"prim-radio-ground", building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"لجان ١ و٢", stage:"ابتدائي", monitorStage:"إعدادي", shifts:"morning,evening"},
+ {id:"prim-radio-second", building:"مبنى الإذاعة", floor:"الدور الثاني", rooms:"لجان ٣ و٤", stage:"ابتدائي", monitorStage:"ابتدائي", shifts:"morning,evening"},
+ {id:"prim-radio-third", building:"مبنى الإذاعة", floor:"الدور الثالث", rooms:"لجان ٥ و٦", stage:"ابتدائي", monitorStage:"ابتدائي", shifts:"morning,evening"},
+ {id:"prim-admin", building:"مبنى الإدارة", floor:"الدور الثاني والثالث", rooms:"لجان ٧ و٨ و٩ و١٠", stage:"ابتدائي", monitorStage:"ابتدائي", shifts:"morning"}
 ];
 function attendOnlyDates(v){ return !v ? null : (Array.isArray(v) ? v : [v]); }
 function mkTeachers(names, unavail, excluded, attendOnly, attendNote){
@@ -459,9 +468,9 @@ function defaultState(){
     days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
     prep: mkTeachers(PREP_NAMES, PREP_UNAVAIL, [], PREP_ATTEND_ONLY, PREP_ATTEND_NOTE),
     prim: mkTeachers(PRIM_NAMES, PRIM_UNAVAIL, PRIM_EXCLUDED, PRIM_ATTEND_ONLY),
-    monitorPeople: DEFAULT_MONITOR_PEOPLE.slice(),
+    monitorPeople: JSON.parse(JSON.stringify(DEFAULT_MONITOR_PEOPLE)),
     monitorRoles: JSON.parse(JSON.stringify(DEFAULT_MONITOR_ROLES)),
-    monitorManual: {}, monitorRolesV: 1,
+    monitorManual: {}, monitorRolesV: 3,
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
     dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 2
@@ -470,33 +479,92 @@ function defaultState(){
 var state = defaultState();
 var LS_KEY = "sharbas-observer-distribution-v3";
 function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
-/* ترحيل آمن لبيانات مراقبي الدور القديمة: الأدوار القديمة كانت ثابتة وبعض
-   مبانيها/أدوارها غير صحيحة، فتُستبدل بالأدوار الصحيحة السبعة مرة واحدة.
-   أسماء المراقبين تُؤخذ من البيانات القديمة كما هي، فيُحفظ أي تعديل أو
-   إضافة أو حذف يدوي للأسماء، ولا تُمس أي تعديلات أخرى. علامة
-   monitorRolesV تمنع إعادة فرض الأدوار لو عدّلها وائل بعد هذا الترحيل. */
+/* ترحيل آمن لبيانات مراقبي الدور:
+   - النسخ الأقدم من monitorRolesV=1: تُستبدل الأدوار بالأدوار الصحيحة مرة واحدة.
+   - monitorRolesV=3: مراقبو الإعدادي لوحدهم ومراقبو الابتدائي لوحدهم،
+     ودور مبنى الإذاعة الأرضي (لجان ١ و٢ ابتدائي) مراقبوه من الإعدادي بس
+     (monitorStage) مع بقائه ظاهرًا في ورقة الابتدائي.
+     الأسماء القديمة كانت قائمة نصوص بلا مرحلة؛ تُنسب الأسماء الثلاثة الأولى
+     المعروفة للإعدادي والثلاثة التالية للابتدائي، وأي اسم مضاف بعدها للابتدائي
+     (لأنه كان يُضاف لسد الشاغر الصباحي)، مع حفظ أي تعديل أو إضافة أو حذف.
+     التعديلات اليدوية القديمة التي تخلط المرحلتين تُحذف مرة واحدة، وتبقى
+     التعديلات اليدوية داخل نفس المرحلة. لا تُمس أي تعديلات أخرى. */
+function monitorStageOfKnown(name, idx){
+  for(var i=0;i<DEFAULT_MONITOR_PEOPLE.length;i++){
+    if(DEFAULT_MONITOR_PEOPLE[i].name===name) return DEFAULT_MONITOR_PEOPLE[i].stage;
+  }
+  return idx<3 ? "إعدادي" : "ابتدائي";
+}
+function normalizeMonitorPeople(list){
+  var seen={}, people=[];
+  (list||[]).forEach(function(entry, idx){
+    var name = String(typeof entry==="string" ? entry : (entry && entry.name!=null ? entry.name : "")).trim();
+    if(!name || seen[name]) return;
+    var stage = (entry && (entry.stage==="إعدادي" || entry.stage==="ابتدائي")) ? entry.stage : monitorStageOfKnown(name, idx);
+    seen[name]=true;
+    people.push({name:name, stage:stage});
+  });
+  return people;
+}
 function ensureMonitorData(){
   var changed = false;
   if(!state.monitorManual || typeof state.monitorManual!=="object" || Array.isArray(state.monitorManual)){
     state.monitorManual = {}; changed = true;
   }
-  if((state.monitorRolesV||0) >= 1 && Array.isArray(state.monitorPeople) && Array.isArray(state.monitorRoles)){
+  if((state.monitorRolesV||0) >= 3 && Array.isArray(state.monitorPeople) && Array.isArray(state.monitorRoles)){
+    var normalized = normalizeMonitorPeople(state.monitorPeople);
+    if(JSON.stringify(normalized)!==JSON.stringify(state.monitorPeople)){
+      state.monitorPeople = normalized; changed = true;
+    }
+    state.monitorRoles.forEach(function(r){
+      if(r.monitorStage!=="إعدادي" && r.monitorStage!=="ابتدائي"){
+        r.monitorStage = r.id==="prim-radio-ground" ? "إعدادي" : r.stage;
+        changed = true;
+      }
+    });
     return changed;
   }
-  var names = [];
+  var rawPeople = [];
   if(Array.isArray(state.monitorPeople)){
-    names = state.monitorPeople.map(function(n){ return String(n==null?"":n).trim(); });
+    rawPeople = state.monitorPeople;
   } else if(Array.isArray(state.monitors)){
-    names = state.monitors.map(function(m){
-      return String(typeof m==="string" ? m : (m && m.name!=null ? m.name : "")).trim();
+    rawPeople = state.monitors;
+  }
+  var people = normalizeMonitorPeople(rawPeople);
+  if(!people.length) people = JSON.parse(JSON.stringify(DEFAULT_MONITOR_PEOPLE));
+  state.monitorPeople = people;
+  if((state.monitorRolesV||0) < 1 || !Array.isArray(state.monitorRoles) || !state.monitorRoles.length){
+    state.monitorRoles = JSON.parse(JSON.stringify(DEFAULT_MONITOR_ROLES));
+  } else {
+    /* دور قديم موسوم «مشترك» يُنسب لمرحلة واحدة حتى لا يخلط المرحلتين،
+       والأدوار المعروفة تُضبط مرحلتها ومجموعة مراقبيها كما حددها وائل:
+       إذاعة أرضي في ورقة الابتدائي ومراقبوه إعدادي بس. */
+    var knownRoles = {};
+    DEFAULT_MONITOR_ROLES.forEach(function(r){ knownRoles[r.id]=r; });
+    state.monitorRoles.forEach(function(r){
+      if(knownRoles[r.id]){
+        r.stage = knownRoles[r.id].stage;
+        r.monitorStage = knownRoles[r.id].monitorStage;
+      } else {
+        if(r.stage!=="إعدادي" && r.stage!=="ابتدائي"){
+          r.stage = String(r.building||"").indexOf("الإعدادي")!==-1 ? "إعدادي" : "ابتدائي";
+        }
+        if(r.monitorStage!=="إعدادي" && r.monitorStage!=="ابتدائي") r.monitorStage = r.stage;
+      }
     });
   }
-  var seen = {}, people = [];
-  names.forEach(function(n){ if(n && !seen[n]){ seen[n]=true; people.push(n); } });
-  if(!people.length) people = DEFAULT_MONITOR_PEOPLE.slice();
-  state.monitorPeople = people;
-  state.monitorRoles = JSON.parse(JSON.stringify(DEFAULT_MONITOR_ROLES));
-  state.monitorRolesV = 1;
+  /* حذف التعديلات اليدوية القديمة المخالفة لفصل المرحلتين مرة واحدة. */
+  var stageByName = {}, stageByRole = {};
+  state.monitorPeople.forEach(function(p){ stageByName[p.name]=p.stage; });
+  state.monitorRoles.forEach(function(r){ stageByRole[r.id]=r.monitorStage||r.stage; });
+  Object.keys(state.monitorManual).forEach(function(k){
+    var roleId = k.split("|")[2];
+    var desired = String(state.monitorManual[k]||"").trim();
+    if(!stageByRole[roleId] || (desired && stageByName[desired]!==stageByRole[roleId])){
+      delete state.monitorManual[k];
+    }
+  });
+  state.monitorRolesV = 3;
   delete state.monitors;
   return true;
 }
@@ -1218,24 +1286,26 @@ function recomputeLoads(){
   state.dist.primTotal = primTotal;
   state.dist.vacant = vacant;
 }
-/* ===== مراقبو الأدوار: تناوب يومي ثابت وعادل =====
-   صباحًا ٧ أدوار (٣ إعدادي + ٤ ابتدائي) ومساءً ٣ أدوار مبنى الإذاعة.
-   التعيين الأوتوماتيكي حتمي: رقم المراقب = (ترتيب الدور + رقم اليوم)
-   مقسومًا على الأكبر من عدد الأدوار وعدد المراقبين. مع ٦ مراقبين و٧
-   أدوار صباحية يبقى دور واحد شاغرًا كل صباح ويتناوب الشاغر بين الأدوار
-   السبعة، وكل مراقب يمر على الأدوار السبعة عبر الأيام السبعة. ومع ٧
-   مراقبين يتملى كل دور، ومساءً يتناوب المراقبون على الأدوار الثلاثة
-   بعدالة (٣ أو ٤ مرات لكل مراقب عبر الأسبوع). التعديل اليدوي لدور في
-   يوم معين يُحفظ في monitorManual ويُطبق فوق التناوب دون تكرار مراقب
-   في دورين في نفس الفترة: اختيار مراقب مكلف في دور آخر يبدّل الأماكن. */
-function monitorPeopleNames(){
+/* ===== مراقبو الأدوار: تناوب يومي ثابت وعادل داخل كل مرحلة لوحدها =====
+   مراقبو الإعدادي لوحدهم على ٤ أدوار صباحًا (مبنى الإعدادي الثلاثة +
+   مبنى الإذاعة الأرضي لجان ١ و٢)، ومراقبو الابتدائي لوحدهم على ٣ أدوار
+   صباحًا (إذاعة ثاني وثالث وإدارة). دور إذاعة أرضي يظهر في ورقة الابتدائي
+   (stage=ابتدائي) لكن مراقبيه من الإعدادي بس (monitorStage=إعدادي).
+   مساءً إذاعة أرضي مع الإعدادي وإذاعة ثاني وثالث مع الابتدائي.
+   التعيين الأوتوماتيكي حتمي داخل كل مجموعة: رقم المراقب = (ترتيب الدور
+   داخل مجموعته + رقم اليوم) مقسومًا على الأكبر من عدد أدوار المجموعة
+   وعدد مراقبيها. الإعدادي صباحًا ٤ أدوار و٣ مراقبين فدور واحد شاغر كل
+   صباح ويتناوب الشاغر بين الأربعة، والابتدائي صباحًا ٣ أدوار و٣ مراقبين
+   فلا شاغر. التعديل اليدوي يُحفظ في monitorManual ويُطبق فوق التناوب
+   داخل نفس المجموعة فقط دون تكرار: اختيار مراقب مكلف في دور آخر من
+   نفس المجموعة يبدّل الأماكن. */
+function monitorPeopleList(){
   ensureMonitorData();
-  var seen = {}, names = [];
-  (state.monitorPeople||[]).forEach(function(n){
-    n = String(n==null?"":n).trim();
-    if(n && !seen[n]){ seen[n]=true; names.push(n); }
-  });
-  return names;
+  return normalizeMonitorPeople(state.monitorPeople);
+}
+function monitorPeopleNames(stage){
+  return monitorPeopleList().filter(function(p){ return !stage || p.stage===stage; })
+    .map(function(p){ return p.name; });
 }
 function monitorRolesForShift(shift){
   ensureMonitorData();
@@ -1249,24 +1319,28 @@ function monitorShiftForPage(page){
 function monitorManualKey(dayIdx, shift, roleId){ return dayIdx+"|"+shift+"|"+roleId; }
 function monitorAssignments(dayIdx, shift){
   var roles = monitorRolesForShift(shift);
-  var people = monitorPeopleNames();
-  var modulus = Math.max(roles.length, people.length, 1);
   var result = {};
-  roles.forEach(function(role, ri){
-    var pi = (ri + dayIdx) % modulus;
-    result[role.id] = pi < people.length ? people[pi] : "";
+  ["إعدادي","ابتدائي"].forEach(function(stage){
+    var stageRoles = roles.filter(function(r){ return (r.monitorStage||r.stage)===stage; });
+    var people = monitorPeopleNames(stage);
+    var modulus = Math.max(stageRoles.length, people.length, 1);
+    stageRoles.forEach(function(role, ri){
+      var pi = (ri + dayIdx) % modulus;
+      result[role.id] = pi < people.length ? people[pi] : "";
+    });
   });
   roles.forEach(function(role){
     var key = monitorManualKey(dayIdx, shift, role.id);
     if(!Object.prototype.hasOwnProperty.call(state.monitorManual, key)) return;
     var desired = String(state.monitorManual[key]||"").trim();
-    if(desired && people.indexOf(desired)===-1) return;
+    /* تعديل يدوي من مرحلة أخرى لا يُطبق أبدًا. */
+    if(desired && monitorPeopleNames(role.monitorStage||role.stage).indexOf(desired)===-1) return;
     var current = result[role.id] || "";
     if(desired===current) return;
     if(desired){
       var otherId = null;
       roles.forEach(function(r2){
-        if(r2.id!==role.id && (result[r2.id]||"")===desired) otherId = r2.id;
+        if(r2.id!==role.id && (r2.monitorStage||r2.stage)===(role.monitorStage||role.stage) && (result[r2.id]||"")===desired) otherId = r2.id;
       });
       if(otherId) result[otherId] = current;
     }
@@ -1277,12 +1351,12 @@ function monitorAssignments(dayIdx, shift){
 function monitorsForPage(page){
   var shift = monitorShiftForPage(page);
   var assignments = monitorAssignments(page.dayIdx, shift);
+  var stage = page.stage==="prep" ? "إعدادي" : "ابتدائي";
   return monitorRolesForShift(shift).filter(function(role){
-    if(page.stage==="prep") return role.stage==="إعدادي" || role.stage==="مشترك";
-    return role.stage==="ابتدائي" || role.stage==="مشترك";
+    return role.stage===stage;
   }).map(function(role){
     return {id:role.id, building:role.building, floor:role.floor, rooms:role.rooms,
-      stage:role.stage, shifts:role.shifts, shift:shift,
+      stage:role.stage, monitorStage:role.monitorStage||role.stage, shifts:role.shifts, shift:shift,
       name:assignments[role.id]||"",
       manual:Object.prototype.hasOwnProperty.call(state.monitorManual, monitorManualKey(page.dayIdx, shift, role.id))};
   });
@@ -1291,14 +1365,17 @@ function monitorManualChange(sel){
   var dayIdx = +sel.getAttribute("data-day");
   var shift = sel.getAttribute("data-shift");
   var roleId = sel.getAttribute("data-role");
+  var role = monitorRolesForShift(shift).filter(function(r){ return r.id===roleId; })[0];
+  if(!role) return;
   var assignments = monitorAssignments(dayIdx, shift);
   var prev = assignments[roleId] || "";
   var next = sel.value || "";
+  if(next && monitorPeopleNames(role.monitorStage||role.stage).indexOf(next)===-1){ renderDistPreview(); return; }
   if(next===prev) return;
   if(next){
     var otherId = null;
-    monitorRolesForShift(shift).forEach(function(role){
-      if(role.id!==roleId && (assignments[role.id]||"")===next) otherId = role.id;
+    monitorRolesForShift(shift).forEach(function(r2){
+      if(r2.id!==roleId && (r2.monitorStage||r2.stage)===(role.monitorStage||role.stage) && (assignments[r2.id]||"")===next) otherId = r2.id;
     });
     if(otherId) state.monitorManual[monitorManualKey(dayIdx, shift, otherId)] = prev;
   }
@@ -1441,9 +1518,9 @@ function pageHTML(page, pageNo, totalPages, forPrint){
     if(forPrint){
       h += m.name ? '<span class="teacher-name">'+esc(m.name)+'</span>' : '<span class="monitor-vacant">— شاغر —</span>';
     } else {
-      h += '<select class="monitor-name'+(m.manual?' manual':'')+'" title="مراقب الدور يتبدل كل يوم — تقدر تعدّله يدويًا لليوم ده" data-day="'+page.dayIdx+'" data-shift="'+esc(m.shift)+'" data-role="'+esc(m.id)+'" onchange="monitorManualChange(this)">';
+      h += '<select class="monitor-name'+(m.manual?' manual':'')+'" title="مراقبو كل مجموعة لوحدهم ويتبدلون كل يوم — تقدر تعدّله يدويًا لليوم ده داخل نفس المجموعة" data-day="'+page.dayIdx+'" data-shift="'+esc(m.shift)+'" data-role="'+esc(m.id)+'" onchange="monitorManualChange(this)">';
       h += '<option value=""'+(!m.name?' selected':'')+'>— شاغر —</option>';
-      monitorPeopleNames().forEach(function(n){
+      monitorPeopleNames(m.monitorStage||m.stage).forEach(function(n){
         h += '<option value="'+esc(n)+'"'+(m.name===n?' selected':'')+'>'+esc(n)+'</option>';
       });
       h += '</select>';
@@ -1583,12 +1660,13 @@ function renderStatus(){
     wb.style.display = "block";
     wb.innerHTML = "ناقص معلمين: الابتدائية — الفترة الأولى: كل يوم محتاجة "+toAr(need)+" ملاحظ، وأقل عدد متاح في اليوم "+toAr(minAvail)+" (يوم "+minDay+") — بأقصى "+toAr(need-minAvail)+" معلمين. يعني ضيف "+toAr(need-minAvail)+" معلم في المرحلة دي، أو شيل يوم، أو قلّل اللجان.";
   } else { document.getElementById("warnBar").style.display="none"; }
-  var monMorning = monitorRolesForShift("morning").length;
-  var monEvening = monitorRolesForShift("evening").length;
-  var monPeople = monitorPeopleNames().length;
-  var monVacant = Math.max(0, monMorning - monPeople);
-  document.getElementById("greenBar").innerHTML = "مراقبو الأدوار يتبدلون على الأدوار كل يوم: "+toAr(monMorning)+" أدوار صباحًا و"+toAr(monEvening)+" أدوار مساءً، و"+toAr(monPeople)+" مراقبين"
-    + (monVacant ? " — فيه "+toAr(monVacant)+" دور شاغر كل صباح والشاغر بيتناوب بين الأدوار، وضيف مراقب سابع عشان يتملى." : " — كل الأدوار الصباحية ليها مراقب.");
+  var monPrepRoles = monitorRolesForShift("morning").filter(function(r){ return (r.monitorStage||r.stage)==="إعدادي"; }).length;
+  var monPrimRoles = monitorRolesForShift("morning").filter(function(r){ return (r.monitorStage||r.stage)==="ابتدائي"; }).length;
+  var monPrepPeople = monitorPeopleNames("إعدادي").length;
+  var monPrimPeople = monitorPeopleNames("ابتدائي").length;
+  var monPrepVacant = Math.max(0, monPrepRoles - monPrepPeople);
+  document.getElementById("greenBar").innerHTML = "مراقبو الإعدادي لوحدهم ("+toAr(monPrepPeople)+" مراقبين على "+toAr(monPrepRoles)+" أدوار صباحًا منها إذاعة أرضي ١ و٢) ومراقبو الابتدائي لوحدهم ("+toAr(monPrimPeople)+" مراقبين على "+toAr(monPrimRoles)+" أدوار صباحًا)، ويتبدلون كل يوم داخل مجموعتهم بس"
+    + (monPrepVacant ? " — فيه "+toAr(monPrepVacant)+" دور من أدوار الإعدادي شاغر كل صباح والشاغر بيتناوب بين أدوارهم الأربعة." : " — كل الأدوار الصباحية ليها مراقب.");
 }
 function renderDays(){
   var tb = document.getElementById("daysBody"); tb.innerHTML = "";
@@ -1677,15 +1755,17 @@ function renderMonitors(){
     tr.innerHTML = '<td><input type="text" value="'+esc(r.building)+'" onchange="monRoleField('+i+',\'building\',this.value)"></td>'
       + '<td><input type="text" value="'+esc(r.floor)+'" onchange="monRoleField('+i+',\'floor\',this.value)"></td>'
       + '<td><input type="text" value="'+esc(r.rooms)+'" onchange="monRoleField('+i+',\'rooms\',this.value)"></td>'
-      + '<td><select onchange="monRoleField('+i+',\'stage\',this.value)"><option'+(r.stage==="إعدادي"?" selected":"")+'>إعدادي</option><option'+(r.stage==="ابتدائي"?" selected":"")+'>ابتدائي</option><option'+(r.stage==="مشترك"?" selected":"")+'>مشترك</option></select></td>'
+      + '<td><select onchange="monRoleField('+i+',\'stage\',this.value)"><option'+(r.stage==="إعدادي"?" selected":"")+'>إعدادي</option><option'+(r.stage==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
+      + '<td><select onchange="monRoleField('+i+',\'monitorStage\',this.value)"><option'+((r.monitorStage||r.stage)==="إعدادي"?" selected":"")+'>إعدادي</option><option'+((r.monitorStage||r.stage)==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
       + '<td>'+shiftLabel+'</td>'
       + '<td><button class="btn red small" onclick="removeMonitorRole('+i+')">×</button></td>';
     rb.appendChild(tr);
   });
   var pb = document.getElementById("monitorPeopleBody"); pb.innerHTML = "";
-  state.monitorPeople.forEach(function(name,i){
+  monitorPeopleList().forEach(function(person,i){
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" value="'+esc(name)+'" onchange="monitorPersonField('+i+',this.value)"></td>'
+    tr.innerHTML = '<td><input type="text" value="'+esc(person.name)+'" onchange="monitorPersonField('+i+',this.value)"></td>'
+      + '<td><select onchange="monitorPersonStageField('+i+',this.value)"><option'+(person.stage==="إعدادي"?" selected":"")+'>إعدادي</option><option'+(person.stage==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
       + '<td><button class="btn red small" onclick="removeMonitorPerson('+i+')">×</button></td>';
     pb.appendChild(tr);
   });
@@ -1693,7 +1773,7 @@ function renderMonitors(){
 function refreshMonitorViews(){ saveLocal(); renderMonitors(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus(); }
 function monRoleField(i,f,v){ state.monitorRoles[i][f]=v; refreshMonitorViews(); }
 function addMonitorRole(){
-  state.monitorRoles.push({id:"role-"+Date.now(), building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"لجان ١ و٢", stage:"ابتدائي", shifts:"morning"});
+  state.monitorRoles.push({id:"role-"+Date.now(), building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"لجان ١ و٢", stage:"ابتدائي", monitorStage:"ابتدائي", shifts:"morning"});
   refreshMonitorViews();
 }
 function removeMonitorRole(i){
@@ -1706,13 +1786,14 @@ function removeMonitorRole(i){
   refreshMonitorViews();
 }
 function monitorPersonField(i,v){
-  var oldName = String(state.monitorPeople[i]||"").trim();
+  ensureMonitorData();
+  var oldName = String((state.monitorPeople[i]||{}).name||"").trim();
   var newName = String(v||"").trim();
-  if(newName && state.monitorPeople.some(function(n,j){ return j!==i && String(n).trim()===newName; })){
+  if(newName && state.monitorPeople.some(function(p,j){ return j!==i && String(p.name).trim()===newName; })){
     alert("الاسم ده موجود أصلًا في مراقبي الأدوار.");
     renderMonitors(); return;
   }
-  state.monitorPeople[i] = newName;
+  state.monitorPeople[i].name = newName;
   if(oldName && newName && oldName!==newName){
     Object.keys(state.monitorManual).forEach(function(k){
       if(state.monitorManual[k]===oldName) state.monitorManual[k]=newName;
@@ -1720,15 +1801,29 @@ function monitorPersonField(i,v){
   }
   refreshMonitorViews();
 }
-function addMonitor(){
+function monitorPersonStageField(i,v){
   ensureMonitorData();
+  if(v!=="إعدادي" && v!=="ابتدائي") return;
+  var name = String((state.monitorPeople[i]||{}).name||"").trim();
+  state.monitorPeople[i].stage = v;
+  /* نقل مراقب لمرحلة أخرى يلغي تعديلاته اليدوية في مرحلته القديمة. */
+  Object.keys(state.monitorManual).forEach(function(k){
+    if(state.monitorManual[k]===name) delete state.monitorManual[k];
+  });
+  refreshMonitorViews();
+}
+function addMonitor(stage){
+  ensureMonitorData();
+  stage = stage==="إعدادي" ? "إعدادي" : "ابتدائي";
+  var names = monitorPeopleNames();
   var name = "مراقب جديد", n = 2;
-  while(state.monitorPeople.indexOf(name)!==-1){ name = "مراقب جديد "+toAr(n); n++; }
-  state.monitorPeople.push(name);
+  while(names.indexOf(name)!==-1){ name = "مراقب جديد "+toAr(n); n++; }
+  state.monitorPeople.push({name:name, stage:stage});
   refreshMonitorViews();
 }
 function removeMonitorPerson(i){
-  var removed = String(state.monitorPeople.splice(i,1)[0]||"").trim();
+  ensureMonitorData();
+  var removed = String(((state.monitorPeople.splice(i,1)[0])||{}).name||"").trim();
   if(removed){
     Object.keys(state.monitorManual).forEach(function(k){
       if(state.monitorManual[k]===removed) delete state.monitorManual[k];
@@ -1835,11 +1930,11 @@ function renderQuota(){
     if(m.name) monCount[m.name]=(monCount[m.name]||0)+1;
     else monVacantCount++;
   }); });
-  var hm = '<table><thead><tr><th>اسم مراقب الدور</th><th>عدد مرات المراقبة</th></tr></thead><tbody>';
-  monitorPeopleNames().forEach(function(name){ hm += '<tr><td><span class="teacher-name">'+esc(name)+'</span></td><td>'+toAr(monCount[name]||0)+'</td></tr>'; });
-  if(monVacantCount) hm += '<tr><td><span class="monitor-vacant">— شاغر —</span></td><td>'+toAr(monVacantCount)+'</td></tr>';
+  var hm = '<table><thead><tr><th>اسم مراقب الدور</th><th>المرحلة</th><th>عدد مرات المراقبة</th></tr></thead><tbody>';
+  monitorPeopleList().forEach(function(p){ hm += '<tr><td><span class="teacher-name">'+esc(p.name)+'</span></td><td>'+esc(p.stage)+'</td><td>'+toAr(monCount[p.name]||0)+'</td></tr>'; });
+  if(monVacantCount) hm += '<tr><td><span class="monitor-vacant">— شاغر —</span></td><td>إعدادي</td><td>'+toAr(monVacantCount)+'</td></tr>';
   document.getElementById("quotaMon").innerHTML = hm + '</tbody></table>'
-    + '<p style="color:#555;font-size:13px">المراقبون يتبدلون على الأدوار كل يوم بتناوب ثابت وعادل. صباحًا ٧ أدوار و٦ مراقبين، فدور واحد شاغر كل صباح ويتناوب الشاغر بين الأدوار؛ ومساءً ٣ أدوار في مبنى الإذاعة بس.</p>';
+    + '<p style="color:#555;font-size:13px">مراقبو الإعدادي لوحدهم على ٤ أدوار صباحًا (مبنى الإعدادي الثلاثة وإذاعة أرضي ١ و٢) فدور واحد شاغر كل صباح ويتناوب بين الأربعة، ومراقبو الابتدائي لوحدهم على ٣ أدوار صباحًا (إذاعة ثاني وثالث وإدارة) فمفيش شاغر ابتدائي صباحًا؛ ومساءً إذاعة أرضي مع الإعدادي وثاني وثالث مع الابتدائي.</p>';
   var qe = document.getElementById("quotaExcl");
   if(qe){
     var exs = state.exclusions||[];
