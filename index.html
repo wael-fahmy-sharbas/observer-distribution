@@ -95,6 +95,7 @@ footer b{color:#ffd977}
 .excl-teachers input{width:17px;height:17px;flex:none;cursor:pointer}
 .excl-search{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px;margin-bottom:6px;box-sizing:border-box}
 .excl-count{font-size:13px;font-weight:bold;color:#0b2a4a}
+.manual-hint{margin-top:6px;font-size:13px;color:#0b2a4a;background:#eef6ff;border:1px solid #b9d2ea;border-radius:6px;padding:6px 8px;line-height:1.7}
 .excl-warn{background:#fde8e8;border:1px solid #d9534f;color:#8b1a1a;border-radius:6px;padding:6px 8px;font-size:13px;font-weight:bold;line-height:1.7;margin-top:6px}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal-overlay.open{display:flex}
@@ -130,7 +131,7 @@ footer b{color:#ffd977}
   @page{size:A4;margin:6mm 9mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
-  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn{display:none !important}
+  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn,.manual-hint{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
   .page{border:none;border-radius:0;max-width:none;margin:0;padding:0;page-break-after:always}
@@ -304,7 +305,7 @@ footer b{color:#ffd977}
   <section id="tab-dist" class="tabpane">
     <div class="card">
       <h2>التوزيع</h2>
-      <p>دوس على أي اسم في اللجان وغيّره من القايمة — تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، واسمه يظهر جنبه (إعدادي) أو (ابتدائي). التعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها (الصف: أرقام الجلوس من رقم إلى رقم) في الطباعة؛ وفي لجان الإعدادي الصف الأول والثاني وأرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
+      <p>للتبديل بالمدرس الاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» في أول القايمة — هيتبدل على طول والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة هيبدّلوا الأماكن مع بعض. تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، والتعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها (الصف: أرقام الجلوس من رقم إلى رقم) في الطباعة؛ وفي لجان الإعدادي الصف الأول والثاني وأرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
       <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
@@ -1018,7 +1019,7 @@ function exclusionWarningsFor(name, dayIdx, stage, period, committee){
   return (state.exclusions||[]).filter(function(x){ return exclusionMatches(x, name, dayIdx, stage, period, committee); });
 }
 function isFullyBanned(name, stage, period){
-  return (state.exclusions||[]).some(function(x){ return x.teacher===name && exclusionScope(x)==="all" && exclusionStageMatches(x, stage, period); });
+  return (state.exclusions||[]).some(function(x){ return exclusionTeachers(x).indexOf(name)!==-1 && exclusionScope(x)==="all" && exclusionStageMatches(x, stage, period); });
 }
 function exclusionScopeLabel(x){
   var scope = exclusionScope(x);
@@ -1098,17 +1099,77 @@ function siblingPages(page){
   if(!state.dist) return [page];
   return state.dist.pages.filter(function(p){ return p.dayIdx===page.dayIdx && p.stage===page.stage && p.period===page.period; });
 }
+function findTeacher(name){
+  var found = null;
+  state.prep.forEach(function(t){ if(t.name===name) found = {t:t, stage:"prep", label:"الإعدادي"}; });
+  if(found) return found;
+  state.prim.forEach(function(t){ if(t.name===name) found = {t:t, stage:"prim", label:"الابتدائي"}; });
+  return found;
+}
+function pagesOverlap(a, b){
+  if(!a || !b || a.dayIdx!==b.dayIdx) return false;
+  if(a.stage===b.stage && a.period===b.period) return true;
+  /* الإعدادي والابتدائي الفترة الأولى في نفس وقت الصباح، فلا يتكرر المدرس فيهما معًا */
+  return (a.stage==="prep" && b.stage==="prim" && b.period==="p1")
+      || (b.stage==="prep" && a.stage==="prim" && a.period==="p1");
+}
 function assignedInPeriod(page){
   var set = {};
   siblingPages(page).forEach(function(p){
-    p.committees.forEach(function(slot){ slot.forEach(function(n){ if(n) set[n]=true; }); });
+    p.committees.forEach(function(slot, ci){
+      [0,1].forEach(function(si){
+        var n = effectiveAssigned(p, ci, si);
+        if(n) set[n]=true;
+      });
+    });
+  });
+  return set;
+}
+function overlappingAssigned(page){
+  var set = {};
+  if(!state.dist) return set;
+  state.dist.pages.forEach(function(p){
+    if(!pagesOverlap(page, p)) return;
+    p.committees.forEach(function(slot, ci){
+      [0,1].forEach(function(si){
+        var n = effectiveAssigned(p, ci, si);
+        if(n) set[n]=true;
+      });
+    });
   });
   return set;
 }
 function reserveList(page){
   var stage = page.stage==="prep" ? state.prep : state.prim;
-  var used = assignedInPeriod(page);
+  /* الاحتياطي يُحسب من التعيين الفعلي بعد التعديل اليدوي، فمن دخل لجنة يخرج
+     من الاحتياطي ومن خرج منها يرجع إليه فورًا على الشاشة وفي الطباعة */
+  var used = overlappingAssigned(page);
   return stage.filter(function(t){ return t.available && !t.excluded && t.attend[page.dayIdx] && !used[t.name] && !isFullyBanned(t.name, page.stage, page.period); }).map(function(t){ return t.name; });
+}
+function recomputeLoads(){
+  if(!state.dist || !state.dist.pages) return;
+  var prepLoad = {}, primLoad = {}, prepTotal = 0, primTotal = 0, vacant = 0;
+  state.prep.forEach(function(t){ prepLoad[t.name]=0; });
+  state.prim.forEach(function(t){ primLoad[t.name]=0; });
+  state.dist.pages.forEach(function(page){
+    page.committees.forEach(function(slot, ci){
+      [0,1].forEach(function(si){
+        var v = effectiveAssigned(page, ci, si);
+        if(!v){ vacant++; return; }
+        if(page.stage==="prep") prepTotal++; else primTotal++;
+        var ft = findTeacher(v);
+        if(ft){
+          if(ft.stage==="prep") prepLoad[v]=(prepLoad[v]||0)+1;
+          else primLoad[v]=(primLoad[v]||0)+1;
+        }
+      });
+    });
+  });
+  state.dist.prepLoad = prepLoad;
+  state.dist.primLoad = primLoad;
+  state.dist.prepTotal = prepTotal;
+  state.dist.primTotal = primTotal;
+  state.dist.vacant = vacant;
 }
 function monitorsForPage(page){
   // نطاق لجان الفترة كاملة في ذلك اليوم (وليس نصف الصفحة المقسومة فقط)
@@ -1122,15 +1183,56 @@ function monitorsForPage(page){
     return nums.some(function(n){ return n>=1 && n<=to; });
   });
 }
-function observerOptions(selected){
+function observerOptions(selected, page, committeeNo, ci, s){
   var html = '<option value="">— شاغر —</option>';
+  var assigned = {};
+  if(page && state.dist){
+    state.dist.pages.forEach(function(p2){
+      if(!pagesOverlap(page, p2)) return;
+      p2.committees.forEach(function(slot, ci2){
+        [0,1].forEach(function(s2){
+          if(p2===page && ci2===ci && s2===s) return;
+          var v = effectiveAssigned(p2, ci2, s2);
+          if(v && !assigned[v]) assigned[v] = p2.startNo + ci2;
+        });
+      });
+    });
+  }
+  var reserveNames = page ? reserveList(page) : [];
+  var crossReserve = [];
+  if(page && !reserveNames.length){
+    /* مفيش احتياطي من نفس المرحلة (زي الابتدائي الصباحي): اعرض احتياطي
+       المرحلة التانية غير المكلف في نفس الوقت، كما يسمح التعيين اليدوي أصلًا */
+    var otherList = page.stage==="prep" ? state.prim : state.prep;
+    crossReserve = otherList.filter(function(t){
+      return t.available && !t.excluded && t.attend[page.dayIdx] && !assigned[t.name] && t.name!==selected
+        && !isExcludedFrom(t.name, page.dayIdx, page.stage, page.period, committeeNo);
+    }).map(function(t){ return t.name; });
+  }
+  var inReserveGroup = {};
+  var reserveAll = reserveNames.concat(crossReserve);
+  if(reserveAll.length){
+    html += '<optgroup label="الاحتياطي في الفترة دي — اختار للتبديل">';
+    reserveAll.forEach(function(name){
+      inReserveGroup[name] = true;
+      var ft = findTeacher(name);
+      var gl = ft ? ft.label : "";
+      html += '<option value="'+esc(name)+'"'+(selected===name?' selected':'')+'>'+esc(name+" (احتياطي "+gl+")")+'</option>';
+    });
+    html += '</optgroup>';
+  }
   [["prep","الإعدادي"],["prim","الابتدائي"]].forEach(function(g){
     var list = g[0]==="prep" ? state.prep : state.prim;
     html += '<optgroup label="'+g[1]+'">';
     list.forEach(function(t){
+      if(inReserveGroup[t.name]) return;
       var label = t.name + " ("+g[1]+")";
       if(!t.available || t.excluded) label += " (غير متاح)";
+      else if(page && !t.attend[page.dayIdx]) label += " (غير حاضر اليوم)";
+      else if(page && isExcludedFrom(t.name, page.dayIdx, page.stage, page.period, committeeNo)) label += " (مستبعد من اللجنة دي)";
       else if(isFullyBanned(t.name, "all", "")) label += " (ممنوع من دخول اللجان)";
+      else if(assigned[t.name]) label += " (مكلف في لجنة "+toAr(assigned[t.name])+" — اختيارك هيبدّل الأماكن)";
+      else if(page) label += " (احتياطي)";
       html += '<option value="'+esc(t.name)+'"'+(selected===t.name?' selected':'')+'>'+esc(label)+'</option>';
     });
     html += '</optgroup>';
@@ -1190,7 +1292,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
       if(forPrint){
         h += '<td>'+(val?'<span class="teacher-name">'+esc(val)+'</span>':'— شاغر —')+'</td>';
       } else {
-        h += '<td><select class="observer'+(cls?' manual':'')+'" data-mankey="'+esc(manKey)+'" onchange="manualChange(this)">'+observerOptions(val||"")+'</select>';
+        h += '<td><select class="observer'+(cls?' manual':'')+'" title="اختار ملاحظًا أو احتياطيًا للتبديل" data-mankey="'+esc(manKey)+'" onchange="manualChange(this)">'+observerOptions(val||"", page, no, i, s)+'</select>';
         if(val){
           var warns = exclusionWarningsFor(val, page.dayIdx, page.stage, page.period, no);
           if(warns.length){
@@ -1213,6 +1315,9 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   h += '</tbody></table>';
   var res = reserveList(page);
   h += '<div class="reserve"><b>غير المكلفين في هذه الفترة (احتياطي):</b> '+(res.length?res.map(function(n){ return '<span class="teacher-name">'+esc(n)+'</span>'; }).join(" · "):'مفيش — كل المتاحين مكلفين في الفترة دي')+'</div>';
+  if(!forPrint){
+    h += '<div class="manual-hint">للتبديل بالاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» — هيتبدل على طول، والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة، هيبدّلوا الأماكن مع بعض.</div>';
+  }
   h += '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>';
   h += '<div class="pageno">إعداد أ. وائل فهمي &nbsp;•&nbsp; صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div>';
   h += '</div>';
@@ -1240,14 +1345,87 @@ function instructionsPageHTML(pageNo, totalPages){
 }
 function manualChange(sel){
   var k = sel.getAttribute("data-mankey");
-  state.manual[k] = sel.value || "";
+  var parts = String(k||"").split("|");
+  if(parts.length!==6 || !state.dist){ alert("مش قادر أحدد اللجنة دي — اعمل «وزّع التوزيع» وجرّب تاني."); return; }
+  var dayIdx = +parts[0], stage = parts[1], period = parts[2], startNo = +parts[3], ci = +parts[4], s = +parts[5];
+  var page = null;
+  state.dist.pages.forEach(function(p){
+    if(p.dayIdx===dayIdx && p.stage===stage && p.period===period && p.startNo===startNo) page = p;
+  });
+  if(!page || !page.committees[ci]){ alert("مش قادر أحدد اللجنة دي — اعمل «وزّع التوزيع» وجرّب تاني."); return; }
+  var committeeNo = startNo + ci;
+  var prev = effectiveAssigned(page, ci, s) || "";
+  var next = sel.value || "";
+  function revert(msg){
+    if(msg) alert(msg);
+    sel.value = prev;
+    if(state.manual[k]===undefined) sel.classList.remove("manual");
+    else sel.classList.add("manual");
+  }
+  if(next===prev) return;
+  if(next){
+    var ft = findTeacher(next);
+    if(!ft){ revert("مش هيتم التبديل: المدرس المختار مش موجود في القوائم. اختار مدرس احتياطي من القايمة."); return; }
+    var t = ft.t;
+    if(!t.available || t.excluded){
+      revert("مش هيتم التبديل: "+next+" غير متاح للملاحظة. اختار مدرس احتياطي متاح من مجموعة «الاحتياطي في الفترة دي».");
+      return;
+    }
+    if(!t.attend[dayIdx]){
+      var day = state.days[dayIdx];
+      revert("مش هيتم التبديل: "+next+" مش حاضر يوم "+dayNameFromDate(day.date)+" "+fmtDate(day.date)
+        +(t.exception ? " ("+t.exception+")" : "")
+        +". اختار مدرس احتياطي حاضر اليوم ده من مجموعة «الاحتياطي في الفترة دي».");
+      return;
+    }
+    var warns = exclusionWarningsFor(next, dayIdx, stage, period, committeeNo);
+    if(warns.length){
+      revert("مش هيتم التبديل: "+next+" مستبعد من لجنة "+toAr(committeeNo)+" ("
+        +warns.map(function(w){ return w.reason+(w.note ? " — "+w.note : ""); }).join("، ")
+        +"). السبب ده على الشاشة بس ومش بيظهر في الطباعة. اختار مدرس احتياطي تاني.");
+      return;
+    }
+    /* لو المختار مكلف أصلًا في نفس الفترة (أو فترة صباحية متداخلة)،
+       بدّل الأماكن بينه وبين المدرس الحالي بدل تكراره في لجنتين */
+    var dup = null;
+    state.dist.pages.forEach(function(p2){
+      if(dup || !pagesOverlap(page, p2)) return;
+      p2.committees.forEach(function(slot, ci2){
+        [0,1].forEach(function(s2){
+          if(dup) return;
+          if(p2===page && ci2===ci && s2===s) return;
+          if(effectiveAssigned(p2, ci2, s2)===next) dup = {page:p2, ci:ci2, s:s2, committee:p2.startNo+ci2};
+        });
+      });
+    });
+    if(dup){
+      if(prev){
+        var pf = findTeacher(prev);
+        if(pf && (!pf.t.available || pf.t.excluded || !pf.t.attend[dayIdx])){
+          revert("مش هيتم التبديل: "+prev+" مش متاح أو مش حاضر اليوم ده، فمش هينفع يروح مكان "+next+" في لجنة "+toAr(dup.committee)+". اختار مدرس احتياطي مش مكلف.");
+          return;
+        }
+        var pw = exclusionWarningsFor(prev, dup.page.dayIdx, dup.page.stage, dup.page.period, dup.committee);
+        if(pw.length){
+          revert("مش هيتم التبديل: "+prev+" مستبعد من لجنة "+toAr(dup.committee)+" اللي فيها "+next+" ("
+            +pw.map(function(w){ return w.reason+(w.note ? " — "+w.note : ""); }).join("، ")
+            +"). اختار مدرس احتياطي مش مكلف من مجموعة «الاحتياطي في الفترة دي».");
+          return;
+        }
+      }
+      state.manual[periodKey(dup.page)+"|"+dup.ci+"|"+dup.s] = prev;
+    }
+  }
+  state.manual[k] = next;
   sel.classList.add("manual");
+  recomputeLoads();
   saveLocal(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus();
 }
 
 /* ===== العرض ===== */
 function renderStatus(){
   if(!state.dist){ document.getElementById("statusBar").innerHTML = "جاهز — اضغط «وزّع التوزيع»."; document.getElementById("warnBar").style.display="none"; return; }
+  recomputeLoads();
   var d = state.dist;
   var prepVals = state.prep.filter(function(t){return t.available&&!t.excluded;}).map(function(t){return d.prepLoad[t.name]||0;});
   var primVals = state.prim.filter(function(t){return t.available&&!t.excluded;}).map(function(t){return d.primLoad[t.name]||0;});
@@ -1447,6 +1625,7 @@ function printSinglePage(globalIdx){
 }
 function renderQuota(){
   if(!state.dist){ document.getElementById("quotaPrep").innerHTML="<p>اضغط «وزّع التوزيع» أولًا.</p>"; document.getElementById("quotaPrim").innerHTML=""; document.getElementById("quotaMon").innerHTML=""; document.getElementById("quotaExcl").innerHTML=""; document.getElementById("quotaNotes").innerHTML=""; return; }
+  recomputeLoads();
   var d = state.dist;
   var hp = '<table><thead><tr><th>الاسم</th><th>النصاب (أيام)</th><th>أيام الحضور</th></tr></thead><tbody>';
   state.prep.forEach(function(t){ hp += '<tr><td>'+esc(t.name)+'</td><td>'+toAr(d.prepLoad[t.name]||0)+'</td><td>'+toAr(t.attend.filter(Boolean).length)+'</td></tr>'; });
