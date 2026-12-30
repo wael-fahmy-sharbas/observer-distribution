@@ -132,7 +132,7 @@ footer b{color:#ffd977}
   @page{size:A4;margin:6mm 9mm}
   body{background:#fff}
   header,main,footer,#topUI{display:none !important}
-  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn,.manual-hint{display:none !important}
+  .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn,.manual-hint,.print-hint{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
   .page{border:none;border-radius:0;max-width:none;margin:0;padding:0;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
@@ -182,14 +182,23 @@ footer b{color:#ffd977}
   .page-dense .signs{font-size:14px;margin-top:4px}
   .page-dense .sign-box{gap:5px}
   .page-dense .pageno{margin-top:2px}
-  /* صفحات ٦ لجان فيها مساحة، فخطها أكبر بوضوح */
-  .page-roomy table{font-size:15.5px;line-height:1.4}
+  /* صفحات ٦ لجان (إعدادي ومسائي): خط كبير، لكن مضبوطة بالقياس الفعلي
+     في متصفح حقيقي حتى تدخل ورقة A4 واحدة بهامش أمان كبير.
+     سبب الفيض السابق: سطر أرقام الجلوس كان يلتف سطرين لكل مجموعة
+     فصارت كل لجنة أطول بكثير وخرج الاحتياطي والتوقيعات لورقة ثانية.
+     الحل: عمود لجنة أعرض وسطر جلوس واحد لكل مجموعة وحشو أقل. */
+  .page-roomy table{font-size:16px;line-height:1.35}
   .page-roomy th,.page-roomy td{padding:5px 6px}
+  .page-roomy .comm-table col:nth-child(1){width:46% !important}
+  .page-roomy .comm-table col:nth-child(2){width:17% !important}
+  .page-roomy .comm-table col:nth-child(3){width:10% !important}
+  .page-roomy .comm-table col:nth-child(4){width:17% !important}
+  .page-roomy .comm-table col:nth-child(5){width:10% !important}
   .page-roomy .comm-name{font-size:17px;line-height:1.3}
-  .page-roomy .seat-range{font-size:13.5px;line-height:1.4}
-  .page-roomy h3{font-size:16px}
-  .page-roomy .reserve{font-size:14.5px;line-height:1.5}
-  .page-roomy .signs{font-size:15.5px}
+  .page-roomy .seat-range{font-size:13px;line-height:1.35;white-space:nowrap}
+  .page-roomy h3{font-size:16px;margin:6px 0 2px}
+  .page-roomy .reserve{font-size:15px;line-height:1.45;margin-top:5px}
+  .page-roomy .signs{font-size:16px;margin-top:6px}
 }
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
@@ -325,6 +334,7 @@ footer b{color:#ffd977}
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
       <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
+      <div class="hintbar print-hint"><b>إعدادات الطباعة عشان كل مرحلة وفترة تطلع في ورقة واحدة:</b> اختار ورق <b>A4</b>، والمقياس <b>١٠٠٪</b> أو «ملاءمة للصفحة»، والهوامش <b>صغيرة أو افتراضية</b>، وشيل علامة «رأس وتذييل الصفحة» (ترويسة وتذييل المتصفح) لو ظهرت.</div>
       <div class="pagelist" id="dayPageList"></div>
       <div id="distPreview"></div>
     </div>
