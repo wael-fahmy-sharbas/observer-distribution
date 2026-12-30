@@ -214,7 +214,7 @@ footer b{color:#ffd977}
     </div>
     <div class="card">
       <h2>معلمو المرحلة الابتدائية</h2>
-      <p>نفس الطريقة. الابتدائي ليه فترتين في اليوم، والمعلم ممكن يكون في لجنة صباحية ولجنة مسائية مختلفة في نفس اليوم.</p>
+      <p>نفس الطريقة. الابتدائي ليه فترتين في اليوم، والمعلم ممكن يكون في لجنة صباحية ولجنة مسائية مختلفة في نفس اليوم. سهام قطب عيد موجودة يوم الأربعاء فقط، ومرفت عوض عثمان موجودة يوم الاثنين فقط، وهاله الحديدي النجار موجودة كل الأيام.</p>
       <div style="overflow-x:auto"><table>
         <thead><tr><th>الاسم</th><th>متاح</th><th>الاستثناء</th><th id="primAttendHead">أيام الحضور</th><th>أيام الحضور (عدد)</th><th></th></tr></thead>
         <tbody id="primBody"></tbody>
@@ -299,7 +299,7 @@ footer b{color:#ffd977}
       <h3>١ — إعداد الأسماء</h3>
       <p>ضيف المعلمين واحذفهم وحدّد المتاح وغير المتاح، واكتب الاستثناء لو فيه. علّم على أيام الحضور لكل معلم، ولو معلم مش هيحضر خالص شيل علامة «متاح» — كده يبقى مستبعد من اللجان كلها من غير ما تمسح اسمه. ومراقبو الأدوار ليهم جدول لوحدهم: المبنى والدور واللجان واسم المراقب.</p>
       <h3>٢ — التوزيع</h3>
-      <p>زر «وزّع التوزيع» بيوزع الملاحظين على اللجان، والبرنامج بيحسب نصيب كل معلم. عدد الملاحظين في اللجنة (الافتراضي ٢). المعلم الغير متاح مبيتوزعش. مراقب الدور مش بيتوزع في لجنة. التوزيع بيوزع الحمل بعدالة: الإعدادي نصيب المعلم ٣–٦ يوم، والابتدائي ١١–١٢ فترة، ومفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</p>
+      <p>زر «وزّع التوزيع» بيوزع الملاحظين على اللجان، والبرنامج بيحسب نصيب كل معلم. عدد الملاحظين في اللجنة (الافتراضي ٢). المعلم الغير متاح مبيتوزعش. مراقب الدور مش بيتوزع في لجنة. التوزيع بيوزع الحمل بعدالة: الإعدادي نصيب المعلم ٣–٦ يوم، والابتدائي حوالي ١١–١٢ فترة للحاضرين كل الأيام (سهام الأربعاء فقط ومرفت الاثنين فقط)، ومفيش مدرس في نفس اللجنة مرتين، ومحدش متكرر في نفس الفترة.</p>
       <h3>٣ — التعديل اليدوي</h3>
       <p>دوس على اسم المعلم وغيّره من القائمة. تعديلك بيتحفظ ويتعلّم بالأصفر. الطباعة والتوزيع من غير نت. لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة، أو دوس «وزّع التوزيع» عشان يرجّع التوزيع الأوتوماتيكي. ولو فيه ملاحظ مينفعش يدخل لجنة معينة لصلة قرابة أو مشكلة، امنعه من قسم «منع ملاحظ من دخول لجنة» في تبويب بيانات المعلمين — تقدر تمنع مدرس واحد أو أكتر من مدرس مع بعض (علّم على أسمائهم، وتقدر تبحث بالاسم) من لجنة أو أكتر من لجنة (علّم على اللجان اللي عايزها، زي ١ و٣ و٥) في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وكلهم هيتطبق عليهم نفس المنع والسبب — أو دوس زر «استبعاد» اللي جنب اسمه في التوزيع وعلّم على المدرسين واللجان واختار نوع المنع، والبرنامج هيبدّله بملاحظ تاني على طول. ولو حطيت ملاحظ يدويًا في لجنة هو مستبعد منها هيظهر تنبيه أحمر على الشاشة بس.</p>
       <h3>أرقام جلوس اللجان</h3>
@@ -374,8 +374,11 @@ function defaultGrades(d){
 var PREP_NAMES = ["سحر محمد عبد المنعم مطاوع","رباب على جابر سلامة","حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","ابتسام فكري","هبه حواس","عبير رجب السيد الخميسى","سحر ابراهيم ابراهيم الوردانى","منى مسعد احمد القصاص","ناهد عزمى محمد عبد الوهاب","احمد سعد توفيق محمد","مها عزمى محمد عبد الوهاب","مدحت عبد الزراق دهب","هناء إسماعيل الخميسي","هبه السيد عبد الحميد","هاني عطيه الرفاعي","مصطفي ابراهيم بحيلق"];
 var PREP_UNAVAIL = ["حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","هبه حواس"];
 var PRIM_NAMES = ["سحر عوض عبدالله العبد","بطه محمد وجيه حسين","سميرة محمد علي الكفراوي","انظار عطية السعيد ولي الله","سهير سعد عبد الصمد الشربينى","عفاف ماهر على حسن","عزيزة ربيع محمد الشافعي","سناء أحمد على عطا","سهام مصطفي على حسن","سنيه محمد نور عبد المطلب","سعاد محمود عطا","هاله الحديدي النجار","امل محمد امين مراد","هيام محمد محمد لفقي","حسام كمال عارف","نجاه السيد البدوي","سماح وهدان العيوطي","سهام قطب عيد","مرفت عوض عثمان","رضا شفيق فايد"];
-var PRIM_UNAVAIL = ["سهام قطب عيد","مرفت عوض عثمان"];
-var PRIM_EXCLUDED = ["هاله الحديدي النجار"];
+var PRIM_UNAVAIL = [];
+var PRIM_EXCLUDED = [];
+/* حضور خاص في الابتدائي: سهام الأربعاء فقط، مرفت الاثنين فقط، وهاله كل الأيام */
+var PRIM_ATTEND_ONLY = {"سهام قطب عيد":"2027-01-13", "مرفت عوض عثمان":"2027-01-11"};
+var PRIM_ATTEND_NOTE = {"سهام قطب عيد":"الأربعاء فقط", "مرفت عوض عثمان":"الاثنين فقط"};
 var DEFAULT_MONITORS = [
  {building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"٦", name:"اميمه عبد العزيز سليمان", stage:"مشترك"},
  {building:"مبنى الإذاعة", floor:"الدور الأول", rooms:"٤ و٥", name:"عصام عبده حسين", stage:"إعدادي"},
@@ -384,26 +387,95 @@ var DEFAULT_MONITORS = [
  {building:"مبنى الإذاعة", floor:"الدور الثالث", rooms:"٥ و٦", name:"ميمي حامد مرزوق الطحان", stage:"ابتدائي"},
  {building:"مبنى الإدارة", floor:"الدور الثاني والثالث", rooms:"٧ و٨ و٩ و١٠", name:"صباح عبد العليم يوسف", stage:"ابتدائي"}
 ];
-function mkTeachers(names, unavail, excluded){
+function mkTeachers(names, unavail, excluded, attendOnly){
   return names.map(function(n){
-    return {name:n, available: unavail.indexOf(n)===-1, excluded: (excluded||[]).indexOf(n)!==-1, exception:"", attend:[true,true,true,true,true,true,true]};
+    var only = attendOnly ? attendOnly[n] : null;
+    return {name:n, available: unavail.indexOf(n)===-1, excluded: (excluded||[]).indexOf(n)!==-1,
+      exception: (only && PRIM_ATTEND_NOTE[n]) ? PRIM_ATTEND_NOTE[n] : "",
+      attend: DEFAULT_DAYS.map(function(d){ return !only || d.date===only; })};
   });
 }
 function defaultState(){
   return {
     days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
     prep: mkTeachers(PREP_NAMES, PREP_UNAVAIL, []),
-    prim: mkTeachers(PRIM_NAMES, PRIM_UNAVAIL, PRIM_EXCLUDED),
+    prim: mkTeachers(PRIM_NAMES, PRIM_UNAVAIL, PRIM_EXCLUDED, PRIM_ATTEND_ONLY),
     monitors: JSON.parse(JSON.stringify(DEFAULT_MONITORS)),
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1
   };
 }
 var state = defaultState();
 var LS_KEY = "sharbas-observer-distribution-v3";
 function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); return true; } }catch(e){} return false; }
+/* إصلاح مرة واحدة لبيانات محفوظة قديمة: سهام الأربعاء فقط، مرفت الاثنين فقط،
+   وهاله موجودة كل الأيام (ليست مستبعدة). علامة primTeacherFixV تمنع إعادة
+   فرض ذلك لو غيّره وائل يدويًا بعد هذا التعديل، وباقي تعديلاته لا تُمس. */
+function applyPrimTeacherFix(){
+  if((state.primTeacherFixV||0) >= 1) return false;
+  var fixedNames = ["هاله الحديدي النجار","سهام قطب عيد","مرفت عوض عثمان"];
+  state.prim.forEach(function(t){
+    if(t.name==="هاله الحديدي النجار"){
+      t.available = true; t.excluded = false;
+      t.attend = state.days.map(function(){ return true; });
+    } else if(PRIM_ATTEND_ONLY[t.name]){
+      t.available = true; t.excluded = false;
+      t.attend = state.days.map(function(d){ return d.date===PRIM_ATTEND_ONLY[t.name]; });
+      t.exception = PRIM_ATTEND_NOTE[t.name] || t.exception || "";
+    }
+  });
+  state.primTeacherFixV = 1;
+  if(state.dist && state.dist.pages){
+    if(!state.dist.primLoad) state.dist.primLoad = {};
+    fixedNames.forEach(function(n){ if(state.dist.primLoad[n]==null) state.dist.primLoad[n]=0; });
+    /* إزالة أي تعيين قديم لسهام/مرفت في يوم غير يوم حضورها */
+    state.dist.pages.forEach(function(page){
+      if(page.stage!=="prim") return;
+      page.committees.forEach(function(slot, ci){
+        [0,1].forEach(function(si){
+          var cur = effectiveAssigned(page, ci, si);
+          if(cur && PRIM_ATTEND_ONLY[cur] && state.days[page.dayIdx].date!==PRIM_ATTEND_ONLY[cur]){
+            var key = periodKey(page)+"|"+ci+"|"+si;
+            delete state.manual[key]; slot[si] = null;
+            state.dist.primLoad[cur] = Math.max(0,(state.dist.primLoad[cur]||0)-1);
+            state.dist.primTotal--; state.dist.vacant++;
+          }
+        });
+      });
+    });
+    /* ملء الخانات الشاغرة فقط بالثلاثة في أيام حضورهم، دون مسح أي تعديل آخر */
+    state.dist.pages.forEach(function(page){
+      if(page.stage!=="prim") return;
+      page.committees.forEach(function(slot, ci){
+        [0,1].forEach(function(si){
+          var key = periodKey(page)+"|"+ci+"|"+si;
+          if(state.manual[key]!==undefined) return;
+          if(effectiveAssigned(page, ci, si)) return;
+          var used = {};
+          siblingPages(page).forEach(function(p2){
+            p2.committees.forEach(function(sl2, ci2){
+              [0,1].forEach(function(s2){ var v = effectiveAssigned(p2, ci2, s2); if(v) used[v]=true; });
+            });
+          });
+          var cands = fixedNames.filter(function(n){
+            var t = null;
+            state.prim.forEach(function(x){ if(x.name===n) t=x; });
+            return t && t.available && !t.excluded && t.attend[page.dayIdx] && !used[n]
+              && !isExcludedFrom(n, page.dayIdx, page.stage, page.period, page.startNo+ci);
+          }).sort(function(a,b){ return (state.dist.primLoad[a]||0)-(state.dist.primLoad[b]||0); });
+          if(cands.length){
+            slot[si] = cands[0];
+            state.dist.primLoad[cands[0]] = (state.dist.primLoad[cands[0]]||0)+1;
+            state.dist.primTotal++; state.dist.vacant = Math.max(0, state.dist.vacant-1);
+          }
+        });
+      });
+    });
+  }
+  return true;
+}
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); if(applyPrimTeacherFix()) saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -1572,7 +1644,7 @@ function loadBackup(ev){
   r.onload = function(){
     try{
       var s = JSON.parse(r.result);
-      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
+      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); applyPrimTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
       else alert("الملف ده مش نسخة صالحة من البرنامج.");
     }catch(e){ alert("تعذّر قراءة الملف."); }
   };
