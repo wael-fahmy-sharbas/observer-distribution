@@ -382,7 +382,10 @@ function defaultGrades(d){
     "الصف السادس الابتدائي: "+d.p2Subj+" ("+d.p2Time+")"];
 }
 var PREP_NAMES = ["سحر محمد عبد المنعم مطاوع","رباب على جابر سلامة","حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","ابتسام فكري","هبه حواس","عبير رجب السيد الخميسى","سحر ابراهيم ابراهيم الوردانى","منى مسعد احمد القصاص","ناهد عزمى محمد عبد الوهاب","احمد سعد توفيق محمد","مها عزمى محمد عبد الوهاب","مدحت عبد الزراق دهب","هناء إسماعيل الخميسي","هبه السيد عبد الحميد","هاني عطيه الرفاعي","مصطفي ابراهيم بحيلق"];
-var PREP_UNAVAIL = ["حلمي عبد الغني القصبي","اماني إبراهيم بلبوبه","محمد عبد القادر سلامه","هبه حواس"];
+var PREP_UNAVAIL = ["حلمي عبد الغني القصبي","محمد عبد القادر سلامه","هبه حواس"];
+/* حضور خاص في الإعدادي: أماني السبت والاثنين والأربعاء فقط */
+var PREP_ATTEND_ONLY = {"اماني إبراهيم بلبوبه":["2027-01-02","2027-01-09","2027-01-11","2027-01-13"]};
+var PREP_ATTEND_NOTE = {"اماني إبراهيم بلبوبه":"السبت والاثنين والأربعاء فقط"};
 var PRIM_NAMES = ["سحر عوض عبدالله العبد","بطه محمد وجيه حسين","سميرة محمد علي الكفراوي","انظار عطية السعيد ولي الله","سهير سعد عبد الصمد الشربينى","عفاف ماهر على حسن","عزيزة ربيع محمد الشافعي","سناء أحمد على عطا","سهام مصطفي على حسن","سنيه محمد نور عبد المطلب","سعاد محمود عطا","هاله الحديدي النجار","امل محمد امين مراد","هيام محمد محمد لفقي","حسام كمال عارف","نجاه السيد البدوي","سماح وهدان العيوطي","سهام قطب عيد","مرفت عوض عثمان","رضا شفيق فايد"];
 var PRIM_UNAVAIL = [];
 var PRIM_EXCLUDED = [];
@@ -397,23 +400,25 @@ var DEFAULT_MONITORS = [
  {building:"مبنى الإذاعة", floor:"الدور الثالث", rooms:"٥ و٦", name:"ميمي حامد مرزوق الطحان", stage:"ابتدائي"},
  {building:"مبنى الإدارة", floor:"الدور الثاني والثالث", rooms:"٧ و٨ و٩ و١٠", name:"صباح عبد العليم يوسف", stage:"ابتدائي"}
 ];
-function mkTeachers(names, unavail, excluded, attendOnly){
+function attendOnlyDates(v){ return !v ? null : (Array.isArray(v) ? v : [v]); }
+function mkTeachers(names, unavail, excluded, attendOnly, attendNote){
   return names.map(function(n){
-    var only = attendOnly ? attendOnly[n] : null;
+    var only = attendOnly ? attendOnlyDates(attendOnly[n]) : null;
+    var note = attendNote || PRIM_ATTEND_NOTE;
     return {name:n, available: unavail.indexOf(n)===-1, excluded: (excluded||[]).indexOf(n)!==-1,
-      exception: (only && PRIM_ATTEND_NOTE[n]) ? PRIM_ATTEND_NOTE[n] : "",
-      attend: DEFAULT_DAYS.map(function(d){ return !only || d.date===only; })};
+      exception: (only && note[n]) ? note[n] : "",
+      attend: DEFAULT_DAYS.map(function(d){ return !only || only.indexOf(d.date)!==-1; })};
   });
 }
 function defaultState(){
   return {
     days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
-    prep: mkTeachers(PREP_NAMES, PREP_UNAVAIL, []),
+    prep: mkTeachers(PREP_NAMES, PREP_UNAVAIL, [], PREP_ATTEND_ONLY, PREP_ATTEND_NOTE),
     prim: mkTeachers(PRIM_NAMES, PRIM_UNAVAIL, PRIM_EXCLUDED, PRIM_ATTEND_ONLY),
     monitors: JSON.parse(JSON.stringify(DEFAULT_MONITORS)),
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 1
   };
 }
 var state = defaultState();
@@ -486,7 +491,71 @@ function applyPrimTeacherFix(){
   return true;
 }
 
-/* دمج أي صفحات محفوظة قديمة متقسمة لنفس المرحلة/الفترة في صفحة واحدة
+
+/* إصلاح مرة واحدة لبيانات محفوظة قديمة: أماني إبراهيم بلبوبه موجودة
+   السبت والاثنين والأربعاء فقط في الإعدادي. علامة prepTeacherFixV تمنع إعادة
+   فرض ذلك لو غيّره وائل يدويًا بعد هذا التعديل، وباقي تعديلاته لا تُمس. */
+function applyPrepTeacherFix(){
+  if((state.prepTeacherFixV||0) >= 1) return false;
+  var name = "اماني إبراهيم بلبوبه";
+  var dates = PREP_ATTEND_ONLY[name];
+  state.prep.forEach(function(t){
+    if(t.name===name){
+      t.available = true; t.excluded = false;
+      t.attend = state.days.map(function(d){ return dates.indexOf(d.date)!==-1; });
+      t.exception = PREP_ATTEND_NOTE[name];
+    }
+  });
+  state.prepTeacherFixV = 1;
+  if(state.dist && state.dist.pages){
+    if(!state.dist.prepLoad) state.dist.prepLoad = {};
+    if(state.dist.prepLoad[name]==null) state.dist.prepLoad[name]=0;
+    /* إزالة أي تعيين قديم لأماني في يوم غير السبت/الاثنين/الأربعاء */
+    state.dist.pages.forEach(function(page){
+      if(page.stage!=="prep") return;
+      page.committees.forEach(function(slot, ci){
+        [0,1].forEach(function(si){
+          var cur = effectiveAssigned(page, ci, si);
+          if(cur===name && dates.indexOf(state.days[page.dayIdx].date)===-1){
+            var key = periodKey(page)+"|"+ci+"|"+si;
+            delete state.manual[key]; slot[si] = null;
+            state.dist.prepLoad[name] = Math.max(0,(state.dist.prepLoad[name]||0)-1);
+            state.dist.prepTotal--; state.dist.vacant++;
+          }
+        });
+      });
+    });
+    /* ملء الخانات الشاغرة فقط بأماني في يومي حضورها، دون مسح أي تعديل آخر */
+    state.dist.pages.forEach(function(page){
+      if(page.stage!=="prep") return;
+      if(dates.indexOf(state.days[page.dayIdx].date)===-1) return;
+      page.committees.forEach(function(slot, ci){
+        [0,1].forEach(function(si){
+          var key = periodKey(page)+"|"+ci+"|"+si;
+          if(state.manual[key]!==undefined) return;
+          if(effectiveAssigned(page, ci, si)) return;
+          var used = {};
+          siblingPages(page).forEach(function(p2){
+            p2.committees.forEach(function(sl2, ci2){
+              [0,1].forEach(function(s2){ var v = effectiveAssigned(p2, ci2, s2); if(v) used[v]=true; });
+            });
+          });
+          var t = null;
+          state.prep.forEach(function(x){ if(x.name===name) t=x; });
+          if(t && t.available && !t.excluded && t.attend[page.dayIdx] && !used[name]
+            && !isExcludedFrom(name, page.dayIdx, page.stage, page.period, page.startNo+ci)){
+            slot[si] = name;
+            state.dist.prepLoad[name] = (state.dist.prepLoad[name]||0)+1;
+            state.dist.prepTotal++; state.dist.vacant = Math.max(0, state.dist.vacant-1);
+          }
+        });
+      });
+    });
+  }
+  return true;
+}
+
+/* جمع أي صفحات محفوظة قديمة متقسمة لنفس المرحلة/الفترة في صفحة واحدة
    بكل اللجان، مع الحفاظ على التعيينات والتعديلات اليدوية كما هي. */
 function mergeSplitStagePages(){
   if(!state.dist || !state.dist.pages) return false;
@@ -522,7 +591,7 @@ function mergeSplitStagePages(){
   state.manual = newManual;
   return true;
 }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var mergedPages = mergeSplitStagePages(); if(applyPrimTeacherFix() || mergedPages) saveLocal(); return true; } }catch(e){} return false; }
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var mergedPages = mergeSplitStagePages(); var primFixed = applyPrimTeacherFix(); var prepFixed = applyPrepTeacherFix(); if(primFixed || prepFixed || mergedPages) saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -1691,7 +1760,7 @@ function loadBackup(ev){
   r.onload = function(){
     try{
       var s = JSON.parse(r.result);
-      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); mergeSplitStagePages(); applyPrimTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
+      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
       else alert("الملف ده مش نسخة صالحة من البرنامج.");
     }catch(e){ alert("تعذّر قراءة الملف."); }
   };
