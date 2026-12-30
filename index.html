@@ -135,11 +135,11 @@ footer b{color:#ffd977}
   .dayprint-row,.pagelist,.pageToolbar,.seat-quick,.seat-edit-btn,.excl-warn,.excl-btn,.manual-hint{display:none !important}
   #printArea{display:block !important}
   .modal-overlay{display:none !important}
-  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0;page-break-after:always}
-  .page:last-child{page-break-after:auto}
+  .page{border:none;border-radius:0;max-width:none;margin:0;padding:0;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+  .page:last-child{page-break-after:auto;break-after:auto}
   /* ترويسة طباعة صغيرة كما طلب وائل، مع تكبير طفيف متناسق فقط */
   .page .phead{line-height:1.3}
-  .page .phead img{width:40px;height:40px}
+  .page .phead img{width:40px;height:40px;display:block;margin:0 auto}
   .page .phead .gov{font-size:11.5px;line-height:1.3}
   .page .phead .creditline{font-size:12.5px;margin-top:1px;line-height:1.3}
   .page .phead .meta{font-size:11.5px;line-height:1.3}
@@ -167,15 +167,21 @@ footer b{color:#ffd977}
   .page .pageno{margin-top:4px;font-size:11.5px;line-height:1.3}
   .page .instr-body{font-size:15px;line-height:1.9}
   .page .instr-body p{margin:4px 0}
-  /* صفحة ١٠ لجان (ابتدائي صباحي) هي الأضيق: أكبر خط يناسب ورقة واحدة */
-  .page-dense table{font-size:13.5px;line-height:1.3}
-  .page-dense th,.page-dense td{padding:2.5px 4px}
-  .page-dense .comm-name{font-size:15px;line-height:1.25}
-  .page-dense .seat-range{font-size:12px;line-height:1.3}
-  .page-dense h3{font-size:15px}
-  .page-dense .reserve{font-size:13px}
-  .page-dense .signs{font-size:14px}
-  .page-dense .sign-box{gap:7px}
+  /* صفحة ١٠ لجان (ابتدائي صباحي) هي الأضيق: نفس أحجام الخط الكبيرة،
+     مع ضبط الحشو وارتفاع السطر فقط حتى تفضل كل مرحلة وفترة في ورقة واحدة
+     بهامش أمان ضد الفيض على ورقة ثانية في الطابعات الحقيقية */
+  .page-dense .phead .gov,.page-dense .phead .meta,.page-dense .phead .creditline{line-height:1.25}
+  .page-dense hr{margin:3px 0}
+  .page-dense .dayline{line-height:1.3}
+  .page-dense table{font-size:13.5px;line-height:1.3;margin:2px 0}
+  .page-dense th,.page-dense td{padding:2px 4px}
+  .page-dense .comm-name{font-size:15px;line-height:1.2}
+  .page-dense .seat-range{font-size:12px;line-height:1.25}
+  .page-dense h3{font-size:15px;margin:4px 0 1px}
+  .page-dense .reserve{font-size:13px;margin-top:3px;line-height:1.35}
+  .page-dense .signs{font-size:14px;margin-top:4px}
+  .page-dense .sign-box{gap:5px}
+  .page-dense .pageno{margin-top:2px}
   /* صفحات ٦ لجان فيها مساحة، فخطها أكبر بوضوح */
   .page-roomy table{font-size:15.5px;line-height:1.4}
   .page-roomy th,.page-roomy td{padding:5px 6px}
