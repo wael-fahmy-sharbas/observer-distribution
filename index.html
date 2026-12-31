@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 th,td{border:1px solid #cfd9e2;padding:6px 8px;text-align:center}
 th{background:#0b2a4a;color:#fff;font-weight:800}
 /* عناوين جدول التوزيع واسم اللجنة بخط عريض غامق بطلب وائل */
-.comm-table th,.mon-table th{font-weight:800}
+.comm-table th,.mon-table th{font-weight:800;color:#fff;background:#0b2a4a}
 td input[type=text],td input[type=number],td input[type=date],td input[type=time]{width:100%;border:1px solid #b9c8d6;border-radius:6px;padding:5px 6px;font-family:inherit;font-size:14px;text-align:center}
 td input[type=checkbox]{width:18px;height:18px;accent-color:#0b2a4a}
 textarea{width:100%;min-height:110px;border:1px solid #b9c8d6;border-radius:8px;padding:10px;font-family:inherit;font-size:14px;line-height:1.8}
@@ -155,7 +155,7 @@ footer b{color:#ffd977}
   /* خط طباعة أكبر بطلب وائل، وكل مرحلة/فترة بكل لجانها في ورقة واحدة */
   .page table{margin:3px 0;font-size:14px;line-height:1.35}
   .page th,.page td{padding:3.5px 5px}
-  .page th{font-weight:800}
+  .page th{font-weight:800;color:#000 !important;background:#d9e2ec !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-color:#5b6b7a;white-space:nowrap}
   .page .comm-name{font-weight:800;color:#000}
   .page tr{page-break-inside:avoid}
   .page .comm-table col:nth-child(1){width:40% !important}
@@ -164,7 +164,7 @@ footer b{color:#ffd977}
   .page .comm-table col:nth-child(4){width:20% !important}
   .page .comm-table col:nth-child(5){width:10% !important}
   .page .comm-name{font-size:16px;line-height:1.3}
-  .page .teacher-name{font-weight:800;color:#000}
+  .page .teacher-name{font-weight:800;color:#000;white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .page .seat-range{font-size:12.5px;line-height:1.35}
   .page h3{margin:6px 0 2px;font-size:15.5px;line-height:1.3}
   .page .reserve{margin-top:5px;font-size:13.5px;line-height:1.45}
@@ -180,6 +180,14 @@ footer b{color:#ffd977}
   .page-dense hr{margin:3px 0}
   .page-dense .dayline{line-height:1.3}
   .page-dense table{font-size:13.5px;line-height:1.3;margin:2px 0}
+  .page-dense .comm-table col:nth-child(1){width:20% !important}
+  .page-dense .comm-table col:nth-child(2){width:31% !important}
+  .page-dense .comm-table col:nth-child(3){width:9% !important}
+  .page-dense .comm-table col:nth-child(4){width:31% !important}
+  .page-dense .comm-table col:nth-child(5){width:9% !important}
+  .page-dense .teacher-name{font-size:12.5px}
+  .page-dense th{font-size:13px}
+  .page-dense .seat-range{white-space:nowrap}
   .page-dense th,.page-dense td{padding:2px 4px}
   .page-dense .comm-name{font-size:15px;line-height:1.2}
   .page-dense .seat-range{font-size:12px;line-height:1.25}
@@ -195,16 +203,21 @@ footer b{color:#ffd977}
      الحل: عمود لجنة أعرض وسطر جلوس واحد لكل مجموعة وحشو أقل. */
   .page-roomy table{font-size:16px;line-height:1.35}
   .page-roomy th,.page-roomy td{padding:5px 6px}
-  .page-roomy .comm-table col:nth-child(1){width:46% !important}
-  .page-roomy .comm-table col:nth-child(2){width:17% !important}
-  .page-roomy .comm-table col:nth-child(3){width:10% !important}
-  .page-roomy .comm-table col:nth-child(4){width:17% !important}
-  .page-roomy .comm-table col:nth-child(5){width:10% !important}
+  .page-roomy .comm-table col:nth-child(1){width:22% !important}
+  .page-roomy .comm-table col:nth-child(2){width:30% !important}
+  .page-roomy .comm-table col:nth-child(3){width:9% !important}
+  .page-roomy .comm-table col:nth-child(4){width:30% !important}
+  .page-roomy .comm-table col:nth-child(5){width:9% !important}
   .page-roomy .comm-name{font-size:17px;line-height:1.3}
   .page-roomy .seat-range{font-size:13px;line-height:1.35;white-space:nowrap}
   .page-roomy h3{font-size:16px;margin:6px 0 2px}
   .page-roomy .reserve{font-size:15px;line-height:1.45;margin-top:5px}
   .page-roomy .signs{font-size:16px;margin-top:6px}
+  .page-roomy .teacher-name{font-size:14px}
+  .page-roomy th{font-size:15px}
+  .page .mon-table col:nth-child(1){width:44% !important}
+  .page .mon-table col:nth-child(2){width:36% !important}
+  .page .mon-table col:nth-child(3){width:20% !important}
 }
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
@@ -422,14 +435,20 @@ function fmtDate(ds){ var p = ds.split("-"); return p.length===3 ? toAr(p[0])+"/
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 var DEFAULT_DAYS = [
- {date:"2027-01-02", prepSubj:"التربية الدينية", p1Subj:"التربية الدينية", p2Subj:"تكنولوجيا المعلومات ICT", prepTime:"٨:٠٠–٩:٣٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6,
-  grades:["الصف الأول والثاني الإعدادي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الأول الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الثاني الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الثالث الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: تكنولوجيا المعلومات ICT (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: تكنولوجيا المعلومات ICT (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: التربية الدينية (١٠:٠٠–١١:٣٠)"]},
- {date:"2027-01-03", prepSubj:"اللغة العربية", p1Subj:"التربية الدينية", p2Subj:"اللغة العربية", prepTime:"٨:٠٠–١١:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6, grades:null},
- {date:"2027-01-09", prepSubj:"الدراسات الاجتماعية", p1Subj:"اللغة العربية", p2Subj:"اللغة الإنجليزية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–١٠:٠٠", p2Time:"١٠:٠٠–١٢:٠٠", prepN:6, p1N:10, p2N:6, grades:null},
- {date:"2027-01-10", prepSubj:"اللغة الإنجليزية", p1Subj:"اللغة العربية", p2Subj:"اللغة الإنجليزية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–١٠:٠٠", p2Time:"١٠:٠٠–١٢:٠٠", prepN:6, p1N:10, p2N:6, grades:null},
- {date:"2027-01-11", prepSubj:"الرياضيات", p1Subj:"اللغة العربية", p2Subj:"التربية الدينية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6, grades:null},
- {date:"2027-01-12", prepSubj:"العلوم", p1Subj:"اللغة العربية", p2Subj:"التربية الدينية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6, grades:null},
- {date:"2027-01-13", prepSubj:"التربية الفنية", p1Subj:"اللغة العربية", p2Subj:"التربية الدينية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١١:٠٠", prepN:6, p1N:10, p2N:6, grades:null}
+ {date:"2027-01-02", prepSubj:"التربية الدينية", p1Subj:"التربية الدينية / تكنولوجيا المعلومات ICT", p2Subj:"تكنولوجيا المعلومات ICT / التربية الدينية", prepTime:"٨:٠٠–٩:٣٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الثاني الإعدادي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الأول الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الثاني الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الثالث الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: تكنولوجيا المعلومات ICT (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: تكنولوجيا المعلومات ICT (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: التربية الدينية (١٠:٠٠–١١:٣٠)"]},
+ {date:"2027-01-03", prepSubj:"التربية الفنية / الكمبيوتر وتكنولوجيا المعلومات", p1Subj:"التربية الدينية", p2Subj:"التربية الدينية / تكنولوجيا المعلومات ICT", prepTime:"٨:٠٠–١١:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: التربية الفنية (٨:٠٠–١٠:٠٠) ثم الكمبيوتر وتكنولوجيا المعلومات (١٠:٣٠–١١:٣٠)","الصف الثاني الإعدادي: التربية الفنية (٨:٠٠–١٠:٠٠) ثم الكمبيوتر وتكنولوجيا المعلومات (١٠:٣٠–١١:٣٠)","الصف الرابع الابتدائي: التربية الدينية (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: التربية الدينية (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: تكنولوجيا المعلومات ICT (١٠:٠٠–١١:٣٠)"]},
+ {date:"2027-01-09", prepSubj:"اللغة العربية", p1Subj:"اللغة الإنجليزية / اللغة العربية", p2Subj:"الدراسات الاجتماعية / الرياضيات", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–١٠:٠٠", p2Time:"١٠:٠٠–١٢:٠٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: اللغة العربية (٨:٠٠–١٠:٣٠)","الصف الثاني الإعدادي: اللغة العربية (٨:٠٠–١٠:٣٠)","الصف الأول الابتدائي: اللغة الإنجليزية (٨:٠٠–٩:٣٠)","الصف الثاني الابتدائي: اللغة العربية (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: اللغة الإنجليزية (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: الدراسات الاجتماعية (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: الرياضيات (١٠:٠٠–١١:٣٠)"]},
+ {date:"2027-01-10", prepSubj:"العلوم / الدراسات الاجتماعية", p1Subj:"اللغة العربية / الرياضيات / الدراسات الاجتماعية", p2Subj:"العلوم / اللغة الإنجليزية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–١٠:٠٠", p2Time:"١٠:٠٠–١٢:٠٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: العلوم (٨:٠٠–١٠:٠٠)","الصف الثاني الإعدادي: الدراسات الاجتماعية (٨:٠٠–١٠:٠٠)","الصف الأول الابتدائي: اللغة العربية (٨:٠٠–٩:٣٠)","الصف الثاني الابتدائي: الرياضيات (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: الدراسات الاجتماعية (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: العلوم (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: اللغة الإنجليزية (١٠:٠٠–١١:٣٠)"]},
+ {date:"2027-01-11", prepSubj:"اللغة الإنجليزية / العلوم", p1Subj:"الرياضيات / اللغة الإنجليزية / اللغة العربية / العلوم", p2Subj:"الرياضيات / الدراسات الاجتماعية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: اللغة الإنجليزية (٨:٠٠–١٠:٠٠)","الصف الثاني الإعدادي: العلوم (٨:٠٠–١٠:٠٠)","الصف الأول الابتدائي: الرياضيات (٨:٠٠–٩:٣٠)","الصف الثاني الابتدائي: اللغة الإنجليزية (٨:٠٠–٩:٣٠)","الصف الثالث الابتدائي: اللغة العربية (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: العلوم (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: الرياضيات (١٠:٠٠–١١:٣٠)","الصف السادس الابتدائي: الدراسات الاجتماعية (١٠:٠٠–١١:٣٠)"]},
+ {date:"2027-01-12", prepSubj:"الرياضيات / اللغة الإنجليزية", p1Subj:"اللغة الإنجليزية / الرياضيات", p2Subj:"اللغة العربية", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١٢:٣٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: الرياضيات (٨:٠٠–١٠:٠٠)","الصف الثاني الإعدادي: اللغة الإنجليزية (٨:٠٠–١٠:٠٠)","الصف الثالث الابتدائي: اللغة الإنجليزية (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: الرياضيات (٨:٠٠–٩:٣٠)","الصف الخامس الابتدائي: اللغة العربية (١٠:٠٠–١٢:٣٠)","الصف السادس الابتدائي: اللغة العربية (١٠:٠٠–١٢:٣٠)"]},
+ {date:"2027-01-13", prepSubj:"الدراسات الاجتماعية / الرياضيات", p1Subj:"الرياضيات / اللغة العربية", p2Subj:"اللغة الإنجليزية / العلوم", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١١:٠٠", prepN:6, p1N:10, p2N:6,
+  grades:["الصف الأول الإعدادي: الدراسات الاجتماعية (٨:٠٠–١٠:٠٠)","الصف الثاني الإعدادي: الرياضيات (٨:٠٠–١٠:٠٠)","الصف الثالث الابتدائي: الرياضيات (٨:٠٠–٩:٣٠)","الصف الرابع الابتدائي: اللغة العربية (٨:٠٠–١٠:٣٠)","الصف الخامس الابتدائي: اللغة الإنجليزية (١١:٠٠–١٢:٣٠)","الصف السادس الابتدائي: العلوم (١١:٠٠–١٢:٣٠)"]}
 ];
 function defaultGrades(d){
   if(d.grades) return d.grades;
@@ -507,10 +526,10 @@ function defaultState(){
     prim: mkTeachers(PRIM_NAMES, PRIM_UNAVAIL, PRIM_EXCLUDED, PRIM_ATTEND_ONLY),
     monitorPeople: JSON.parse(JSON.stringify(DEFAULT_MONITOR_PEOPLE)),
     monitorRoles: JSON.parse(JSON.stringify(DEFAULT_MONITOR_ROLES)),
-    monitorManual: {}, monitorRolesV: 3,
+    monitorManual: {}, monitorRolesV: 4, scheduleFixV: 1,
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 6, prepSeatLabelV: 2
+    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 6, prepSeatLabelV: 3
   };
 }
 var state = defaultState();
@@ -571,17 +590,36 @@ function ensureMonitorData(){
   if(!state.monitorManual || typeof state.monitorManual!=="object" || Array.isArray(state.monitorManual)){
     state.monitorManual = {}; changed = true;
   }
-  if((state.monitorRolesV||0) >= 3 && Array.isArray(state.monitorPeople) && Array.isArray(state.monitorRoles)){
+  if((state.monitorRolesV||0) >= 4 && Array.isArray(state.monitorPeople) && Array.isArray(state.monitorRoles)){
     var normalized = normalizeMonitorPeople(state.monitorPeople);
     if(JSON.stringify(normalized)!==JSON.stringify(state.monitorPeople)){
       state.monitorPeople = normalized; changed = true;
     }
+    var known4 = {};
+    DEFAULT_MONITOR_ROLES.forEach(function(r){ known4[r.id]=r; });
+    var beforeRoles = JSON.stringify(state.monitorRoles);
+    state.monitorRoles = state.monitorRoles.filter(function(r){
+      var txt = String((r.building||"")+" "+(r.floor||"")+" "+(r.rooms||""));
+      return known4[r.id] || txt.indexOf("+")===-1;
+    });
     state.monitorRoles.forEach(function(r){
-      if(r.monitorStage!=="إعدادي" && r.monitorStage!=="ابتدائي"){
-        r.monitorStage = r.id==="prim-radio-ground" ? "إعدادي" : r.stage;
-        changed = true;
+      if(known4[r.id]){
+        ["building","floor","rooms","stage","monitorStage","shifts"].forEach(function(f){ r[f]=known4[r.id][f]; });
+      } else if(r.monitorStage!=="إعدادي" && r.monitorStage!=="ابتدائي"){
+        r.monitorStage = r.stage;
       }
     });
+    DEFAULT_MONITOR_ROLES.forEach(function(ref){
+      if(!state.monitorRoles.some(function(r){ return r.id===ref.id; })){
+        state.monitorRoles.push(JSON.parse(JSON.stringify(ref)));
+      }
+    });
+    state.monitorRoles.sort(function(a,b){
+      var ia = DEFAULT_MONITOR_ROLES.findIndex(function(r){ return r.id===a.id; });
+      var ib = DEFAULT_MONITOR_ROLES.findIndex(function(r){ return r.id===b.id; });
+      return (ia<0?99:ia)-(ib<0?99:ib);
+    });
+    if(JSON.stringify(state.monitorRoles)!==beforeRoles) changed = true;
     return changed;
   }
   var rawPeople = [];
@@ -603,8 +641,7 @@ function ensureMonitorData(){
     DEFAULT_MONITOR_ROLES.forEach(function(r){ knownRoles[r.id]=r; });
     state.monitorRoles.forEach(function(r){
       if(knownRoles[r.id]){
-        r.stage = knownRoles[r.id].stage;
-        r.monitorStage = knownRoles[r.id].monitorStage;
+        ["building","floor","rooms","stage","monitorStage","shifts"].forEach(function(f){ r[f]=knownRoles[r.id][f]; });
       } else {
         if(r.stage!=="إعدادي" && r.stage!=="ابتدائي"){
           r.stage = String(r.building||"").indexOf("الإعدادي")!==-1 ? "إعدادي" : "ابتدائي";
@@ -613,6 +650,20 @@ function ensureMonitorData(){
       }
     });
   }
+  state.monitorRoles = state.monitorRoles.filter(function(r){
+    var txt = String((r.building||"")+" "+(r.floor||"")+" "+(r.rooms||""));
+    return knownRoles[r.id] || txt.indexOf("+")===-1;
+  });
+  DEFAULT_MONITOR_ROLES.forEach(function(ref){
+    if(!state.monitorRoles.some(function(r){ return r.id===ref.id; })){
+      state.monitorRoles.push(JSON.parse(JSON.stringify(ref)));
+    }
+  });
+  state.monitorRoles.sort(function(a,b){
+    var ia = DEFAULT_MONITOR_ROLES.findIndex(function(r){ return r.id===a.id; });
+    var ib = DEFAULT_MONITOR_ROLES.findIndex(function(r){ return r.id===b.id; });
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
   /* حذف التعديلات اليدوية القديمة المخالفة لفصل المرحلتين مرة واحدة. */
   var stageByName = {}, stageByRole = {};
   state.monitorPeople.forEach(function(p){ stageByName[p.name]=p.stage; });
@@ -624,7 +675,7 @@ function ensureMonitorData(){
       delete state.monitorManual[k];
     }
   });
-  state.monitorRolesV = 3;
+  state.monitorRolesV = 4;
   delete state.monitors;
   return true;
 }
@@ -840,7 +891,32 @@ function mergeSplitStagePages(){
   state.manual = newManual;
   return true;
 }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; if(!state.monitorManual) state.monitorManual={}; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); if(state.selectedDay==null || state.selectedDay>=state.days.length) state.selectedDay=0; saveLocal(); return true; } }catch(e){} return false; }
+
+/* تصحيح مرة واحدة لمواد أيام الامتحانات السبعة فقط دون تغيير مواعيد الفترات مقابل جدول
+   الامتحانات الرسمي، مع تحديث صفحات التوزيع المحفوظة دون مسح أي
+   تعيين أو تعديل يدوي آخر. علامة scheduleFixV تحترم تعديلات لاحقة. */
+function applyScheduleFix(){
+  if((state.scheduleFixV||0) >= 1) return false;
+  var byDate = {};
+  DEFAULT_DAYS.forEach(function(d){ byDate[d.date]=d; });
+  (state.days||[]).forEach(function(day){
+    var ref = byDate[day.date]; if(!ref) return;
+    ["prepSubj","p1Subj","p2Subj","grades"].forEach(function(f){
+      day[f] = JSON.parse(JSON.stringify(ref[f]));
+    });
+  });
+  if(state.dist && state.dist.pages){
+    state.dist.pages.forEach(function(page){
+      var day = state.days[page.dayIdx]; if(!day) return;
+      if(page.stage==="prep"){ page.subject=day.prepSubj; }
+      else if(page.period==="p1"){ page.subject=day.p1Subj; }
+      else if(page.period==="p2"){ page.subject=day.p2Subj; }
+    });
+  }
+  state.scheduleFixV = 1;
+  return true;
+}
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; if(!state.monitorManual) state.monitorManual={}; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); applyScheduleFix(); if(state.selectedDay==null || state.selectedDay>=state.days.length) state.selectedDay=0; saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -857,8 +933,25 @@ function ensureSeatRanges(){
    يحوّل التسميات القديمة المحفوظة (عام وأيام معينة، إعدادي وابتدائي)
    دون مسح الأرقام أو أي تعديلات أخرى، وعلامة prepSeatLabelV=2 تمنع
    إعادة التحويل حتى تُحترم تعديلات وائل بعد ذلك لو غيّر التسمية بنفسه. */
+function normalizeSeatLabel(v){
+  var t = cleanSeat(v).replace(/\s+/g," ");
+  var map = {
+    "الصف الأول الإعدادي":"ص١ ع","الصف الأول الاعدادي":"ص١ ع","الصف الاول الإعدادي":"ص١ ع","الصف الاول الاعدادي":"ص١ ع",
+    "الصف الثاني الإعدادي":"ص٢ ع","الصف الثاني الاعدادي":"ص٢ ع",
+    "الصف الأول الابتدائي":"ص١ ب","الصف الأول الابتدائى":"ص١ ب","الصف الاول الابتدائي":"ص١ ب","الصف الاول الابتدائى":"ص١ ب",
+    "الصف الثاني الابتدائي":"ص٢ ب","الصف الثاني الابتدائى":"ص٢ ب",
+    "الصف الثالث الابتدائي":"ص٣ ب","الصف الثالث الابتدائى":"ص٣ ب",
+    "الصف الرابع الابتدائي":"ص٤ ب","الصف الرابع الابتدائى":"ص٤ ب",
+    "الصف الخامس الابتدائي":"ص٥ ب","الصف الخامس الابتدائى":"ص٥ ب",
+    "الصف السادس الابتدائي":"ص٦ ب","الصف السادس الابتدائى":"ص٦ ب"
+  };
+  Object.keys(map).forEach(function(k){
+    if(t===k || t===k+" أرقام الجلوس" || t===k+" ارقام الجلوس") t = map[k];
+  });
+  return t;
+}
 function applyPrepSeatLabelFix(){
-  if((state.prepSeatLabelV||0) >= 2) return false;
+  if((state.prepSeatLabelV||0) >= 3) return false;
   ensureSeatRanges();
   var map = {"الصف الأول الإعدادي":"ص١ ع", "الصف الثاني الإعدادي":"ص٢ ع",
              "الصف الأول الابتدائي":"ص١ ب", "الصف الثاني الابتدائي":"ص٢ ب",
@@ -877,7 +970,7 @@ function applyPrepSeatLabelFix(){
   });
   var byDay = state.seatRanges.byDay || {};
   Object.keys(byDay).forEach(function(k){ fixEntry(byDay[k]); });
-  state.prepSeatLabelV = 2;
+  state.prepSeatLabelV = 3;
   return true;
 }
 function seatStageKey(stage, period){ return stage==="prep" ? "prep" : (period==="p2" ? "p2" : "p1"); }
@@ -886,8 +979,8 @@ function cleanSeat(v){ return String(v==null?"":v).trim(); }
 function normalizeSeatEntry(e){
   e = e || {};
   // التوافق مع البيانات القديمة: {from,to} بس = المجموعة الأولى
-  return {label:cleanSeat(e.label), from:cleanSeat(e.from), to:cleanSeat(e.to),
-          label2:cleanSeat(e.label2), from2:cleanSeat(e.from2), to2:cleanSeat(e.to2),
+  return {label:normalizeSeatLabel(e.label), from:cleanSeat(e.from), to:cleanSeat(e.to),
+          label2:normalizeSeatLabel(e.label2), from2:cleanSeat(e.from2), to2:cleanSeat(e.to2),
           cleared:cleanSeat(e.cleared), defaultsV:cleanSeat(e.defaultsV)};
 }
 /* الصفان جاهزان مسبقًا في الإعدادي وفي الابتدائي الفترة الثانية (المسائية).
@@ -1485,7 +1578,9 @@ function monitorsForPage(page){
   var assignments = monitorAssignments(page.dayIdx, shift);
   var stage = page.stage==="prep" ? "إعدادي" : "ابتدائي";
   return monitorRolesForShift(shift).filter(function(role){
-    return role.stage===stage;
+    /* ورقة الإعدادي تعرض أدوار مراقبي الإعدادي الأربعة منفصلة،
+       بما فيها إذاعة أرضي، وورقة الابتدائي تعرض أدوار لجانها. */
+    return page.stage==="prep" ? (role.monitorStage||role.stage)==="إعدادي" : role.stage===stage;
   }).map(function(role){
     return {id:role.id, building:role.building, floor:role.floor, rooms:role.rooms,
       stage:role.stage, monitorStage:role.monitorStage||role.stage, shifts:role.shifts, shift:shift,
@@ -1666,7 +1761,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
     h += '<div class="manual-hint">للتبديل بالاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» — هيتبدل على طول، والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة، هيبدّلوا الأماكن مع بعض.</div>';
   }
   h += '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>';
-  h += '<div class="pageno">إعداد أ. وائل فهمي &nbsp;•&nbsp; صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div>';
+  h += '<div class="pageno">صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div>';
   h += '</div>';
   return h;
 }
@@ -1686,7 +1781,7 @@ function instructionsPageHTML(pageNo, totalPages){
     + '<p><b>٨ —</b> في حالة الغياب أو التأخير يُبلَّغ مسؤول التوزيع فورًا لتكليف الاحتياطي.</p>'
     + '</div>'
     + '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
-    + '<div class="pageno">إعداد أ. وائل فهمي &nbsp;•&nbsp; صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div></div>';
+    + '<div class="pageno">صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div></div>';
   return h;
 }
 function manualChange(sel){
@@ -2171,7 +2266,11 @@ function renderQuota(){
   document.getElementById("quotaPrim").innerHTML = hq + '</tbody></table>';
   var monCount = {}, monVacantCount = 0;
   monitorPeopleNames().forEach(function(name){ monCount[name]=0; });
+  var seenMon = {};
   d.pages.forEach(function(p){ monitorsForPage(p).forEach(function(m){
+    var mk = p.dayIdx+"|"+m.shift+"|"+m.id;
+    if(seenMon[mk]) return;
+    seenMon[mk] = true;
     if(m.name) monCount[m.name]=(monCount[m.name]||0)+1;
     else monVacantCount++;
   }); });
@@ -2514,7 +2613,7 @@ function loadBackup(ev){
   r.onload = function(){
     try{
       var s = JSON.parse(r.result);
-      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
+      if(s && s.days && s.prep && s.prim){ state = s; if(!state.manual) state.manual={}; if(!state.exclusions) state.exclusions=[]; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); applyScheduleFix(); if(state.selectedDay==null) state.selectedDay=0; saveLocal(); renderAll(); alert("تم فتح النسخة ورجّعت كل حاجة زي ما كانت."); }
       else alert("الملف ده مش نسخة صالحة من البرنامج.");
     }catch(e){ alert("تعذّر قراءة الملف."); }
   };
