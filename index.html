@@ -239,6 +239,83 @@ footer b{color:#ffd977}
   .cover-page,.cover-frame,.cover-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .cover-frame{min-height:272mm}
 }
+
+/* ===== تحسينات واجهة وحركة للشاشة فقط =====
+   مستوحاة من Motion وMagic UI وReact Bits وNumberFlow ومنحنيات Bézier،
+   لكن منفذة بالكامل بـ CSS/JS داخلي حتى يفضل البرنامج ملفًا واحدًا دون إنترنت.
+   كل القواعد هنا داخل @media screen فلا تؤثر في الطباعة إطلاقًا. */
+@media screen{
+  :root{
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --ease-spring:cubic-bezier(.34,1.45,.64,1);
+    --ease-inout:cubic-bezier(.65,0,.35,1);
+    --shadow-soft:0 6px 22px rgba(11,42,74,.08);
+    --shadow-lift:0 12px 30px rgba(11,42,74,.14);
+  }
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(900px 420px at 85% -80px,rgba(212,175,55,.16),transparent 60%),linear-gradient(180deg,#f4f7fa,#e9eff5)}
+  ::selection{background:#ffe9a8;color:#0b2a4a}
+  header{background:linear-gradient(120deg,#071f38,#0b2a4a 55%,#14486f);border-bottom:3px solid #d4af37;box-shadow:0 10px 28px rgba(11,42,74,.22);animation:uiHeaderIn .55s var(--ease-out) both}
+  header .logo{box-shadow:0 0 0 3px rgba(212,175,55,.75),0 10px 24px rgba(0,0,0,.25);transition:transform .35s var(--ease-spring)}
+  header .logo:hover{transform:scale(1.04) rotate(-1deg)}
+  header h1{letter-spacing:.1px}
+  @keyframes uiHeaderIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  .topbtns button,.btn,.tabs button,.daybtns button{transition:transform .18s var(--ease-out),box-shadow .22s var(--ease-out),background-color .22s var(--ease-out),color .22s var(--ease-out),border-color .22s var(--ease-out)}
+  .topbtns button:hover,.btn:hover,.daybtns button:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .topbtns button:active,.btn:active,.tabs button:active,.daybtns button:active{transform:translateY(0) scale(.97);box-shadow:none}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(212,175,55,.75);outline-offset:2px}
+  /* لمعة ذهبية هادئة على الأزرار الذهبية (Magic UI shine) */
+  .btn-gold,.btn.gold{position:relative;overflow:hidden;isolation:isolate}
+  .btn-gold::after,.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(130%);transition:transform .65s var(--ease-inout);pointer-events:none}
+  .btn-gold:hover::after,.btn.gold:hover::after{transform:translateX(-130%)}
+  .savebar,.hintbar,.statusbar,.warnbar,.greenbar{border-radius:10px;box-shadow:var(--shadow-soft);animation:uiBarIn .45s var(--ease-out) both}
+  .hintbar{animation-delay:.05s}.statusbar{animation-delay:.1s}.greenbar{animation-delay:.15s}
+  @keyframes uiBarIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .tabs button{border-radius:10px 10px 0 0}
+  .tabs button:hover{transform:translateY(-2px);border-color:#d4af37}
+  .tabs button.active{box-shadow:inset 0 -3px 0 #d4af37,var(--shadow-soft)}
+  .tabpane.active{animation:uiPaneIn .38s var(--ease-out) both}
+  @keyframes uiPaneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .tabpane.active .card{animation:uiCardIn .5s var(--ease-out) both}
+  .tabpane.active .card:nth-child(2){animation-delay:.06s}
+  .tabpane.active .card:nth-child(3){animation-delay:.12s}
+  .tabpane.active .card:nth-child(4){animation-delay:.18s}
+  .tabpane.active .card:nth-child(5){animation-delay:.24s}
+  .tabpane.active .card:nth-child(6){animation-delay:.3s}
+  @keyframes uiCardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card{border-radius:14px;box-shadow:var(--shadow-soft);transition:box-shadow .25s var(--ease-out),transform .25s var(--ease-out),border-color .25s var(--ease-out)}
+  .card:hover{box-shadow:var(--shadow-lift);border-color:#c3d2e0}
+  .daybtns button{animation:uiChipIn .4s var(--ease-spring) both}
+  .daybtns button:nth-child(2){animation-delay:.04s}.daybtns button:nth-child(3){animation-delay:.08s}
+  .daybtns button:nth-child(4){animation-delay:.12s}.daybtns button:nth-child(5){animation-delay:.16s}
+  .daybtns button:nth-child(6){animation-delay:.2s}.daybtns button:nth-child(7){animation-delay:.24s}
+  @keyframes uiChipIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  .dayprint-row,.pagelist .pl-row{border-radius:10px;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),border-color .2s var(--ease-out)}
+  .pagelist .pl-row:hover{transform:translateX(-3px);box-shadow:var(--shadow-soft);border-color:#d4af37}
+  .page{box-shadow:0 14px 38px rgba(11,42,74,.13);animation:uiPageIn .32s var(--ease-out) both}
+  @keyframes uiPageIn{from{opacity:.35}to{opacity:1}}
+  input,select,textarea{transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),background-color .2s var(--ease-out)}
+  input:focus,select:focus,textarea:focus{border-color:#c9a227;box-shadow:0 0 0 3px rgba(212,175,55,.28)}
+  input[type=checkbox]{transition:transform .18s var(--ease-spring)}
+  input[type=checkbox]:checked{transform:scale(1.1)}
+  tbody tr{transition:background-color .16s var(--ease-out)}
+  tbody tr:hover{background:#f4f8fc}
+  .excl-comms label,.excl-teachers label{transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),transform .18s var(--ease-out)}
+  .excl-comms label:hover{transform:translateY(-1px)}
+  .modal-overlay.open{backdrop-filter:blur(3px);animation:uiFadeIn .22s var(--ease-out) both}
+  .modal-overlay.open .modal{animation:uiModalIn .34s var(--ease-spring) both;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  @keyframes uiFadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes uiModalIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  /* أرقام شريط الحالة بعدّاد متحرك (NumberFlow) */
+  .ui-num{display:inline-block;font-weight:800;color:#0b2a4a;font-variant-numeric:tabular-nums;animation:uiNumPop .45s var(--ease-spring) both}
+  @keyframes uiNumPop{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+  footer{background:linear-gradient(120deg,#071f38,#0b2a4a 60%,#14486f)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .topbtns button:hover,.btn:hover,.tabs button:hover,.daybtns button:hover,.pagelist .pl-row:hover,header .logo:hover{transform:none}
+  }
+}
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
 </head>
@@ -2676,6 +2753,59 @@ function renderAll(){
 window.addEventListener("afterprint", function(){ if(state.dist) renderPrint(); });
 window.addEventListener("beforeunload", function(){ saveLocal(); });
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") saveLocal(); });
+
+/* ===== عدّادات أرقام شريط الحالة (شاشة فقط، لا تمس البيانات أو الطباعة) ===== */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) return;
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function toArNum(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function animateNumbers(el){
+    if(!el) return;
+    var token = (el._uiToken = (el._uiToken||0) + 1);
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], node;
+    while((node = walker.nextNode())){ if(/[٠-٩]/.test(node.nodeValue) && !(node.parentNode && node.parentNode.closest && node.parentNode.closest(".ui-num"))) nodes.push(node); }
+    var spans = [];
+    nodes.forEach(function(textNode){
+      var frag = document.createDocumentFragment();
+      textNode.nodeValue.split(/([٠-٩]+)/).forEach(function(part){
+        if(/^[٠-٩]+$/.test(part)){
+          var span = document.createElement("span");
+          span.className = "ui-num";
+          span.textContent = part;
+          span._uiTarget = parseInt(part.replace(/[٠-٩]/g, function(d){ return AR.indexOf(d); }), 10);
+          frag.appendChild(span); spans.push(span);
+        } else if(part){ frag.appendChild(document.createTextNode(part)); }
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+    if(!spans.length){ el._uiToken = token - 1; return; }
+    var start = null, duration = 650;
+    function step(ts){
+      if(el._uiToken !== token) return;
+      if(start === null) start = ts;
+      var t = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3); /* easeOutCubic */
+      spans.forEach(function(span){ span.textContent = toArNum(Math.round(span._uiTarget * eased)); });
+      if(t < 1) requestAnimationFrame(step);
+      else spans.forEach(function(span){ span.textContent = toArNum(span._uiTarget); });
+    }
+    requestAnimationFrame(step);
+    /* ضمان ظهور الرقم النهائي حتى لو تأخرت إطارات الحركة */
+    setTimeout(function(){ if(el._uiToken === token) spans.forEach(function(span){ span.textContent = toArNum(span._uiTarget); }); }, duration + 120);
+  }
+  ["statusBar","greenBar","warnBar"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el || !window.MutationObserver) return;
+    var observer = new MutationObserver(function(){
+      observer.disconnect();
+      animateNumbers(el);
+      observer.observe(el, {childList:true, subtree:true});
+    });
+    observer.observe(el, {childList:true, subtree:true});
+  });
+})();
 if(!loadLocal()){ distributeAll(true); } else { renderAll(); updateSaveBar(true); }
 </script>
 </body>
