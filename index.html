@@ -21,6 +21,8 @@ header .credit{margin-top:6px;font-size:15px;font-weight:bold;color:#ffd977}
 .btn-green{background:#1e7a46;color:#fff}
 main{max-width:1180px;margin:0 auto;padding:16px}
 .hintbar{background:#fff3cd;border:1px solid #e8c96a;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.savebar{background:#e6f4ea;border:1px solid #57a773;color:#14532d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:700}
+.savebar.error{background:#fde8e8;border-color:#d9534f;color:#7a1010}
 .statusbar{background:#e7f1fa;border:1px solid #9ec3e2;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:15px;line-height:1.9}
 .warnbar{background:#fde8e8;border:1px solid #e57373;color:#8b1a1a;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:15px;line-height:1.9}
 .greenbar{background:#e2f3e7;border:1px solid #7cc491;color:#14532d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:15px}
@@ -224,6 +226,7 @@ footer b{color:#ffd977}
   </div>
 </header>
 <main>
+  <div class="savebar" id="saveBar" aria-live="polite">✓ التغييرات بتتحفظ تلقائيًا على نفس الجهاز والمتصفح ده. لنقلها لجهاز تاني: دوس «حفظ نسخة» هنا، وبعدين «فتح نسخة» على الجهاز التاني.</div>
   <div class="hintbar">«حفظ نسخة» ينزّل ملف على جهازك فيه الأسماء والتعديلات والتوزيع كله — «فتح نسخة» تختار الملف ده ويرجّع كل حاجة زي ما كانت.</div>
   <div class="statusbar" id="statusBar"></div>
   <div class="warnbar" id="warnBar" style="display:none"></div>
@@ -372,7 +375,7 @@ footer b{color:#ffd977}
       <h3>أرقام جلوس اللجان</h3>
       <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «ص١ ع» والثانية «ص٢ ع»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «ص١ ب» و«ص٣ ب»، ولجان ٦ إلى ١٠ فيها «ص٢ ب» و«ص٤ ب». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «ص٥ ب» و«ص٦ ب» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «ص٥ ب من ٥٠٠ إلى ٥١٧» و«ص٦ ب من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
-      <p>«حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
+      <p>كل تغيير بتعمله بيتحفظ تلقائيًا فورًا على نفس الجهاز والمتصفح اللي فتحت منه البرنامج، وهتلاقي فوق شريط أخضر بيأكد الحفظ ووقت آخر حفظ. لو فتحت البرنامج من جهاز أو متصفح تاني مش هتلاقي نفس التعديلات؛ عشان تنقلها دوس «حفظ نسخة» هنا وبعدين «فتح نسخة» على الجهاز التاني. «حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
       <p>• عدد الملاحظين في اللجنة (الافتراضي ٢).<br>• المعلم الغير متاح مبيتوزعش.<br>• مراقب الدور مش بيتوزع في لجنة.<br>• لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة.<br>• منع الملاحظ ممكن يكون لمدرس واحد أو أكتر من مدرس مع بعض، من لجنة واحدة أو أكتر من لجنة في نفس المنع، في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وبيشتغل مع أي ملاحظ. السبب والتنبيه بيظهروا على الشاشة بس ومش بيظهروا في الطباعة.<br>• البرنامج بيحفظ تعديلاتك تلقائيًا على الجهاز، وبيشتغل من غير نت ومن غير جوجل.</p>
       <p><b>برنامج توزيع الملاحظين — مدرسة شرباص للتعليم الأساسي — نسخة ٣ — من غير نت ومن غير جوجل — إعداد أ. وائل فهمي</b></p>
@@ -512,7 +515,30 @@ function defaultState(){
 }
 var state = defaultState();
 var LS_KEY = "sharbas-observer-distribution-v3";
-function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function updateSaveBar(ok){
+  var bar = document.getElementById("saveBar");
+  if(!bar) return;
+  if(ok){
+    bar.className = "savebar";
+    var t = state.savedAt ? new Date(state.savedAt) : null;
+    var timeTxt = t && !isNaN(t) ? " — آخر حفظ الساعة "+t.toLocaleTimeString("ar-EG") : "";
+    bar.textContent = "✓ التغييرات محفوظة تلقائيًا على نفس الجهاز والمتصفح ده"+timeTxt+". لنقلها لجهاز تاني: دوس «حفظ نسخة» هنا، وبعدين «فتح نسخة» على الجهاز التاني.";
+  } else {
+    bar.className = "savebar error";
+    bar.textContent = "⚠ الحفظ التلقائي مش شغال في المتصفح ده دلوقتي — دوس «حفظ نسخة» عشان ما تضيعش تغييراتك، وجرّب تفتح البرنامج من نفس الرابط من غير وضع التصفح الخاص.";
+  }
+}
+function saveLocal(){
+  try{
+    state.savedAt = new Date().toISOString();
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    updateSaveBar(true);
+    return true;
+  }catch(e){
+    updateSaveBar(false);
+    return false;
+  }
+}
 /* ترحيل آمن لبيانات مراقبي الدور:
    - النسخ الأقدم من monitorRolesV=1: تُستبدل الأدوار بالأدوار الصحيحة مرة واحدة.
    - monitorRolesV=3: مراقبو الإعدادي لوحدهم ومراقبو الابتدائي لوحدهم،
@@ -814,7 +840,7 @@ function mergeSplitStagePages(){
   state.manual = newManual;
   return true;
 }
-function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; ensureSeatRanges(); var monitorsFixed = ensureMonitorData(); var mergedPages = mergeSplitStagePages(); var primFixed = applyPrimTeacherFix(); var prepFixed = applyPrepTeacherFix(); var seatLabelFixed = applyPrepSeatLabelFix(); if(primFixed || prepFixed || mergedPages || monitorsFixed || seatLabelFixed) saveLocal(); return true; } }catch(e){} return false; }
+function loadLocal(){ try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return false; var s = JSON.parse(raw); if(s && s.days && s.prep && s.prim){ state = s; if(!state.exclusions) state.exclusions=[]; if(!state.manual) state.manual={}; if(!state.monitorManual) state.monitorManual={}; ensureSeatRanges(); ensureMonitorData(); mergeSplitStagePages(); applyPrimTeacherFix(); applyPrepTeacherFix(); applyPrepSeatLabelFix(); if(state.selectedDay==null || state.selectedDay>=state.days.length) state.selectedDay=0; saveLocal(); return true; } }catch(e){} return false; }
 
 
 /* ===== أرقام جلوس اللجان ===== */
@@ -1112,12 +1138,12 @@ function renderSeatRanges(){
         var tf = g===1 ? "to" : "to2";
         html += '<div class="seat-group"><div class="seat-group-title">المجموعة '+(g===1?"الأولى":"الثانية")+'</div>'
           + '<label class="seat-field-label">الصف</label>'
-          + '<input type="text" value="'+esc(vals[lf])+'" placeholder="'+esc(ph[lf]||(SEAT_DEFAULT_LABELS[k]?SEAT_DEFAULT_LABELS[k][lf]:"اكتب الصف"))+'" title="الصف — اكتبه قبل أرقام الجلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+lf+'">'
+          + '<input type="text" value="'+esc(vals[lf])+'" placeholder="'+esc(ph[lf]||(SEAT_DEFAULT_LABELS[k]?SEAT_DEFAULT_LABELS[k][lf]:"اكتب الصف"))+'" title="الصف — اكتبه قبل أرقام الجلوس" oninput="seatField(this,true)" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+lf+'">'
           + '<div class="seat-hint">الصف وأرقام الجلوس جاهزة — تقدر تعدّلها لو احتجت.</div>'
           + '<div class="seat-group-nums"><span>من رقم جلوس</span>'
-          + '<input type="text" inputmode="numeric" value="'+esc(vals[ff])+'" placeholder="'+esc(ph[ff]||"من رقم جلوس")+'" title="من رقم جلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+ff+'">'
+          + '<input type="text" inputmode="numeric" value="'+esc(vals[ff])+'" placeholder="'+esc(ph[ff]||"من رقم جلوس")+'" title="من رقم جلوس" oninput="seatField(this,true)" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+ff+'">'
           + '<span>إلى رقم جلوس</span>'
-          + '<input type="text" inputmode="numeric" value="'+esc(vals[tf])+'" placeholder="'+esc(ph[tf]||"إلى رقم جلوس")+'" title="إلى رقم جلوس" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+tf+'">'
+          + '<input type="text" inputmode="numeric" value="'+esc(vals[tf])+'" placeholder="'+esc(ph[tf]||"إلى رقم جلوس")+'" title="إلى رقم جلوس" oninput="seatField(this,true)" onchange="seatField(this)" data-scope="'+esc(cur)+'" data-key="'+k+'" data-committee="'+c+'" data-field="'+tf+'">'
           + '</div></div>';
       });
       html += '</td>';
@@ -1126,7 +1152,7 @@ function renderSeatRanges(){
   }
   body.innerHTML = html;
 }
-function seatField(inp){
+function seatField(inp, silent){
   ensureSeatRanges();
   var scope = inp.getAttribute("data-scope"), k = inp.getAttribute("data-key");
   var c = inp.getAttribute("data-committee"), f = inp.getAttribute("data-field");
@@ -1146,7 +1172,7 @@ function seatField(inp){
     dayEntry[f] = v;
     state.seatRanges.byDay[dk] = finalizeSeatEntry(dayEntry, k, c);
   }
-  saveLocal(); renderSeatRanges(); renderDistPreview(); renderPrint();
+  saveLocal(); if(!silent){ renderSeatRanges(); renderDistPreview(); renderPrint(); }
 }
 function clearSeatDayOverrides(){
   ensureSeatRanges();
@@ -1158,7 +1184,7 @@ function clearSeatDayOverrides(){
   });
   saveLocal(); renderSeatRanges(); renderDistPreview(); renderPrint();
 }
-function quickSeatField(inp){
+function quickSeatField(inp, silent){
   ensureSeatRanges();
   var dayIdx = +inp.getAttribute("data-day"), stage = inp.getAttribute("data-stage");
   var period = inp.getAttribute("data-period"), c = inp.getAttribute("data-committee");
@@ -1179,7 +1205,7 @@ function quickSeatField(inp){
     entry[f] = v;
     state.seatRanges.general[k][c] = finalizeSeatEntry(entry, k, c);
   }
-  saveLocal(); renderSeatRanges(); renderPrint();
+  saveLocal(); if(!silent){ renderSeatRanges(); renderPrint(); }
   // حدّث سطور الأرقام اللي فوق الخانات من غير ما نعيد رسم الصفحة ونفقد التركيز
   var cell = inp.closest ? inp.closest("td") : null;
   if(cell){
@@ -1272,7 +1298,10 @@ function committeeCountFor(dayIdx, stage, period){
   if(stage==="prep") return day.prepN;
   return period==="p1" ? day.p1N : day.p2N;
 }
-function distributeAll(){
+function distributeAll(force){
+  if(!force && state.manual && Object.keys(state.manual).length){
+    if(!confirm("فيه تعديلات يدوية محفوظة في التوزيع. «وزّع التوزيع» هيلغي التعديلات اليدوية دي ويرجع التوزيع الأوتوماتيكي. أكمل؟")) return;
+  }
   var dist = {pages:[], prepLoad:{}, primLoad:{}, vacant:0, prepTotal:0, primTotal:0};
   state.prep.forEach(function(t){ dist.prepLoad[t.name]=0; });
   state.prim.forEach(function(t){ dist.primLoad[t.name]=0; });
@@ -1581,7 +1610,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
         var lf = g===1 ? "label" : "label2";
         var ff = g===1 ? "from" : "from2";
         var tf = g===1 ? "to" : "to2";
-        var attrs = ' onchange="quickSeatField(this)" data-day="'+page.dayIdx+'" data-stage="'+page.stage+'" data-period="'+page.period+'" data-committee="'+no+'"';
+        var attrs = ' oninput="quickSeatField(this,true)" onchange="quickSeatField(this)" data-day="'+page.dayIdx+'" data-stage="'+page.stage+'" data-period="'+page.period+'" data-committee="'+no+'"';
         h += '<div class="seat-quick-row"><span>'+(g===1?"المجموعة الأولى":"المجموعة الثانية")+'</span></div>'
           + '<div class="seat-quick-row"><label class="seat-field-label">الصف</label><input type="text" class="seat-label-input" value="'+esc(seatR[lf])+'" placeholder="'+esc(SEAT_DEFAULT_LABELS[seatStageKey(page.stage,page.period)]?SEAT_DEFAULT_LABELS[seatStageKey(page.stage,page.period)][lf]:"اكتب الصف")+'" title="الصف — اكتبه قبل أرقام الجلوس"'+attrs+' data-field="'+lf+'"></div>'
           + '<div class="seat-quick-row seat-hint">الصف وأرقام الجلوس جاهزة — تقدر تعدّلها لو احتجت.</div>'
@@ -1775,20 +1804,21 @@ function renderDays(){
     var tr = document.createElement("tr");
     tr.innerHTML = '<td><input type="date" value="'+esc(d.date)+'" onchange="dayField('+i+',\'date\',this.value)"></td>'
       + '<td>'+dayNameFromDate(d.date)+'</td>'
-      + '<td><input type="text" value="'+esc(d.prepSubj)+'" onchange="dayField('+i+',\'prepSubj\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(d.p1Subj)+'" onchange="dayField('+i+',\'p1Subj\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(d.p2Subj)+'" onchange="dayField('+i+',\'p2Subj\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(d.prepTime)+'" onchange="dayField('+i+',\'prepTime\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(d.p1Time)+'" onchange="dayField('+i+',\'p1Time\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(d.p2Time)+'" onchange="dayField('+i+',\'p2Time\',this.value)"></td>'
-      + '<td><input type="number" min="1" max="20" value="'+d.prepN+'" onchange="dayField('+i+',\'prepN\',+this.value)"></td>'
-      + '<td><input type="number" min="1" max="20" value="'+d.p1N+'" onchange="dayField('+i+',\'p1N\',+this.value)"></td>'
-      + '<td><input type="number" min="1" max="20" value="'+d.p2N+'" onchange="dayField('+i+',\'p2N\',+this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.prepSubj)+'" oninput="dayFieldInput('+i+',\'prepSubj\',this.value)" onchange="dayField('+i+',\'prepSubj\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.p1Subj)+'" oninput="dayFieldInput('+i+',\'p1Subj\',this.value)" onchange="dayField('+i+',\'p1Subj\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.p2Subj)+'" oninput="dayFieldInput('+i+',\'p2Subj\',this.value)" onchange="dayField('+i+',\'p2Subj\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.prepTime)+'" oninput="dayFieldInput('+i+',\'prepTime\',this.value)" onchange="dayField('+i+',\'prepTime\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.p1Time)+'" oninput="dayFieldInput('+i+',\'p1Time\',this.value)" onchange="dayField('+i+',\'p1Time\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(d.p2Time)+'" oninput="dayFieldInput('+i+',\'p2Time\',this.value)" onchange="dayField('+i+',\'p2Time\',this.value)"></td>'
+      + '<td><input type="number" min="1" max="20" value="'+d.prepN+'" oninput="dayFieldInput('+i+',\'prepN\',+this.value)" onchange="dayField('+i+',\'prepN\',+this.value)"></td>'
+      + '<td><input type="number" min="1" max="20" value="'+d.p1N+'" oninput="dayFieldInput('+i+',\'p1N\',+this.value)" onchange="dayField('+i+',\'p1N\',+this.value)"></td>'
+      + '<td><input type="number" min="1" max="20" value="'+d.p2N+'" oninput="dayFieldInput('+i+',\'p2N\',+this.value)" onchange="dayField('+i+',\'p2N\',+this.value)"></td>'
       + '<td><button class="btn red small" onclick="removeDay('+i+')">×</button></td>';
     tb.appendChild(tr);
   });
 }
 function dayField(i, f, v){ state.days[i][f] = v; if(f==="date"){ state.days[i].grades = null; } saveLocal(); renderDays(); renderDayBtns(); }
+function dayFieldInput(i, f, v){ if(!state.days[i]) return; state.days[i][f] = v; saveLocal(); }
 function addDay(){ state.days.push({date:"2027-01-14", prepSubj:"", p1Subj:"", p2Subj:"", prepTime:"٨:٠٠–١٠:٠٠", p1Time:"٨:٠٠–٩:٣٠", p2Time:"١٠:٠٠–١١:٣٠", prepN:6, p1N:10, p2N:6, grades:null}); saveLocal(); renderDays(); renderDayBtns(); }
 function removeDay(i){ if(state.days.length<=1){ alert("لازم يفضل يوم واحد على الأقل."); return; } state.days.splice(i,1); state.selectedDay=0; saveLocal(); renderAll(); }
 function importSchedule(){
@@ -1829,9 +1859,9 @@ function teacherRow(t, i, stage){
     att += '<label style="display:inline-block;margin:0 3px;font-size:11px"><input type="checkbox" '+(t.attend[di]?"checked":"")+' onchange="attendChange(\''+stage+'\','+i+','+di+',this.checked)"> '+esc(d.date.slice(5))+'</label>';
   });
   var cnt = t.attend.filter(Boolean).length;
-  tr.innerHTML = '<td><input type="text" value="'+esc(t.name)+'" onchange="teacherField(\''+stage+'\','+i+',\'name\',this.value)"></td>'
+  tr.innerHTML = '<td><input type="text" value="'+esc(t.name)+'" oninput="teacherFieldInput(\''+stage+'\','+i+',\'name\',this.value)" onchange="teacherField(\''+stage+'\','+i+',\'name\',this.value)"></td>'
     + '<td><input type="checkbox" '+(t.available?"checked":"")+' onchange="teacherField(\''+stage+'\','+i+',\'available\',this.checked)">'+(t.available?"":" (مستبعد)")+'</td>'
-    + '<td><input type="text" value="'+esc(t.exception||"")+'" onchange="teacherField(\''+stage+'\','+i+',\'exception\',this.value)"></td>'
+    + '<td><input type="text" value="'+esc(t.exception||"")+'" oninput="teacherFieldInput(\''+stage+'\','+i+',\'exception\',this.value)" onchange="teacherField(\''+stage+'\','+i+',\'exception\',this.value)"></td>'
     + '<td style="white-space:nowrap">'+att+'</td>'
     + '<td>'+toAr(cnt)+'</td>'
     + '<td><button class="btn red small" onclick="removeTeacher(\''+stage+'\','+i+')">×</button></td>';
@@ -1897,10 +1927,35 @@ function refreshAfterTeacherEdit(stage, t, onlyDayIdx){
   saveLocal();
   renderTeachers(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus();
 }
+function renameTeacherReferences(oldName, newName){
+  if(!oldName || !newName || oldName===newName) return;
+  Object.keys(state.manual||{}).forEach(function(k){ if(state.manual[k]===oldName) state.manual[k]=newName; });
+  (state.exclusions||[]).forEach(function(x){
+    if(x.teacher===oldName) x.teacher=newName;
+    if(Array.isArray(x.teachers)) x.teachers = x.teachers.map(function(n){ return n===oldName ? newName : n; });
+  });
+  if(state.dist && state.dist.pages){
+    state.dist.pages.forEach(function(page){
+      page.committees.forEach(function(slot){ for(var si=0;si<slot.length;si++){ if(slot[si]===oldName) slot[si]=newName; } });
+    });
+    ["prepLoad","primLoad"].forEach(function(k){
+      if(state.dist[k] && state.dist[k][oldName]!=null){ state.dist[k][newName]=state.dist[k][oldName]; delete state.dist[k][oldName]; }
+    });
+  }
+}
 function teacherField(stage,i,f,v){
-  var t = state[stage][i]; t[f]=v;
+  var t = state[stage][i];
+  if(f==="name") renameTeacherReferences(t.name, v);
+  t[f]=v;
   if(f==="available" || f==="excluded" || f==="exception") t.attendManual = true;
   refreshAfterTeacherEdit(stage, t, null);
+}
+function teacherFieldInput(stage,i,f,v){
+  var t = state[stage][i]; if(!t) return;
+  if(f==="name") renameTeacherReferences(t.name, v);
+  t[f]=v;
+  if(f==="exception") t.attendManual = true;
+  saveLocal();
 }
 function attendChange(stage,i,di,v){
   var t = state[stage][i];
@@ -1908,17 +1963,29 @@ function attendChange(stage,i,di,v){
   t.attend[di]=!!v; t.attendManual = true;
   refreshAfterTeacherEdit(stage, t, di);
 }
-function addTeacher(stage){ state[stage].push({name:"معلم جديد", available:true, excluded:false, exception:"", attend:[true,true,true,true,true,true,true]}); saveLocal(); renderTeachers(); }
-function removeTeacher(stage,i){ state[stage].splice(i,1); saveLocal(); renderTeachers(); }
+function addTeacher(stage){ state[stage].push({name:"معلم جديد", available:true, excluded:false, exception:"", attend:state.days.map(function(){return true;})}); saveLocal(); renderTeachers(); }
+function removeTeacher(stage,i){
+  var removed = state[stage].splice(i,1)[0];
+  if(removed){
+    Object.keys(state.manual||{}).forEach(function(k){ if(state.manual[k]===removed.name) delete state.manual[k]; });
+    if(state.dist && state.dist.pages){
+      state.dist.pages.forEach(function(page){
+        page.committees.forEach(function(slot){ for(var si=0;si<slot.length;si++){ if(slot[si]===removed.name) slot[si]=null; } });
+      });
+      recomputeLoads();
+    }
+  }
+  saveLocal(); renderTeachers(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus();
+}
 function renderMonitors(){
   ensureMonitorData();
   var rb = document.getElementById("monitorRolesBody"); rb.innerHTML = "";
   state.monitorRoles.forEach(function(r,i){
     var tr = document.createElement("tr");
     var shiftLabel = r.shifts==="morning,evening" ? "صباحي ومسائي" : (r.shifts==="evening" ? "مسائي" : "صباحي");
-    tr.innerHTML = '<td><input type="text" value="'+esc(r.building)+'" onchange="monRoleField('+i+',\'building\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(r.floor)+'" onchange="monRoleField('+i+',\'floor\',this.value)"></td>'
-      + '<td><input type="text" value="'+esc(r.rooms)+'" onchange="monRoleField('+i+',\'rooms\',this.value)"></td>'
+    tr.innerHTML = '<td><input type="text" value="'+esc(r.building)+'" oninput="monRoleFieldInput('+i+',\'building\',this.value)" onchange="monRoleField('+i+',\'building\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(r.floor)+'" oninput="monRoleFieldInput('+i+',\'floor\',this.value)" onchange="monRoleField('+i+',\'floor\',this.value)"></td>'
+      + '<td><input type="text" value="'+esc(r.rooms)+'" oninput="monRoleFieldInput('+i+',\'rooms\',this.value)" onchange="monRoleField('+i+',\'rooms\',this.value)"></td>'
       + '<td><select onchange="monRoleField('+i+',\'stage\',this.value)"><option'+(r.stage==="إعدادي"?" selected":"")+'>إعدادي</option><option'+(r.stage==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
       + '<td><select onchange="monRoleField('+i+',\'monitorStage\',this.value)"><option'+((r.monitorStage||r.stage)==="إعدادي"?" selected":"")+'>إعدادي</option><option'+((r.monitorStage||r.stage)==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
       + '<td>'+shiftLabel+'</td>'
@@ -1928,7 +1995,7 @@ function renderMonitors(){
   var pb = document.getElementById("monitorPeopleBody"); pb.innerHTML = "";
   monitorPeopleList().forEach(function(person,i){
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" value="'+esc(person.name)+'" onchange="monitorPersonField('+i+',this.value)"></td>'
+    tr.innerHTML = '<td><input type="text" value="'+esc(person.name)+'" oninput="monitorPersonFieldInput('+i+',this.value)" onchange="monitorPersonField('+i+',this.value)"></td>'
       + '<td><select onchange="monitorPersonStageField('+i+',this.value)"><option'+(person.stage==="إعدادي"?" selected":"")+'>إعدادي</option><option'+(person.stage==="ابتدائي"?" selected":"")+'>ابتدائي</option></select></td>'
       + '<td><button class="btn red small" onclick="removeMonitorPerson('+i+')">×</button></td>';
     pb.appendChild(tr);
@@ -1936,6 +2003,7 @@ function renderMonitors(){
 }
 function refreshMonitorViews(){ saveLocal(); renderMonitors(); renderDistPreview(); renderPrint(); renderQuota(); renderStatus(); }
 function monRoleField(i,f,v){ state.monitorRoles[i][f]=v; refreshMonitorViews(); }
+function monRoleFieldInput(i,f,v){ if(!state.monitorRoles[i]) return; state.monitorRoles[i][f]=v; saveLocal(); }
 function addMonitorRole(){
   state.monitorRoles.push({id:"role-"+Date.now(), building:"مبنى الإذاعة", floor:"الدور الأرضي", rooms:"لجان ١ و٢", stage:"ابتدائي", monitorStage:"ابتدائي", shifts:"morning"});
   refreshMonitorViews();
@@ -1964,6 +2032,19 @@ function monitorPersonField(i,v){
     });
   }
   refreshMonitorViews();
+}
+function monitorPersonFieldInput(i,v){
+  ensureMonitorData();
+  var person = state.monitorPeople[i]; if(!person) return;
+  var oldName = String(person.name||"").trim();
+  var newName = String(v||"");
+  person.name = newName;
+  if(oldName && newName.trim() && oldName!==newName.trim()){
+    Object.keys(state.monitorManual||{}).forEach(function(k){
+      if(state.monitorManual[k]===oldName) state.monitorManual[k]=newName.trim();
+    });
+  }
+  saveLocal();
 }
 function monitorPersonStageField(i,v){
   ensureMonitorData();
@@ -2444,7 +2525,9 @@ function renderAll(){
   renderStatus(); renderDays(); renderTeachers(); renderMonitors(); renderSeatRanges(); renderDayBtns(); renderDistPreview(); renderPrint(); renderQuota(); renderExclusions();
 }
 window.addEventListener("afterprint", function(){ if(state.dist) renderPrint(); });
-if(!loadLocal() || !state.dist){ distributeAll(); } else { renderAll(); }
+window.addEventListener("beforeunload", function(){ saveLocal(); });
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") saveLocal(); });
+if(!loadLocal()){ distributeAll(true); } else { renderAll(); updateSaveBar(true); }
 </script>
 </body>
 </html>
