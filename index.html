@@ -132,6 +132,24 @@ footer b{color:#ffd977}
 .seat-form label{font-size:13px;font-weight:bold;color:#0b2a4a;display:block;margin-bottom:4px}
 .seat-form select{border:1px solid #b9c8d6;border-radius:6px;padding:8px;font-family:inherit;font-size:14px}
 #printArea{display:none}
+.cover-page{text-align:center;position:relative}
+.cover-frame{border:3px solid #0b2a4a;border-radius:18px;outline:1.5px solid #c9a227;outline-offset:-9px;padding:26px 30px 20px;min-height:255mm;display:flex;flex-direction:column;align-items:center}
+.cover-gov{color:#0b2a4a;font-size:17px;font-weight:700;line-height:1.75}
+.cover-gov .school{font-size:23px;font-weight:800}
+.cover-logo{width:46mm;height:46mm;border-radius:50%;border:3px solid #c9a227;box-shadow:0 0 0 5px #0b2a4a;object-fit:contain;background:#fff;margin:18px 0 8px}
+.cover-orn{color:#c9a227;font-size:18px;letter-spacing:8px}
+.cover-title{color:#0b2a4a;font-size:43px;font-weight:800;line-height:1.55;margin:6px 0}
+.cover-rule{width:58%;height:5px;border-radius:3px;background:linear-gradient(90deg,transparent,#c9a227 25%,#0b2a4a 50%,#c9a227 75%,transparent);margin:8px auto}
+.cover-exam{color:#7a5c00;font-size:24px;font-weight:800;line-height:1.7}
+.cover-fields{width:86%;border:2px solid #0b2a4a;border-radius:14px;padding:14px 22px;margin-top:26px;text-align:right;background:#fff}
+.cover-fields .row{display:flex;align-items:baseline;gap:12px;font-size:19px;font-weight:800;color:#0b2a4a;line-height:2.2}
+.cover-fields .dots{flex:1;border-bottom:2px dotted #8a97a5;height:1em}
+.cover-fields .val{font-weight:800;color:#000}
+.cover-signs{display:flex;justify-content:space-between;gap:40px;width:92%;margin-top:44px;font-size:18px;font-weight:800;color:#0b2a4a;line-height:1.8}
+.cover-signs .sign-box{flex:1;text-align:center;display:flex;flex-direction:column;gap:26px}
+.cover-foot{margin-top:auto;color:#7a5c00;font-size:15px;font-weight:700;padding-top:18px}
+.cover-toggle{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:bold;color:#0b2a4a;cursor:pointer}
+.cover-toggle input{width:18px;height:18px;accent-color:#0b2a4a}
 @media print{
   @page{size:A4;margin:6mm 9mm}
   body{background:#fff}
@@ -218,6 +236,8 @@ footer b{color:#ffd977}
   .page .mon-table col:nth-child(1){width:38% !important}
   .page .mon-table col:nth-child(2){width:32% !important}
   .page .mon-table col:nth-child(3){width:30% !important}
+  .cover-page,.cover-frame,.cover-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover-frame{min-height:272mm}
 }
 @media screen and (max-width:700px){header h1{font-size:19px}.page{padding:12px}}
 </style>
@@ -350,10 +370,10 @@ footer b{color:#ffd977}
   <section id="tab-dist" class="tabpane">
     <div class="card">
       <h2>التوزيع</h2>
-      <p>للتبديل بالمدرس الاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» في أول القايمة — هيتبدل على طول والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة هيبدّلوا الأماكن مع بعض. تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، والتعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. الطباعة بتطبع ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها في الطباعة، ومختصرة «ص١ ع من رقم إلى رقم» في الإعدادي و«ص١ ب من رقم إلى رقم» في الابتدائي؛ وفي لجان الإعدادي أرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
+      <p>للتبديل بالمدرس الاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» في أول القايمة — هيتبدل على طول والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة هيبدّلوا الأماكن مع بعض. تقدر تختار معلم من الإعدادي أو الابتدائي لأي لجنة في المرحلتين، والتعديل بيفضل معلّم بالأصفر، و«وزّع التوزيع» بيرجّع الأوتوماتيك. «طباعة هذا اليوم» بتطبع غلافًا خاصًا باليوم مكتوبًا عليه اليوم والتاريخ وبعده كشوف اليوم الثلاثة، و«طباعة الكل» بتطبع غلافًا لكل يوم قبل كشوفه (تقدر تلغي الغلاف من اختيار «طباعة الغلاف أول صفحة»)، وبعده ٢٢ صفحة: تعليمات + ٧ إعدادي + ١٤ ابتدائي، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها. وتقدر تطبع يوم بيوم: اختار اليوم واضغط «طباعة هذا اليوم»، أو اطبع صفحة واحدة من القايمة أو من الزر اللي فوق كل صفحة. وتحت اسم كل لجنة أرقام الجلوس بتظهر والصف قبلها في الطباعة، ومختصرة «ص١ ع من رقم إلى رقم» في الإعدادي و«ص١ ب من رقم إلى رقم» في الابتدائي؛ وفي لجان الإعدادي أرقام جلوس اللجان من ١ إلى ٦ جاهزة وتقدر تعدّلها من زر «تعديل الأرقام»، وفي لجان الابتدائي الفترة الأولى الصفوف والأرقام جاهزة (لجان ١–٥: الأول والثالث، ولجان ٦–١٠: الثاني والرابع)، وفي الفترة الثانية (المسائية) الخامس والسادس وأرقامهما جاهزة.</p>
       <h3>معاينة يوم</h3>
       <div class="daybtns" id="dayBtns"></div>
-      <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><span class="info" id="dayPrintInfo"></span></div>
+      <div class="dayprint-row"><button class="btn gold" onclick="printSelectedDay()">طباعة هذا اليوم</button><label class="cover-toggle"><input type="checkbox" id="coverToggle" checked onchange="coverToggleChange(this)"> طباعة الغلاف أول صفحة</label><span class="info" id="dayPrintInfo"></span></div>
       <div class="hintbar print-hint"><b>إعدادات الطباعة عشان كل مرحلة وفترة تطلع في ورقة واحدة:</b> اختار ورق <b>A4</b>، والمقياس <b>١٠٠٪</b> أو «ملاءمة للصفحة»، والهوامش <b>صغيرة أو افتراضية</b>، وشيل علامة «رأس وتذييل الصفحة» (ترويسة وتذييل المتصفح) لو ظهرت.</div>
       <div class="pagelist" id="dayPageList"></div>
       <div id="distPreview"></div>
@@ -388,7 +408,7 @@ footer b{color:#ffd977}
       <h3>أرقام جلوس اللجان</h3>
       <p>من قسم «أرقام جلوس اللجان» في تبويب بيانات المعلمين كل لجنة فيها مجموعتين. في المرحلة الإعدادية الصفان مكتوبان جاهزين في كل لجنة: الأولى «ص١ ع» والثانية «ص٢ ع»، وأرقام جلوس اللجان من ١ إلى ٦ مدخلة جاهزة في كل الأيام وتقدر تعدّلها («من رقم جلوس» و«إلى رقم جلوس») وتقدر تعدّل الصف لو احتجت. وفي الابتدائية الفترة الأولى (الصباحية) الصفوف والأرقام مدخلة جاهزة: لجان ١ إلى ٥ فيها «ص١ ب» و«ص٣ ب»، ولجان ٦ إلى ١٠ فيها «ص٢ ب» و«ص٤ ب». وفي الابتدائية الفترة الثانية (المسائية) لجان ١ إلى ٦ فيها «ص٥ ب» و«ص٦ ب» وأرقامها مدخلة جاهزة كمان. مثال لجنة ١ مسائي: «ص٥ ب من ٥٠٠ إلى ٥١٧» و«ص٦ ب من ٥١٠ إلى ٥٢٦». وتقدر تعدّل أي صف أو رقم لو احتجت. كل مجموعة بتظهر مرة واحدة بس تحت اسم اللجنة في التوزيع وفي الطباعة، ومن غير أرقام مش بيظهر سطر. لو اخترت «كل الأيام» الأرقام هتثبت في كل الأيام، ولو اخترت يوم معين هتخص اليوم ده بس. وتقدر تعدّلهم بسرعة من تحت اسم اللجنة في تبويب التوزيع.</p>
       <h3>٤ — الحفظ والطباعة</h3>
-      <p>كل تغيير بتعمله بيتحفظ تلقائيًا فورًا على نفس الجهاز والمتصفح اللي فتحت منه البرنامج، وهتلاقي فوق شريط أخضر بيأكد الحفظ ووقت آخر حفظ. لو فتحت البرنامج من جهاز أو متصفح تاني مش هتلاقي نفس التعديلات؛ عشان تنقلها دوس «حفظ نسخة» هنا وبعدين «فتح نسخة» على الجهاز التاني. «حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
+      <p>كل تغيير بتعمله بيتحفظ تلقائيًا فورًا على نفس الجهاز والمتصفح اللي فتحت منه البرنامج، وهتلاقي فوق شريط أخضر بيأكد الحفظ ووقت آخر حفظ. لو فتحت البرنامج من جهاز أو متصفح تاني مش هتلاقي نفس التعديلات؛ عشان تنقلها دوس «حفظ نسخة» هنا وبعدين «فتح نسخة» على الجهاز التاني. «حفظ نسخة» بينزّل ملف فيه الأسماء والتعديلات والتوزيع كله، و«فتح نسخة» بيرجّع الملف ده زي ما كان. «طباعة الكل» بتطبع صفحة التعليمات ثم غلافًا لكل يوم مكتوبًا عليه اليوم والتاريخ قبل كشوفه الثلاثة (الغلاف اختياري من «طباعة الغلاف أول صفحة»)، وبعده ٢٢ صفحة بتنسيق ورقي A4 (تعليمات + ٧ إعدادي + ١٤ ابتدائي)، وكل مرحلة/فترة في ورقة واحدة لوحدها بكل لجانها: الإعدادي لجان ١–٦، والابتدائي صباحي لجان ١–١٠، والابتدائي مسائي لجان ١–٦. «طباعة هذا اليوم» بتطبع الغلاف مكتوبًا عليه اليوم والتاريخ (لو مفعّل) وبعده صفحات اليوم المختار بس (الإعدادية + الفترتين الابتدائي) بأرقام صفحات خاصة باليوم ده، وكل صفحة في المعاينة ليها زر «طباعة هذه الصفحة» لوحدها. «استعادة الأسماء الأصلية» بترجّع القوائم الافتراضية.</p>
       <h3>ملاحظات مهمة</h3>
       <p>• عدد الملاحظين في اللجنة (الافتراضي ٢).<br>• المعلم الغير متاح مبيتوزعش.<br>• مراقب الدور مش بيتوزع في لجنة.<br>• لو حصل خطأ في توزيع معين: عدّل الاسم يدويًا من القايمة.<br>• منع الملاحظ ممكن يكون لمدرس واحد أو أكتر من مدرس مع بعض، من لجنة واحدة أو أكتر من لجنة في نفس المنع، في يوم معين أو في كل الأيام، أو منع كامل من دخول أي لجنة، وبيشتغل مع أي ملاحظ. السبب والتنبيه بيظهروا على الشاشة بس ومش بيظهروا في الطباعة.<br>• البرنامج بيحفظ تعديلاتك تلقائيًا على الجهاز، وبيشتغل من غير نت ومن غير جوجل.</p>
       <p><b>برنامج توزيع الملاحظين — مدرسة شرباص للتعليم الأساسي — نسخة ٣ — من غير نت ومن غير جوجل — إعداد أ. وائل فهمي</b></p>
@@ -529,7 +549,7 @@ function defaultState(){
     monitorManual: {}, monitorRolesV: 4, scheduleFixV: 1,
     exclusions: [],
     seatRanges: {general:{prep:{},p1:{},p2:{}}, byDay:{}},
-    dist: null, manual: {}, selectedDay: 0, primTeacherFixV: 1, prepTeacherFixV: 6, prepSeatLabelV: 3
+    dist: null, manual: {}, selectedDay: 0, printCover: true, primTeacherFixV: 1, prepTeacherFixV: 6, prepSeatLabelV: 3
   };
 }
 var state = defaultState();
@@ -1765,6 +1785,26 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   h += '</div>';
   return h;
 }
+function coverEnabled(){ return state.printCover!==false; }
+function coverToggleChange(cb){ state.printCover = !!cb.checked; saveLocal(); renderPrint(); }
+function coverPageHTML(day){
+  var dayVal = day ? (dayNameFromDate(day.date)+' '+fmtDate(day.date)) : '';
+  function field(label,val){
+    return '<div class="row"><span>'+label+'</span>'+(val?'<span class="val">'+esc(val)+'</span>':'')+'<span class="dots"></span></div>';
+  }
+  return '<div class="page cover-page"><div class="cover-frame">'
+    + '<div class="cover-gov">محافظة دمياط<br>مديرية التربية والتعليم<br>إدارة فارسكور التعليمية<br><span class="school">مدرسة شرباص للتعليم الأساسي</span></div>'
+    + '<img class="cover-logo" src="'+LOGO+'" alt="شعار المدرسة">'
+    + '<div class="cover-orn">◆ ◆ ◆</div>'
+    + '<div class="cover-title">كشف توزيع الملاحظين<br>على اللجان</div>'
+    + '<div class="cover-rule"></div>'
+    + '<div class="cover-exam">امتحانات الفصل الدراسي الأول<br>العام الدراسي ٢٠٢٦ / ٢٠٢٧</div>'
+    + '<div class="cover-fields">'+field('اليوم والتاريخ:',dayVal)+field('المرحلة:','')+field('الفترة:','')+'</div>'
+    + '<div class="cover-signs"><span class="sign-box"><span>مسئول التوزيع<br>أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span>'
+    + '<span class="sign-box"><span>مدير إدارة المدرسة<br>أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
+    + '<div class="cover-foot">بالتوفيق والنجاح لجميع أبنائنا الطلاب</div>'
+    + '</div></div>';
+}
 function instructionsPageHTML(pageNo, totalPages){
   var h = '<div class="page page-roomy"><div class="phead"><img src="'+LOGO+'" alt="شعار المدرسة">'
     + '<div class="gov">محافظة دمياط<br>مديرية التربية والتعليم<br>إدارة فارسكور التعليمية<br>مدرسة شرباص للتعليم الأساسي</div>'
@@ -2214,7 +2254,12 @@ function renderPrint(){
   if(!state.dist){ area.innerHTML = ""; return; }
   var total = totalPages();
   var html = instructionsPageHTML(1, total);
-  state.dist.pages.forEach(function(p, i){ html += pageHTML(p, i+2, total, true); });
+  var lastDay = -1;
+  state.dist.pages.forEach(function(p, i){
+    if(coverEnabled() && p.dayIdx!==lastDay){ html += coverPageHTML(state.days[p.dayIdx]); }
+    lastDay = p.dayIdx;
+    html += pageHTML(p, i+2, total, true);
+  });
   area.innerHTML = html;
 }
 /* ===== الطباعة يوم بيوم ===== */
@@ -2242,6 +2287,10 @@ function printSelectedDay(){
   var pages = dayPages(state.selectedDay);
   if(!pages.length){ alert("مفيش صفحات في اليوم ده."); return; }
   renderPrintScope(pages, pages.length);
+  if(coverEnabled()){
+    var area = document.getElementById("printArea");
+    area.innerHTML = coverPageHTML(state.days[state.selectedDay]) + area.innerHTML;
+  }
   doScopedPrint();
 }
 function printSinglePage(globalIdx){
@@ -2621,6 +2670,7 @@ function loadBackup(ev){
   ev.target.value = "";
 }
 function renderAll(){
+  var ct=document.getElementById('coverToggle'); if(ct) ct.checked = state.printCover!==false;
   renderStatus(); renderDays(); renderTeachers(); renderMonitors(); renderSeatRanges(); renderDayBtns(); renderDistPreview(); renderPrint(); renderQuota(); renderExclusions();
 }
 window.addEventListener("afterprint", function(){ if(state.dist) renderPrint(); });
