@@ -1857,7 +1857,7 @@ function pageHTML(page, pageNo, totalPages, forPrint){
   if(!forPrint){
     h += '<div class="manual-hint">للتبديل بالاحتياطي: افتح قائمة اسم الملاحظ في اللجنة واختار اسمًا من مجموعة «الاحتياطي في الفترة دي» — هيتبدل على طول، والمدرس القديم هيرجع للاحتياطي. ولو اخترت مدرسًا مكلفًا في لجنة تانية في نفس الفترة، هيبدّلوا الأماكن مع بعض.</div>';
   }
-  h += '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>';
+  h += '<div class="signs"><span class="sign-box"><span class="sign-title">رئيس لجنة النظام والمراقبة: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>';
   h += '<div class="pageno">صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div>';
   h += '</div>';
   return h;
@@ -1877,7 +1877,7 @@ function coverPageHTML(day){
     + '<div class="cover-rule"></div>'
     + '<div class="cover-exam">امتحانات الفصل الدراسي الأول<br>العام الدراسي ٢٠٢٦ / ٢٠٢٧</div>'
     + '<div class="cover-fields">'+field('اليوم والتاريخ:',dayVal)+field('المرحلة:','')+field('الفترة:','')+'</div>'
-    + '<div class="cover-signs"><span class="sign-box"><span>مسئول التوزيع<br>أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span>'
+    + '<div class="cover-signs"><span class="sign-box"><span>رئيس لجنة النظام والمراقبة<br>أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span>'
     + '<span class="sign-box"><span>مدير إدارة المدرسة<br>أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
     + '<div class="cover-foot">بالتوفيق والنجاح لجميع أبنائنا الطلاب</div>'
     + '</div></div>';
@@ -1895,9 +1895,9 @@ function instructionsPageHTML(pageNo, totalPages){
     + '<p><b>٥ —</b> مراقب الدور مسؤول عن دوره كاملًا، ويتابع سير اللجان ويبلّغ إدارة المدرسة عن أي مخالفة فورًا.</p>'
     + '<p><b>٦ —</b> التوقيع في الخانة المخصصة أمام اسم كل ملاحظ ومراقب دور، والتوقيع على محضر تسليم أوراق الإجابة.</p>'
     + '<p><b>٧ —</b> المحافظة على نظافة اللجان، وعدم الكتابة على المقاعد أو الجدران.</p>'
-    + '<p><b>٨ —</b> في حالة الغياب أو التأخير يُبلَّغ مسؤول التوزيع فورًا لتكليف الاحتياطي.</p>'
+    + '<p><b>٨ —</b> في حالة الغياب أو التأخير يُبلَّغ رئيس لجنة النظام والمراقبة فورًا لتكليف الاحتياطي.</p>'
     + '</div>'
-    + '<div class="signs"><span class="sign-box"><span class="sign-title">مسئول التوزيع: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
+    + '<div class="signs"><span class="sign-box"><span class="sign-title">رئيس لجنة النظام والمراقبة: أ. وائل فهمي</span><span class="sign-line">التوقيع: ........................</span></span><span class="sign-box"><span class="sign-title">مدير إدارة المدرسة: أ. عصام فهمي البرمبالى</span><span class="sign-line">التوقيع: ........................</span></span></div>'
     + '<div class="pageno">صفحة '+toAr(pageNo)+' من '+toAr(totalPages)+'</div></div>';
   return h;
 }
